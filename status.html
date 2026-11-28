@@ -64,6 +64,17 @@
   #doc .sec.nu{border-color:rgba(240,160,96,.7);box-shadow:0 0 0 4px rgba(240,160,96,.09),0 10px 26px rgba(0,0,0,.28);}
   #reqtxt{flex:1 1 220px;min-width:0;font:14px var(--sans);color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
   #reqtxt::placeholder{color:var(--dim);}
+  .rel{color:var(--dim);font-style:italic;margin-left:4px;font-size:.92em;}
+  .rel.bad{color:#f0a060;}
+  #spaan{display:flex;gap:12px;align-items:center;margin:0 0 4px;padding:12px 14px;border:1px solid rgba(208,138,67,.55);border-radius:14px;
+    background:linear-gradient(180deg,var(--card),#1d1511);}
+  #spaan[hidden]{display:none;}
+  #spaan svg{width:58px;height:58px;flex-shrink:0;}
+  #spaan .rijen{flex:1;min-width:0;}
+  #spaan button{display:block;width:100%;text-align:left;background:none;border:0;padding:3px 0;color:var(--text);font:14px/1.4 var(--sans);cursor:pointer;}
+  #spaan button[hidden]{display:none;}
+  #spaan b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#d08a43;}
+  #spaan button>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 </style>
 </head>
 <body>
@@ -73,6 +84,10 @@
 </header>
 <div class="meta" id="meta"></div>
 <div class="reqbar"><input id="reqtxt" maxlength="500" placeholder="Nieuws voor Spaan? (mag leeg)" enterkeyhint="send" onkeydown="if(event.key==='Enter')requestUpdate()"><button class="btn" id="reqbtn" onclick="requestUpdate()" style="margin-top:0;">🔄 Vraag Spaan om een update</button><span class="note" id="reqnote" style="flex-basis:100%"></span></div>
+<div id="spaan" hidden>
+  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="spaanhout" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D08A43"/><stop offset="1" stop-color="#7E4519"/></linearGradient></defs><path d="M50 94C30 74 14 47 17 29C20 11 80 11 83 29C86 47 70 74 50 94Z" fill="url(#spaanhout)" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M27 26Q40 34 52 24T76 26M23 42Q36 50 50 41T79 43M30 62Q42 70 52 62T71 62" stroke="#5E3112" stroke-width="2" fill="none" opacity=".55"/><path d="M37 45L47 43L47 49Q42 52 37 49Z" fill="#fff"/><circle cx="43" cy="47.6" r="2.3" fill="#111"/><path d="M36 42L48 38" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><path d="M53 43L63 45L63 49Q58 52 53 49Z" fill="#fff"/><circle cx="59" cy="47.6" r="2.3" fill="#111"/><path d="M52 38L64 42" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><path d="M44 57Q51 60 57 54" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+  <div class="rijen"><button id="sp-wacht"></button><button id="sp-dag"></button></div>
+</div>
 <div id="doc"><div class="msg">Laden…</div></div>
 
 <script>
@@ -127,6 +142,21 @@ const hhmm = iso => new Date(iso).toLocaleString('nl-BE', {weekday:'short', day:
 
 /* Builds live uit de syncfile van Builds: vinkjes en de volgende open stap zijn altijd actueel,
    ook als CS de status nog niet herschreven heeft. De kolom "Stand" uit het rapport komt eronder. */
+/* Volgende stap: eerste open stap in de fase waar de build nu zit (laatste fase met een vinkje), "indien van toepassing" overgeslagen.
+   Zo staat er bij een bijna afgewerkte gitaar geen vergeten Intake-stap (Tom, 25/11/2026). */
+function nextStep(b){
+  const ph = b.checklist || []; let cur = -1;
+  ph.forEach((p, i) => { if((p.steps || []).some(s => s.checked)) cur = i; });
+  const open = s => !s.checked && !/indien van toepassing/i.test(s.text);
+  for(let i = Math.max(cur, 0); i < ph.length; i++){ const s = (ph[i].steps || []).find(open); if(s) return Object.assign({phase: ph[i].phase}, s); }
+  for(const p of ph){ const s = (p.steps || []).find(x => !x.checked); if(s) return Object.assign({phase: p.phase}, s); }
+  return null;
+}
+const ago = iso => { if(!iso) return ''; const d = Math.round((new Date(new Date().toDateString()) - new Date(iso + 'T00:00:00')) / 864e5);
+  return d <= 0 ? 'vandaag' : d === 1 ? 'gisteren' : d < 14 ? d + ' dagen geleden' : Math.round(d / 7) + ' weken geleden'; };
+
+/* Builds live uit de syncfile van Builds: vinkjes, laatste vinkdatum en de volgende stap zijn altijd actueel,
+   ook als CS de status nog niet herschreven heeft. De kolom "Stand" uit het rapport komt eronder. */
 async function liveBuilds(token, stand){
   const res = await api('SixtoTools/contents/data/builds-sync.json?ref=main', token, {headers:{Accept:'application/vnd.github.raw'}});
   if(!res.ok) return null;
@@ -134,16 +164,45 @@ async function liveBuilds(token, stand){
   const rows = (d.builds || []).filter(b => b.status === 'in_progress').map(b => {
     const steps = (b.checklist || []).flatMap(ph => (ph.steps || []).map(st => Object.assign({phase: ph.phase}, st)));
     const done = steps.filter(st => st.checked).length;
-    const next = steps.find(st => !st.checked);
+    const next = nextStep(b);
     const last = steps.filter(st => st.checked && st.date).map(st => st.date).sort().pop();
     return {b, done, total: steps.length, next, last};
   }).sort((x, y) => (y.last || '').localeCompare(x.last || ''));
   const cell = t => inline(t || '');
   return '<div class="tbl"><table><tr><th>Build</th><th>Vinkjes</th><th>Volgende stap</th></tr>' + rows.map(r =>
     `<tr><td><strong>${esc(r.b.name)}</strong>${r.b.prototype ? '<span class="proto">prototype</span>' : ''}${stand[r.b.name] ? `<span class="sub">${cell(stand[r.b.name])}</span>` : ''}</td>` +
-    `<td>${r.done}/${r.total}${r.last ? `<span class="sub">laatst ${esc(r.last.slice(8,10) + '/' + r.last.slice(5,7))}</span>` : ''}</td>` +
+    `<td>${r.done}/${r.total}${r.last ? `<span class="sub">laatst ${esc(ago(r.last))}</span>` : ''}</td>` +
     `<td>${r.next ? cell(r.next.text.replace(/\s*\((klantbuild|verkoop|prototype)\)/g, '')) + `<span class="sub">${esc(r.next.phase)}</span>` : 'alles afgevinkt'}</td></tr>`).join('') + '</table></div>';
 }
+
+/* Dagwoorden worden hier berekend, niet in het rapport (Tom, 25/11/2026): Spaan schrijft enkel "do 26/11",
+   de pagina zet er "morgen" bij. Zo klopt het altijd, ook uren of dagen na het schrijven. Klopt de weekdag niet bij de datum: ⚠. */
+const WD = ['zo','ma','di','wo','do','vr','za'];
+const RELRE = /\b(ma|di|wo|do|vr|za|zo) (\d{1,2})\/(\d{1,2})\b(?!\/)/;
+function dayRel(wd, d, m){
+  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); let best = null;
+  for(const y of [now.getFullYear() - 1, now.getFullYear(), now.getFullYear() + 1]){
+    const dt = new Date(y, m - 1, d); if(dt.getMonth() !== m - 1) continue;
+    if(!best || Math.abs(dt - t0) < Math.abs(best - t0)) best = dt;
+  }
+  if(!best) return null;
+  if(WD[best.getDay()] !== wd) return {t: 'dag klopt niet', bad: true};
+  const mon = x => { const c = new Date(x); c.setDate(c.getDate() - ((c.getDay() + 6) % 7)); return c; };
+  const diff = Math.round((best - t0) / 864e5), wk = Math.round((mon(best) - mon(t0)) / (7 * 864e5));
+  const t = diff === 0 ? 'vandaag' : diff === 1 ? 'morgen' : diff === 2 ? 'overmorgen' : diff === -1 ? 'gisteren' : diff === -2 ? 'eergisteren'
+    : wk === 1 ? 'volgende week' : wk === -1 ? 'vorige week' : wk > 1 ? 'over ' + wk + ' weken' : wk < -1 ? (-wk) + ' weken geleden' : '';
+  return t ? {t} : null;
+}
+function dagwoorden(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), hits = [];
+  while(w.nextNode()){ const n = w.currentNode; if(RELRE.test(n.nodeValue) && !n.parentElement.closest('code,.rel,.new')) hits.push(n); }
+  hits.forEach(n => {
+    const html = esc(n.nodeValue).replace(new RegExp(RELRE.source, 'g'), (m, wd, d, mo) => {
+      const r = dayRel(wd, +d, +mo); return r ? `${m}<span class="rel${r.bad ? ' bad' : ''}">(${r.t})</span>` : m; });
+    const t = document.createElement('template'); t.innerHTML = html; n.replaceWith(t.content);
+  });
+}
+let shownDay = new Date().toDateString();
 
 /* "Vraag Spaan om een update" (met een korte notitie): zet een verzoek in de privé-repo. Op de pc kijkt de statuswachter
    (systemd-timer) elke minuut of er een verzoek ligt en start dan Spaan, die de notitie verwerkt, de status herschrijft
@@ -187,6 +246,23 @@ async function loadDone(token){
 function paintTicks(){
   const keys = new Set(doneItems.map(d => d.text));
   document.querySelectorAll('#doc li.tk').forEach(li => li.classList.toggle('done', keys.has(li.dataset.k)));
+  spaanKaart();
+}
+
+/* Spaan uit de Ploeg (28/11/2026): korte blik op "Wacht op Tom" en "Voorstel voor …", gelezen uit wat al op de pagina staat
+   (geen extra verzoeken, niets apart bij te houden). Afgevinkte punten tellen niet mee. Tik = naar de sectie. */
+function spaanKaart(){
+  const sec = re => [...document.querySelectorAll('#doc h2')].find(h => re.test(h.textContent.trim()));
+  const open = h => h ? [...h.nextElementSibling.querySelectorAll('li[data-k]:not(.done)')].map(li => li.dataset.k.replace(/[*_`]/g, '')) : [];
+  const vul = (id, h, label, tekst) => { const b = document.getElementById(id); b.hidden = !h; if(!h) return;
+    b.innerHTML = `<b>${esc(label)}</b><span>${esc(tekst)}</span>`; b.onclick = () => h.scrollIntoView({behavior:'smooth'}); dagwoorden(b.firstChild); };
+  const w = sec(/^Wacht op Tom/), v = sec(/^Voorstel voor/), wacht = open(w);
+  const onderwerpen = [...new Set(wacht.map(t => t.split(/[:,(]/)[0].trim()))];
+  vul('sp-wacht', w, wacht.length ? `Wacht op jou · ${wacht.length}` : 'Wacht op jou', wacht.length ? onderwerpen.slice(0, 4).join(' · ') + (onderwerpen.length > 4 ? ' …' : '') : 'Niets. Ga gerust bouwen.');
+  const dag = v && (v.textContent.match(/Voorstel voor (\S+ \d{1,2}\/\d{1,2})/) || [])[1];
+  const eerst = open(v)[0];
+  vul('sp-dag', v, dag ? 'Voorstel ' + dag : 'Voorstel', eerst ? eerst.replace(/\s*\([^)]*\)/g, '') : 'Alles afgevinkt.');
+  document.getElementById('spaan').hidden = !w && !v;
 }
 async function toggleTick(li){
   const token = getToken(), k = li.dataset.k; if(!token) return;
@@ -250,6 +326,7 @@ async function load(){
     const h = [...doc.querySelectorAll('h2')].find(x => x.textContent.trim() === 'Builds');
     if(h){ const live = await liveBuilds(token, stand).catch(() => null);
       if(live){ h.innerHTML = 'Builds<span class="live">● live uit Builds</span>'; h.nextElementSibling.innerHTML = live; } }
+    dagwoorden(doc); shownDay = new Date().toDateString();
     const commits = await api(`${REPO}/commits?path=${PATH}&per_page=1`, token).then(r => r.ok ? r.json() : []);
     if(commits[0]) document.getElementById('meta').textContent = 'Rapport van Spaan: ' + hhmm(commits[0].commit.author.date);
     showRequest(token).catch(() => {});
@@ -265,7 +342,7 @@ async function refresh(){
   busy = true;
   try{
     const res = await api(`${REPO}/contents/${PATH}?ref=main`, token);
-    if(res.ok && (await res.json()).sha !== version){ const y = scrollY; await load(); scrollTo(0, y); }
+    if(res.ok && ((await res.json()).sha !== version || shownDay !== new Date().toDateString())){ const y = scrollY; await load(); scrollTo(0, y); }
     else { await loadDone(token); paintTicks(); await showRequest(token); }
   }catch(e){} finally{ busy = false; }
 }
