@@ -1,23 +1,6 @@
 {
   "posts": [
     {
-      "id": "horreum-frets",
-      "title": "Horreum: frets in, back on the body",
-      "note": "vr 27/11",
-      "readyAt": "2026-11-26T11:16:42+00:00",
-      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-frets/sixto_reel_horreum-frets.mp4",
-      "igCaption": "Frets in on the Horreum.\n\nAll the frets go in first, then the ends get trimmed. Back on the body to see where we are. Next up: slimming down the neck.\n\nWhich part of a build would you want to see up close?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #Frets #GuitarBuild",
-      "igCaptionLong": "",
-      "ytTitle": "Frets in, back on the body | Sixto Custom Guitars",
-      "ytDescription": "Frets in on the Horreum. All the frets go in first, then the ends get trimmed. Back on the body to see where we are. Next up: slimming down the neck.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #guitarbuild #frets #ebony",
-      "posted": {
-        "instagram": "2026-11-27T13:08:13.804Z",
-        "youtube": "2026-11-27T13:08:16.975Z"
-      },
-      "info": "",
-      "date": "2026-11-27"
-    },
-    {
       "id": "router-table",
       "title": "I built a router table",
       "note": "ma 30/11 · met het freesbeeld van 24/11",
@@ -78,6 +61,23 @@
       "date": "2026-12-03"
     },
     {
+      "id": "neck-carve-jig",
+      "title": "A new jig for the router table",
+      "note": "vr 4/12",
+      "readyAt": "2026-11-29T07:16:25+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-neck-carve-jig/sixto_reel_neck-carve-jig.mp4",
+      "igCaption": "A new jig for the router table.\n\nPrinted saddles sit on the frets and carry a wooden fence. That way the cutter can reach higher than the fretboard, which should give a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #Jig",
+      "igCaptionLong": "A new jig for the router table.\n\nPrinted saddles sit on the frets and carry a wooden fence. That way the cutter can reach higher than the fretboard, which should give a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #Jig",
+      "ytTitle": "A printed neck carving jig for the router table | Sixto Custom Guitars",
+      "ytDescription": "Printed saddles sit on the frets and carry a wooden fence. That way the cutter can reach higher than the fretboard, which should give a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #guitarneck #jig #guitarbuild",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "",
+      "date": "2026-12-04"
+    },
+    {
       "id": "forma-send",
       "title": "Forma: want it for real? (extra)",
       "note": "do 10/12",
@@ -110,6 +110,23 @@
       },
       "info": "filler, nog een foto van de breuk nodig",
       "date": null
+    },
+    {
+      "id": "horreum-frets",
+      "title": "Horreum: frets in, back on the body",
+      "note": "vr 27/11",
+      "readyAt": "2026-11-26T11:16:42+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-frets/sixto_reel_horreum-frets.mp4",
+      "igCaption": "Frets in on the Horreum.\n\nAll the frets go in first, then the ends get trimmed. Back on the body to see where we are. Next up: slimming down the neck.\n\nWhich part of a build would you want to see up close?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #Frets #GuitarBuild",
+      "igCaptionLong": "",
+      "ytTitle": "Frets in, back on the body | Sixto Custom Guitars",
+      "ytDescription": "Frets in on the Horreum. All the frets go in first, then the ends get trimmed. Back on the body to see where we are. Next up: slimming down the neck.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #guitarbuild #frets #ebony",
+      "posted": {
+        "instagram": "2026-11-27T13:08:13.804Z",
+        "youtube": "2026-11-27T13:08:16.975Z"
+      },
+      "info": "",
+      "date": "2026-11-27"
     },
     {
       "id": "forma-wood",
