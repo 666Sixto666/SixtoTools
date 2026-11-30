@@ -817,6 +817,16 @@ function renderTodo(){
   return html;
 }
 
+/* Waarom staat deze build hier: dagen tot de streefdatum (leeg zonder datum). */
+function targetReason(b){
+  const s = b.specs && b.specs.targetDate; if(!s) return '';
+  const d = Math.round((new Date(s+'T00:00:00') - new Date(new Date().toDateString())) / 864e5);
+  if(isNaN(d)) return '';
+  const n = Math.abs(d), dg = n===1 ? ' dag' : ' dagen';
+  const txt = d===0 ? 'Streefdatum is vandaag' : d>0 ? 'Streefdatum over '+n+dg : 'Streefdatum '+n+dg+' voorbij';
+  return `<div class="progress-label" style="${d<=7?'color:var(--warn);font-weight:600;':''}">${txt}</div>`;
+}
+
 function renderTodoCard(b){
   const steps = nextSteps(b, 3);
   const p = buildProgress(b);
@@ -838,6 +848,7 @@ function renderTodoCard(b){
         <div class="meta">${esc(b.type||'')}${b.client?' · '+esc(b.client):''}</div>
         <div class="progress-bar"><div style="width:${p.pct}%"></div></div>
         <div class="progress-label">${p.done}/${p.total} stappen · ${p.pct}%</div>
+        ${targetReason(b)}
       </div>
     </div>
     ${stepsHtml}
@@ -1579,6 +1590,7 @@ function toast(msg){
     }
   });
 })();
+if(location.hash==='#todo') goto('todo');
 </script>
 </body>
 </html>
