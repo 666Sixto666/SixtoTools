@@ -777,6 +777,14 @@ function renderJobs(){
   return html;
 }
 
+/* Hoe lang ligt dit al in de werkplaats (enkel zolang de klus niet klaar is). */
+function daysIn(j){
+  if(!j.dateIn || j.status==='klaar' || j.status==='opgehaald') return '';
+  const d = Math.round((new Date(new Date().toDateString()) - new Date(j.dateIn+'T00:00:00')) / 864e5);
+  if(isNaN(d) || d<0) return '';
+  return ' · ' + (d===0 ? 'vandaag binnen' : d+(d===1?' dag':' dagen')+' binnen');
+}
+
 function renderJobCard(j){
   const p = jobProgress(j);
   return `<div class="card job-card" onclick="openJob('${j.id}')">
@@ -787,7 +795,7 @@ function renderJobCard(j){
       <div class="bottom-row">
         <div style="flex:1;min-width:0;">
           <div class="progress-bar"><div style="width:${p.pct}%"></div></div>
-          <div class="progress-label">${p.done}/${p.total} stappen · ${fmtDate(j.dateIn)}</div>
+          <div class="progress-label">${p.done}/${p.total} stappen · ${fmtDate(j.dateIn)}${daysIn(j)}</div>
         </div>
         <span class="badge st-${j.status}">${STATUS_LABELS[j.status]}</span>
       </div>
