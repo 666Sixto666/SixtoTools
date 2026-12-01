@@ -1018,6 +1018,17 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
   @keyframes wiebel{25%{transform:rotate(-7deg);}75%{transform:rotate(7deg);}}
   @media (prefers-reduced-motion:reduce){#spaan svg{animation:none!important;}}
 
+/* Niet vergeten (1/12/2026) */
+#nv{padding:0 16px;margin-top:20px;}
+#nv:empty,#nv.weg{display:none;}
+#nv .sec{padding-bottom:6px;}
+#nv details{margin-top:3px;color:var(--dim);font-size:13px;}
+#nv summary{color:var(--brass);cursor:pointer;padding:3px 0;}
+#nv details div{white-space:pre-line;}
+#nv .wanneer{display:block;font-size:12px;color:var(--faint);}
+#nv .bijna .wanneer{color:var(--orange);font-weight:600;}
+#nv .laat .wanneer{color:var(--red);font-weight:600;}
+
 </style>
 </head>
 <body>
@@ -1027,6 +1038,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
 </header>
 <div class="meta" id="meta"></div>
 <div class="reqbar"><button id="spaan" type="button" aria-label="Naar wat op jou wacht" onclick="naarWacht()"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="spaanhout" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D08A43"/><stop offset="1" stop-color="#7E4519"/></linearGradient></defs><path d="M50 94C30 74 14 47 17 29C20 11 80 11 83 29C86 47 70 74 50 94Z" fill="url(#spaanhout)" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M27 26Q40 34 52 24T76 26M23 42Q36 50 50 41T79 43M30 62Q42 70 52 62T71 62" stroke="#5E3112" stroke-width="2" fill="none" opacity=".55"/><g class="open"><path d="M37 45L47 43L47 49Q42 52 37 49Z" fill="#fff"/><circle cx="43" cy="47.6" r="2.3" fill="#111"/></g><path d="M36 42L48 38" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><g class="open"><path d="M53 43L63 45L63 49Q58 52 53 49Z" fill="#fff"/><circle cx="59" cy="47.6" r="2.3" fill="#111"/></g><path d="M52 38L64 42" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><path d="M44 57Q51 60 57 54" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="dicht" d="M37 50q5 3 10 0" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="dicht" d="M53 50q5 3 10 0" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><i></i><span class="zz">zz</span></button><div class="reqvak"><input id="reqtxt" maxlength="500" placeholder="Wat zit vooraan in je hoofd?" enterkeyhint="send" onkeydown="if(event.key==='Enter')requestUpdate()"><button class="btn" id="reqbtn" onclick="requestUpdate()">🔄 Vraag een update</button><div class="reqbar-note" id="reqnote"></div></div></div>
+<div id="nv"></div>
 <div id="doc"><div class="msg">Laden…</div></div>
 <nav id="tabs"><button type="button" data-tab="nu" onclick="kies('nu', true)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Nu</span></button><button type="button" data-tab="builds" onclick="kies('builds', true)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M9 7v10M13 7v10M17 7v10"/></svg><span>Builds</span></button><button type="button" data-tab="cijfers" onclick="kies('cijfers', true)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 19v-6M12 19V6M18 19v-9"/></svg><span>Cijfers</span></button></nav>
 
@@ -1307,6 +1319,7 @@ function kies(tab, boven){
   document.querySelectorAll('.tab').forEach(d => d.classList.toggle('on', d.dataset.tab === tab));
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.querySelector('.reqbar').classList.toggle('weg', tab !== 'nu');
+  document.getElementById('nv').classList.toggle('weg', tab !== 'nu');
   if(boven) scrollTo(0, 0);
 }
 
@@ -1352,6 +1365,53 @@ async function vinkInBuilds(token, buildId, stepId, aan){
   }
   throw new Error('Builds veranderde intussen. Probeer opnieuw.');
 }
+
+/* Niet vergeten (1/12/2026): vaste termijnen die ook zonder Claude blijven werken. Lijst in de privé-repo
+   (sixto-private/niet-vergeten.json, beheerd met niet_vergeten.py); de kleur volgt enkel uit de datum van vandaag.
+   Oranje = vandaag of binnen "vooraf" dagen, rood = te laat. Afgevinkt blijft nog 7 dagen doorgestreept staan. */
+const NV = 'sixto-private/contents/niet-vergeten.json';
+const isoDag = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dagenTot = iso => Math.round((Date.parse(iso) - Date.parse(isoDag(new Date()))) / 864e5);
+async function leesNV(token){
+  const res = await api(NV + '?ref=main', token); if(!res.ok) return null;
+  const j = await res.json(); return {sha: j.sha, items: JSON.parse(unb64(j.content)).items || []};
+}
+function toonNV(items){
+  const open = new Set([...document.querySelectorAll('#nv details[open]')].map(d => d.closest('li').dataset.id));
+  const lijst = items.filter(x => !x.gedaan || dagenTot(x.gedaan) > -7).sort((a, b) => a.datum.localeCompare(b.datum));
+  document.getElementById('nv').innerHTML = !lijst.length ? '' : '<div class="sec"><h3>Niet vergeten</h3><ul>' + lijst.map(x => {
+    const n = dagenTot(x.datum), kl = x.gedaan ? 'done' : n < 0 ? 'laat' : n <= (x.vooraf ?? 3) ? 'bijna' : '';
+    const dag = new Date(x.datum + 'T12:00').toLocaleDateString('nl-BE', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+    const rel = x.gedaan ? 'gedaan' : n < -1 ? (-n) + ' dagen te laat' : n === -1 ? '1 dag te laat' : n === 0 ? 'vandaag' : n === 1 ? 'morgen' : 'over ' + n + ' dagen';
+    return `<li class="tk ${kl}" data-id="${esc(x.id)}"><button class="tick" type="button" title="Afvinken" aria-label="Afvinken"></button><div class="t">` +
+      `<span class="wanneer">${dag} · ${rel}</span>${esc(x.tekst)}` +
+      (x.uitleg ? `<details${open.has(x.id) ? ' open' : ''}><summary>Hoe</summary><div>${esc(x.uitleg)}</div></details>` : '') + '</div></li>';
+  }).join('') + '</ul></div>';
+  document.querySelectorAll('#nv .tick').forEach(b => b.onclick = () => vinkNV(b.closest('li')));
+}
+let nvBezig = false;
+async function laadNV(){
+  const token = getToken(); if(!token || nvBezig) return;
+  try{ const r = await leesNV(token); if(r && !nvBezig) toonNV(r.items); }catch(e){}
+}
+async function vinkNV(li){
+  const token = getToken(); if(!token || nvBezig) return;
+  nvBezig = true; const aan = !li.classList.contains('done'); li.classList.toggle('done', aan);
+  try{
+    for(let i = 0; i < 2; i++){
+      const r = await leesNV(token); if(!r) break;
+      const x = r.items.find(y => y.id === li.dataset.id); if(!x) break;
+      x.gedaan = aan ? isoDag(new Date()) : null;
+      const res = await api(NV, token, {method:'PUT', body: JSON.stringify({message: aan ? 'Tom vinkt af' : 'Tom zet vinkje terug', sha: r.sha, content: b64(JSON.stringify({items: r.items}, null, 1))})});
+      if(res.ok){ toonNV(r.items); nvBezig = false; return; }
+      if(res.status !== 409 && res.status !== 422) break;
+    }
+  }catch(e){}
+  li.classList.toggle('done', !aan); nvBezig = false; alert('Vinkje niet bewaard. Offline, of geen schrijfrechten op sixto-private?');
+}
+setInterval(() => { if(document.visibilityState === 'visible') laadNV(); }, 60000);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') laadNV(); });
+laadNV();
 
 /* Zelf verversen: elke minuut (en bij terugkeren naar de app) kijken of Spaan een nieuwe versie schreef. */
 let busy = false;
