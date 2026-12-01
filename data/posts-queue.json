@@ -1,23 +1,6 @@
 {
   "posts": [
     {
-      "id": "router-table",
-      "title": "I built a router table",
-      "note": "ma 30/11 · nieuwe versie: schone doorgang met spanen",
-      "readyAt": "2026-11-30T09:51:40+00:00",
-      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-router-table/sixto_reel_router-table.mp4",
-      "igCaption": "I built a router table.\n\nI love shaping a neck by hand, with a spokeshave and a Shinto rasp. But a fixed starting point makes the process more uniform, and a bit quicker. So now a bit carves the back of the neck first, and I take it from there.\n\nWhat's the best tool you made yourself?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #RouterTable #GuitarNeck",
-      "igCaptionLong": "",
-      "ytTitle": "I built a router table for guitar necks | Sixto Custom Guitars",
-      "ytDescription": "What's the best tool you made yourself? I love shaping a neck by hand, with a spokeshave and a Shinto rasp. But a fixed starting point makes the process more uniform, and a bit quicker. So now a bit carves the back of the neck first, and I take it from there.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #routertable #guitarbuild #guitarneck",
-      "posted": {
-        "instagram": "2026-11-30T11:03:46.054Z",
-        "youtube": "2026-11-30T11:03:49.360Z"
-      },
-      "info": "nieuwe versie: schone doorgang met spanen",
-      "date": "2026-11-30"
-    },
-    {
       "id": "forma-feel",
       "title": "Forma: how heavy will it be? (extra)",
       "note": "di 1/12 · extra Forma-post van die week",
@@ -78,6 +61,31 @@
       "date": "2026-12-04"
     },
     {
+      "id": "three-woods",
+      "title": "Three old woods, three guitars (carrousel + Short)",
+      "note": "ma 7/12",
+      "readyAt": "2026-12-01T07:19:57+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/sixto_reel_three-woods.mp4",
+      "igCaption": "Three old woods, three guitars.\n\nRupes was demolition timber. Tignum was construction timber. The top of Solum was a set of oak floorboards. Tignum and Solum are prototypes: that is where I try new things.\n\nWhich one would you pick up first?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #ReclaimedWood #CustomGuitar",
+      "igCaptionLong": "",
+      "ytTitle": "Three old woods, three guitars | Sixto Custom Guitars",
+      "ytDescription": "Which one would you pick up first?\n\nSixto Rupes from demolition timber, Sixto Tignum from construction timber, Sixto Solum with a top of oak floorboards. Tignum and Solum are prototypes. Handbuilt in Belgium.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #reclaimedwood #customguitar #guitarbuild",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "carousel": [
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_01.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_02.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_03.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_04.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_05.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_06.jpg"
+      ],
+      "info": "",
+      "date": "2026-12-07"
+    },
+    {
       "id": "forma-send",
       "title": "Forma: want it for real? (extra)",
       "note": "do 10/12",
@@ -127,6 +135,23 @@
       },
       "info": "",
       "date": "2026-11-27"
+    },
+    {
+      "id": "router-table",
+      "title": "I built a router table",
+      "note": "ma 30/11 · nieuwe versie: schone doorgang met spanen",
+      "readyAt": "2026-11-30T09:51:40+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-router-table/sixto_reel_router-table.mp4",
+      "igCaption": "I built a router table.\n\nI love shaping a neck by hand, with a spokeshave and a Shinto rasp. But a fixed starting point makes the process more uniform, and a bit quicker. So now a bit carves the back of the neck first, and I take it from there.\n\nWhat's the best tool you made yourself?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #RouterTable #GuitarNeck",
+      "igCaptionLong": "",
+      "ytTitle": "I built a router table for guitar necks | Sixto Custom Guitars",
+      "ytDescription": "What's the best tool you made yourself? I love shaping a neck by hand, with a spokeshave and a Shinto rasp. But a fixed starting point makes the process more uniform, and a bit quicker. So now a bit carves the back of the neck first, and I take it from there.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #routertable #guitarbuild #guitarneck",
+      "posted": {
+        "instagram": "2026-11-30T11:03:46.054Z",
+        "youtube": "2026-11-30T11:03:49.360Z"
+      },
+      "info": "nieuwe versie: schone doorgang met spanen",
+      "date": "2026-11-30"
     },
     {
       "id": "forma-wood",
