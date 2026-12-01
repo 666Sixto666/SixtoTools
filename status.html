@@ -1166,12 +1166,23 @@ let shownDay = new Date().toDateString();
    en het verzoek wist (Decision 032, 047). */
 const REQ = 'sixto-private/contents/requests/update.json', DONE = 'sixto-private/contents/requests/done.json';
 const b64 = s => btoa(unescape(encodeURIComponent(s))), unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+let bewaardeNotitie = '';
 async function showRequest(token){
   const res = await api(REQ + '?ref=main', token);
   const note = document.getElementById('reqnote'), btn = document.getElementById('reqbtn'), txt = document.getElementById('reqtxt');
   if(res.ok){
     const j = await res.json(); let r = {};
     try{ r = JSON.parse(unb64(j.content)); }catch(e){}
+    // Mislukt (door de wachter gemeld) of al een kwartier niets (pc uit): niet stil blijven, knop weer vrij.
+    bewaardeNotitie = r.note || '';
+    const stil = !r.mislukt && r.requestedAt && Date.now() - Date.parse(r.requestedAt) > 15 * 60000;
+    if(r.mislukt || stil){
+      note.textContent = (r.mislukt ? (r.mislukt.tegoed ? 'Claude niet beschikbaar: het tegoed is even op' : 'Claude niet beschikbaar') +
+        ' (geprobeerd ' + hhmm(r.mislukt.at) + '). Je vraag blijft staan, ik probeer het om de 20 minuten opnieuw.'
+        : 'Nog niets sinds ' + hhmm(r.requestedAt) + '. Staat de pc aan?') +
+        ' Builds, Posts en Niet vergeten werken gewoon.' + (r.note ? ` Je notitie: "${r.note}"` : '');
+      btn.disabled = false; btn.style.opacity = 1; txt.style.display = ''; spaanToestand(); return j.sha;
+    }
     note.textContent = 'Gevraagd' + (r.requestedAt ? ' op ' + hhmm(r.requestedAt) : '') + (r.note ? ` ("${r.note}")` : '') +
       '. Spaan start binnen een minuut; de nieuwe status staat er na ± 5 minuten (als de pc aanstaat).';
     btn.disabled = true; btn.style.opacity = .5; txt.style.display = 'none'; spaanToestand(); return j.sha;
@@ -1181,9 +1192,9 @@ async function showRequest(token){
 async function requestUpdate(){
   const token = getToken(); if(!token) return;
   const btn = document.getElementById('reqbtn'); if(btn.disabled) return; btn.disabled = true; spaanToestand();
-  const note = document.getElementById('reqtxt').value.trim();
-  const body = JSON.stringify(Object.assign({requestedAt: new Date().toISOString(), from: 'status'}, note ? {note} : {}));
   const sha = await showRequest(token);
+  const note = document.getElementById('reqtxt').value.trim() || (sha ? bewaardeNotitie : '');   // notitie van een mislukte vraag niet verliezen
+  const body = JSON.stringify(Object.assign({requestedAt: new Date().toISOString(), from: 'status'}, note ? {note} : {}));
   const res = await api(REQ, token, {method:'PUT', body: JSON.stringify(Object.assign({message:'Tom vraagt een nieuwe statusupdate', content: b64(body)}, sha ? {sha} : {}))});
   if(!res.ok){ document.getElementById('reqnote').textContent = 'Verzoek mislukt (' + res.status + '). Heeft het token schrijfrechten op sixto-private?'; btn.disabled = false; return; }
   document.getElementById('reqtxt').value = '';
