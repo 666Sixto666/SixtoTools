@@ -1201,9 +1201,9 @@ async function requestUpdate(){
   await showRequest(token);
 }
 
-/* Afvinken in Status zelf: punten in "Nu", "Voorstel voor …" en "Wacht op Tom". Een vinkje staat meteen doorgestreept
+/* Afvinken in Status zelf: punten in "Nu", "Voorstel voor …" en "Spaan wacht op Tom". Een vinkje staat meteen doorgestreept
    (requests/done.json, alle toestellen); Spaan haalt het punt weg bij de volgende update en wist dan het vinkje. */
-const TICKABLE = /^(Nu|Voorstel voor|Wacht op Tom)/;
+const TICKABLE = /^(Nu|Voorstel voor|Spaan wacht op Tom)/;
 let doneItems = [], doneSha = null;
 async function loadDone(token){
   const res = await api(DONE + '?ref=main', token);
@@ -1218,10 +1218,10 @@ function paintTicks(){
 }
 
 /* Spaan uit de Ploeg (28/11/2026): geen tekst, enkel zijn toestand, uit wat al op de pagina staat (geen extra verzoeken).
-   werkt = er ligt een verzoek voor een update · wacht = open punten bij "Wacht op Tom" (springt, met aantal) · rust = slaapt. */
-const openPunten = () => [...document.querySelectorAll('#doc h2')].filter(h => /^(Nu\b|Wacht op Tom)/.test(h.textContent.trim()) && h.nextElementSibling)
+   werkt = er ligt een verzoek voor een update · wacht = open punten bij "Spaan wacht op Tom" (springt, met aantal) · rust = slaapt. */
+const openPunten = () => [...document.querySelectorAll('#doc h2')].filter(h => /^(Nu\b|Spaan wacht op Tom)/.test(h.textContent.trim()) && h.nextElementSibling)
   .flatMap(h => [...h.nextElementSibling.querySelectorAll('li[data-k]:not(.done)')].map(li => ({h, li})));
-const naarWacht = () => { const p = openPunten()[0]; const h = p ? p.h : [...document.querySelectorAll('#doc h2')].find(x => /^Wacht op Tom/.test(x.textContent.trim()));
+const naarWacht = () => { const p = openPunten()[0]; const h = p ? p.h : [...document.querySelectorAll('#doc h2')].find(x => /^Spaan wacht op Tom/.test(x.textContent.trim()));
   kies('nu'); if(h) h.scrollIntoView({behavior:'smooth'}); };
 function spaanToestand(){
   const f = document.getElementById('spaan'), n = openPunten().length;
@@ -1314,7 +1314,7 @@ async function load(){
 }
 
 /* Tabbladen onderaan, met vaste volgorde per tab (30/11/2026). */
-const TABS = {nu: [/^Nu\b/, /^Voorstel voor/, /^Wacht op Tom/, /^Spaan neemt over/, /^Klanten/, /^Content/, /^Mailbox/, /^Deze week/],
+const TABS = {nu: [/^Nu\b/, /^Voorstel voor/, /^Spaan wacht op Tom/, /^Spaan volgt op/, /^Klanten/, /^Content/, /^Mailbox/, /^Deze week/],
   builds: [/^Builds/], cijfers: [/^Cijfers/, /^Voorstel van Spaan/]};
 function tabs(){
   const doc = document.getElementById('doc');
