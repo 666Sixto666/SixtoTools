@@ -1,23 +1,6 @@
 {
   "posts": [
     {
-      "id": "forma-feel",
-      "title": "Forma: how heavy will it be? (extra)",
-      "note": "di 1/12 · extra Forma-post van die week",
-      "readyAt": "2026-11-27T07:19:51+00:00",
-      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-forma-feel/sixto_reel_forma-feel.mp4",
-      "igCaption": "How heavy will it be? Will the neck dip?\n\nSixto Forma tells you before a single piece of wood is cut. Draw your guitar and it works out the weight, how it hangs on a strap, how it sits on your leg and how far up the neck your hand gets.\n\nToo heavy? Tap Chambered: hollow wings inside, the top stays closed. This one got about 0.3 kg lighter, same shape, same look.\n\nNew: save your design as a link and open it again any time.\n\nFree, in your browser, on your phone too. Link in bio. Like what you made? Send it to me and we talk about building it, by hand, one of a kind.\n\nHow heavy is your favourite guitar?\n\n#SixtoCustomGuitars #CustomGuitar #GuitarDesign #Luthier #HandmadeGuitar",
-      "igCaptionLong": "",
-      "ytTitle": "How heavy will your guitar be? Will the neck dip? Sixto Forma tells you first",
-      "ytDescription": "How heavy is your favourite guitar?\n\nDraw your own guitar in Sixto Forma and see how it will feel before the wood is cut: weight, balance on a strap, seated, high frets. Too heavy? Tap Chambered and it gets lighter, same shape. Save your design as a link and open it again any time. Free, in your browser.\n\nSixto Forma: https://sixtocustomguitars.github.io/forma/?ref=youtube\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#customguitar #guitardesign #luthier #handmadeguitar #guitar",
-      "posted": {
-        "instagram": "2026-12-01T11:13:33.424Z",
-        "youtube": "2026-12-01T11:13:36.248Z"
-      },
-      "info": "extra Forma-post van die week",
-      "date": "2026-12-01"
-    },
-    {
       "id": "horreum-barn",
       "title": "Horreum: this guitar was a barn (carrousel + Short)",
       "note": "do 3/12 · Instagram: carrousel (7 foto's) · YouTube: de video",
@@ -47,12 +30,12 @@
       "id": "neck-carve-jig",
       "title": "A new jig for the router table",
       "note": "vr 4/12",
-      "readyAt": "2026-11-29T07:16:25+00:00",
+      "readyAt": "2026-12-03T07:20:10+00:00",
       "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-neck-carve-jig/sixto_reel_neck-carve-jig.mp4",
-      "igCaption": "A new jig for the router table.\n\nPrinted saddles sit on the frets and carry a wooden fence. That way the cutter can reach higher than the fretboard, which should give a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #Jig",
-      "igCaptionLong": "A new jig for the router table.\n\nPrinted saddles sit on the frets and carry a wooden fence. That way the cutter can reach higher than the fretboard, which should give a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #Jig",
-      "ytTitle": "A printed neck carving jig for the router table | Sixto Custom Guitars",
-      "ytDescription": "Printed saddles sit on the frets and carry a wooden fence. That way the cutter can reach higher than the fretboard, which should give a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #guitarneck #jig #guitarbuild",
+      "igCaption": "A new jig for the router table, at work on Horreum's neck.\n\nPrinted saddles sit on the frets and carry a wooden rail, so the cutter can reach higher than the fretboard. That gives a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #Jig",
+      "igCaptionLong": "A new jig for the router table, at work on Horreum's neck.\n\nPrinted saddles sit on the frets and carry a wooden rail, so the cutter can reach higher than the fretboard. That gives a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #Jig",
+      "ytTitle": "Carving a guitar neck on the router table with a printed jig | Sixto Custom Guitars",
+      "ytDescription": "Which part of a neck matters most to your hand?\n\nPrinted saddles sit on the frets and carry a wooden rail, so the cutter can reach higher than the fretboard. That gives a rounder back of the neck. The rest stays hand work.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #guitarneck #jig #guitarbuild",
       "posted": {
         "instagram": null,
         "youtube": null
@@ -169,6 +152,23 @@
       },
       "info": "nieuwe versie: schone doorgang met spanen",
       "date": "2026-11-30"
+    },
+    {
+      "id": "forma-feel",
+      "title": "Forma: how heavy will it be? (extra)",
+      "note": "di 1/12 · extra Forma-post van die week",
+      "readyAt": "2026-11-27T07:19:51+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-forma-feel/sixto_reel_forma-feel.mp4",
+      "igCaption": "How heavy will it be? Will the neck dip?\n\nSixto Forma tells you before a single piece of wood is cut. Draw your guitar and it works out the weight, how it hangs on a strap, how it sits on your leg and how far up the neck your hand gets.\n\nToo heavy? Tap Chambered: hollow wings inside, the top stays closed. This one got about 0.3 kg lighter, same shape, same look.\n\nNew: save your design as a link and open it again any time.\n\nFree, in your browser, on your phone too. Link in bio. Like what you made? Send it to me and we talk about building it, by hand, one of a kind.\n\nHow heavy is your favourite guitar?\n\n#SixtoCustomGuitars #CustomGuitar #GuitarDesign #Luthier #HandmadeGuitar",
+      "igCaptionLong": "",
+      "ytTitle": "How heavy will your guitar be? Will the neck dip? Sixto Forma tells you first",
+      "ytDescription": "How heavy is your favourite guitar?\n\nDraw your own guitar in Sixto Forma and see how it will feel before the wood is cut: weight, balance on a strap, seated, high frets. Too heavy? Tap Chambered and it gets lighter, same shape. Save your design as a link and open it again any time. Free, in your browser.\n\nSixto Forma: https://sixtocustomguitars.github.io/forma/?ref=youtube\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#customguitar #guitardesign #luthier #handmadeguitar #guitar",
+      "posted": {
+        "instagram": "2026-12-01T11:13:33.424Z",
+        "youtube": "2026-12-01T11:13:36.248Z"
+      },
+      "info": "extra Forma-post van die week",
+      "date": "2026-12-01"
     },
     {
       "id": "forma-wood",
