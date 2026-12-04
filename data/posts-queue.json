@@ -44,31 +44,6 @@
       "date": "2026-12-07"
     },
     {
-      "id": "three-woods",
-      "title": "Three old woods, three guitars (carrousel + Short)",
-      "note": "ma 7/12",
-      "readyAt": "2026-12-01T07:19:57+00:00",
-      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/sixto_reel_three-woods.mp4",
-      "igCaption": "Three old woods, three guitars.\n\nRupes was demolition timber. Tignum was construction timber. The top of Solum was a set of oak floorboards. Tignum and Solum are prototypes: that is where I try new things.\n\nWhich one would you pick up first?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #ReclaimedWood #CustomGuitar",
-      "igCaptionLong": "",
-      "ytTitle": "Three old woods, three guitars | Sixto Custom Guitars",
-      "ytDescription": "Which one would you pick up first?\n\nSixto Rupes from demolition timber, Sixto Tignum from construction timber, Sixto Solum with a top of oak floorboards. Tignum and Solum are prototypes. Handbuilt in Belgium.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #reclaimedwood #customguitar #guitarbuild",
-      "posted": {
-        "instagram": null,
-        "youtube": null
-      },
-      "carousel": [
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_01.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_02.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_03.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_04.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_05.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_06.jpg"
-      ],
-      "info": "",
-      "date": "2026-12-07"
-    },
-    {
       "id": "horreum-tap",
       "title": "How the frets go in",
       "note": "wo 9/12",
@@ -118,6 +93,31 @@
       },
       "info": "",
       "date": "2026-12-11"
+    },
+    {
+      "id": "three-woods",
+      "title": "Three old woods, three guitars (carrousel + Short)",
+      "note": "ma 14/12",
+      "readyAt": "2026-12-01T07:19:57+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/sixto_reel_three-woods.mp4",
+      "igCaption": "Three old woods, three guitars.\n\nRupes was demolition timber. Tignum was construction timber. The top of Solum was a set of oak floorboards. Tignum and Solum are prototypes: that is where I try new things.\n\nWhich one would you pick up first?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #ReclaimedWood #CustomGuitar",
+      "igCaptionLong": "",
+      "ytTitle": "Three old woods, three guitars | Sixto Custom Guitars",
+      "ytDescription": "Which one would you pick up first?\n\nSixto Rupes from demolition timber, Sixto Tignum from construction timber, Sixto Solum with a top of oak floorboards. Tignum and Solum are prototypes. Handbuilt in Belgium.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #reclaimedwood #customguitar #guitarbuild",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "carousel": [
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_01.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_02.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_03.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_04.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_05.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-three-woods/woods_06.jpg"
+      ],
+      "info": "",
+      "date": "2026-12-14"
     },
     {
       "id": "neck-broke",
