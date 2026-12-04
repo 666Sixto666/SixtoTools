@@ -1,9 +1,26 @@
 {
   "posts": [
     {
+      "id": "neck-carve-jig",
+      "title": "A new jig for the router table",
+      "note": "vr 4/12",
+      "readyAt": "2026-12-03T07:20:10+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-neck-carve-jig/sixto_reel_neck-carve-jig.mp4",
+      "igCaption": "A new jig for the router table, at work on Horreum's neck.\n\nPrinted saddles sit on the frets and carry a wooden rail, so the cutter can reach higher than the fretboard. That gives a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #Jig",
+      "igCaptionLong": "A new jig for the router table, at work on Horreum's neck.\n\nPrinted saddles sit on the frets and carry a wooden rail, so the cutter can reach higher than the fretboard. That gives a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #Jig",
+      "ytTitle": "Carving a guitar neck on the router table with a printed jig | Sixto Custom Guitars",
+      "ytDescription": "Which part of a neck matters most to your hand?\n\nPrinted saddles sit on the frets and carry a wooden rail, so the cutter can reach higher than the fretboard. That gives a rounder back of the neck. The rest stays hand work.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #guitarneck #jig #guitarbuild",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "",
+      "date": "2026-12-04"
+    },
+    {
       "id": "horreum-barn",
       "title": "Horreum: this guitar was a barn (carrousel + Short)",
-      "note": "do 3/12 · Instagram: carrousel (7 foto's) · YouTube: de video",
+      "note": "ma 7/12 · Instagram: carrousel (7 foto's) · YouTube: de video",
       "readyAt": "2026-11-26T11:01:00+00:00",
       "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/sixto_reel_horreum-barn.mp4",
       "igCaption": "This guitar was a barn.\n\nOld-growth pine, over a hundred years in a barn. Nails out, a shape on the boards, two hollow wings around a solid centre block, black grain filler, an ebony fretboard with wooden dots. Not finished yet.\n\nWhich old wood would you want your guitar made of?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #ReclaimedWood #SemiHollow",
@@ -24,24 +41,7 @@
         "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_07.jpg"
       ],
       "info": "Instagram: carrousel (7 foto's) · YouTube: de video",
-      "date": "2026-12-03"
-    },
-    {
-      "id": "neck-carve-jig",
-      "title": "A new jig for the router table",
-      "note": "vr 4/12",
-      "readyAt": "2026-12-03T07:20:10+00:00",
-      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-neck-carve-jig/sixto_reel_neck-carve-jig.mp4",
-      "igCaption": "A new jig for the router table, at work on Horreum's neck.\n\nPrinted saddles sit on the frets and carry a wooden rail, so the cutter can reach higher than the fretboard. That gives a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #Jig",
-      "igCaptionLong": "A new jig for the router table, at work on Horreum's neck.\n\nPrinted saddles sit on the frets and carry a wooden rail, so the cutter can reach higher than the fretboard. That gives a rounder back of the neck. The rest stays hand work.\n\nWhich part of a neck matters most to your hand?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #Jig",
-      "ytTitle": "Carving a guitar neck on the router table with a printed jig | Sixto Custom Guitars",
-      "ytDescription": "Which part of a neck matters most to your hand?\n\nPrinted saddles sit on the frets and carry a wooden rail, so the cutter can reach higher than the fretboard. That gives a rounder back of the neck. The rest stays hand work.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #guitarneck #jig #guitarbuild",
-      "posted": {
-        "instagram": null,
-        "youtube": null
-      },
-      "info": "",
-      "date": "2026-12-04"
+      "date": "2026-12-07"
     },
     {
       "id": "three-woods",
