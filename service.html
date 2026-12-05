@@ -133,6 +133,9 @@ textarea{resize:vertical;min-height:60px;}
 .sheet-handle{width:36px;height:4px;background:var(--line);border-radius:3px;margin:0 auto 14px auto;}
 .sheet h3{margin:0 0 14px 0;font-size:18px;}
 
+.backfab{position:fixed;left:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:30;display:none;
+  min-height:52px;padding:0 20px;border-radius:26px;border:1px solid var(--line);background:var(--card2);color:var(--text);
+  font-family:inherit;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;}
 .tabbar{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--bg2);
   border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);}
 .tabbar button{flex:1;background:none;border:none;color:var(--text-dim);padding:10px 4px 8px 4px;
@@ -216,6 +219,7 @@ textarea.step-note,input.step-note{min-height:0;height:auto;resize:none;padding:
 </div>
 
 <button class="fab" onclick="openNewJobSheet()">+</button>
+<button class="backfab" id="backFab" onclick="backToList()">← Terug</button>
 
 <div id="overlayRoot"></div>
 
@@ -951,7 +955,76 @@ function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(
 
 /* ---------- State ---------- */
 let state = { tab: 'jobs', jobs: loadJobs(), currentJobId: null, filter: 'alle' };
-function persist(){ saveJobs(state.jobs); }
+function persist(){ saveJobs(state.jobs); schedulePush(); }
+
+/* ---------- Sync naar sixto-private (5/12/2026, Spaan) ----------
+   Klussen bevatten klantnamen: enkel de PRIVÉ-repo. Zelfde token als Builds en Status (zelfde sleutel in deze browser).
+   Zelfde regels als Builds: nooit een oude kopie over een niet-verzonden wijziging; eerste sync op een toestel met
+   eigen klussen voegt samen (niets gaat verloren). Templates gaan mee als back-up, maar worden enkel op een leeg toestel overgenomen. */
+const SV_OWNER = '666sixto666', SV_REPO = 'sixto-private', SV_PATH = 'data/service-sync.json';
+const GH_TOKEN_KEY = 'sixto_tools_gh_token';
+const SV_DIRTY_KEY = 'sixto_service_dirty_v1', SV_SEEN_KEY = 'sixto_service_synced_v1';
+let svDirty = localStorage.getItem(SV_DIRTY_KEY) === '1';
+let svSync = { lastAt: localStorage.getItem(SV_SEEN_KEY) || null, sha: null, busy: false, err: null };
+let svTimer = null;
+function getGhToken(){ return localStorage.getItem(GH_TOKEN_KEY) || ''; }
+function svApi(){ return `https://api.github.com/repos/${SV_OWNER}/${SV_REPO}/contents/${SV_PATH}`; }
+function svHeaders(){ return { Authorization: 'Bearer ' + getGhToken(), Accept: 'application/vnd.github+json' }; }
+function schedulePush(){
+  svDirty = true; localStorage.setItem(SV_DIRTY_KEY, '1');
+  if(!getGhToken()) return;
+  clearTimeout(svTimer); svTimer = setTimeout(svPush, 3000);
+}
+async function svPush(){
+  if(!getGhToken()) return;
+  if(svSync.busy){ schedulePush(); return; }
+  svSync.busy = true;
+  try{
+    const payload = { updatedAt: new Date().toISOString(), templates: loadTemplates(), jobs: state.jobs };
+    const m = await fetch(svApi() + '?ref=main', { cache: 'no-store', headers: svHeaders() });
+    const body = { message: 'Sync vanaf Sixto Service', branch: 'main', content: btoa(unescape(encodeURIComponent(JSON.stringify(payload)))) };
+    if(m.ok){ body.sha = (await m.json()).sha; } else if(m.status !== 404){ throw new Error('HTTP ' + m.status); }
+    const p = await fetch(svApi(), { method: 'PUT', headers: Object.assign({'Content-Type': 'application/json'}, svHeaders()), body: JSON.stringify(body) });
+    if(!p.ok){ const j = await p.json().catch(()=>({})); throw new Error(j.message || ('HTTP ' + p.status)); }
+    const j = await p.json(); svSync.sha = (j.content && j.content.sha) || null;
+    svSync.lastAt = payload.updatedAt; localStorage.setItem(SV_SEEN_KEY, payload.updatedAt);
+    svDirty = false; localStorage.removeItem(SV_DIRTY_KEY); svSync.err = null;
+  }catch(e){ svSync.err = e.message; }
+  finally{ svSync.busy = false; }
+}
+async function svPull(silent){
+  if(svDirty || !getGhToken() || svSync.busy) return;
+  try{
+    const m = await fetch(svApi() + '?ref=main', { cache: 'no-store', headers: svHeaders() });
+    if(m.status === 404){ if(state.jobs.length) schedulePush(); return; } // nog niets online: dit toestel zet de eerste versie
+    if(!m.ok) throw new Error('HTTP ' + m.status);
+    const { sha } = await m.json();
+    if(sha === svSync.sha) return;
+    const r = await fetch(`https://api.github.com/repos/${SV_OWNER}/${SV_REPO}/git/blobs/${sha}`, { cache: 'no-store', headers: { Authorization: 'Bearer ' + getGhToken(), Accept: 'application/vnd.github.raw' } });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const p = await r.json();
+    if(svDirty) return; // een tik tijdens het ophalen: die gaat voor
+    if(!svSync.lastAt){
+      const remote = p.jobs || [];
+      if(state.jobs.length){ // eerste sync op een toestel met eigen klussen: samenvoegen
+        const ids = new Set(remote.map(j => j.id));
+        state.jobs = remote.concat(state.jobs.filter(j => !ids.has(j.id)));
+        saveJobs(state.jobs); svSync.sha = sha; schedulePush();
+        if(!silent) render(); return;
+      }
+      if(p.templates && p.templates.length) saveTemplates(p.templates); // leeg toestel: ook de templates overnemen
+    } else if(p.updatedAt && p.updatedAt <= svSync.lastAt){ svSync.sha = sha; return; }
+    state.jobs = p.jobs || []; saveJobs(state.jobs);
+    svSync.sha = sha; svSync.lastAt = p.updatedAt || new Date().toISOString(); localStorage.setItem(SV_SEEN_KEY, svSync.lastAt); svSync.err = null;
+    if(!silent) render();
+  }catch(e){ svSync.err = e.message; }
+}
+function svStatusText(){
+  if(!getGhToken()) return 'Geen sleutel in deze browser: open Builds via de Werkplaats en geef daar de sleutel in. Tot dan staan je klussen enkel op dit toestel.';
+  if(svSync.err) return 'Back-up mislukt: ' + svSync.err + '. Je klussen staan veilig op dit toestel; er wordt opnieuw geprobeerd.';
+  if(svDirty) return 'Wijziging wordt verzonden…';
+  return svSync.lastAt ? 'Back-up online (privé), laatst ' + new Date(svSync.lastAt).toLocaleString('nl-BE', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) + '.' : 'Back-up online (privé).';
+}
 function getJob(id){ return state.jobs.find(j=>j.id===id); }
 
 function jobProgress(j){
@@ -973,6 +1046,7 @@ function goto(tab){
 
 function render(){
   const main = document.getElementById('main');
+  document.getElementById('backFab').style.display = state.currentJobId ? 'block' : 'none';
   const sub = document.getElementById('headerSub');
   if(state.currentJobId){
     sub.textContent = 'Klus detail';
@@ -1225,26 +1299,26 @@ function saveEditJob(jobId){
 }
 
 /* ---------- Template actions ---------- */
-function templateRename(ti, val){ const t=loadTemplates(); t[ti].name=val; saveTemplates(t); }
-function templateEditStep(ti,si,val){ const t=loadTemplates(); t[ti].steps[si]=val; saveTemplates(t); }
-function templateDeleteStep(ti,si){ const t=loadTemplates(); t[ti].steps.splice(si,1); saveTemplates(t); render(); }
+function templateRename(ti, val){ const t=loadTemplates(); t[ti].name=val; saveTemplates(t); schedulePush(); }
+function templateEditStep(ti,si,val){ const t=loadTemplates(); t[ti].steps[si]=val; saveTemplates(t); schedulePush(); }
+async function templateDeleteStep(ti,si){ if(!await appConfirm('Deze stap uit de template verwijderen?')) return; const t=loadTemplates(); t[ti].steps.splice(si,1); saveTemplates(t); schedulePush(); render(); }
 function templateAddStep(ti){
   const input = document.getElementById('newstep-'+ti);
   const val = input.value.trim(); if(!val) return;
-  const t=loadTemplates(); t[ti].steps.push(val); saveTemplates(t); render();
+  const t=loadTemplates(); t[ti].steps.push(val); saveTemplates(t); schedulePush(); render();
 }
 async function templateDelete(ti){
   const t=loadTemplates();
   if(t.length<=1){ appAlert('Er moet minstens één template overblijven.'); return; }
   if(!await appConfirm('Deze template verwijderen?')) return;
-  t.splice(ti,1); saveTemplates(t); render();
+  t.splice(ti,1); saveTemplates(t); schedulePush(); render();
 }
 function templateAddNew(){
-  const t=loadTemplates(); t.push({name:'Nieuwe template', steps:[]}); saveTemplates(t); render();
+  const t=loadTemplates(); t.push({name:'Nieuwe template', steps:[]}); saveTemplates(t); schedulePush(); render();
 }
 async function resetTemplates(){
   if(await appConfirm('Standaard templates herstellen naar origineel? Eigen templates gaan verloren.')){
-    saveTemplates(JSON.parse(JSON.stringify(DEFAULT_TEMPLATES))); render();
+    saveTemplates(JSON.parse(JSON.stringify(DEFAULT_TEMPLATES))); schedulePush(); render();
   }
 }
 
@@ -1262,8 +1336,8 @@ function openMenu(){
     <label style="margin-top:14px;">Importeer back-up</label>
     <input type="file" id="importFile" accept="application/json">
     <button class="btn secondary block" style="margin-top:10px;" onclick="importData()">⬆ Importeer</button>
-    <div class="small-note">Exporteer regelmatig een back-up. Deze tool draait op een vaste link — open dezelfde link op laptop en telefoon voor dezelfde app, maar de data zelf blijft lokaal per toestel/browser opgeslagen. Gebruik export/import om data over te zetten (bv. via iCloud Drive).</div>
-    <div class="small-note" style="margin-top:14px;">Sixto Custom Guitars · Service · lokale opslag in deze browser.</div>
+    <div class="small-note">${esc(svStatusText())}</div>
+    <div class="small-note" style="margin-top:14px;">Sixto Custom Guitars · Service · je klussen staan op dit toestel en, met de sleutel, ook als privé-back-up online, gelijk op al je toestellen.</div>
   `;
   openSheet('Instellingen', html);
 }
@@ -1342,7 +1416,18 @@ function toast(msg){
 }
 
 /* ---------- Init ---------- */
-render();
+(async function initApp(){
+  render();
+  if(getGhToken()){
+    if(svDirty) await svPush(); // eerst een niet-verzonden wijziging versturen
+    await svPull(false);
+  }
+  setInterval(()=>{ if(document.visibilityState==='visible') svPull(false); }, 30000);
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.visibilityState==='hidden' && svDirty && getGhToken()){ clearTimeout(svTimer); svPush(); }
+    if(document.visibilityState==='visible') svPull(false);
+  });
+})();
 </script>
 </body>
 </html>
