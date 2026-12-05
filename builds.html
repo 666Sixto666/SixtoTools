@@ -98,11 +98,12 @@ textarea{resize:vertical;min-height:60px;}
 .step{display:flex;align-items:flex-start;gap:8px;background:var(--card);border:1px solid var(--line);
   border-radius:10px;padding:8px 8px 8px 12px;margin-bottom:7px;}
 .step.checked{opacity:.55;}
-.step .box{width:30px;height:30px;border-radius:8px;border:2px solid var(--wood-d);flex-shrink:0;
+.step .box{width:40px;height:40px;border-radius:8px;border:2px solid var(--wood-d);flex-shrink:0;
   margin-top:-2px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#1a1310;}
 .step.checked .box{background:var(--wood);border-color:var(--wood);}
 .step .stext{flex:1;font-size:14.5px;line-height:1.35;padding-top:4px;}
 .step.checked .stext{text-decoration:line-through;text-decoration-color:var(--text-dim);}
+.step .stitle{cursor:pointer;padding:8px 0;}
 .step .del{color:var(--text-dim);font-size:16px;padding:10px 8px;margin:-8px -6px -8px 0;}
 .step-note{width:100%;background:transparent;border:none;border-top:1px dashed var(--line);
   color:var(--text-dim);font-size:12.5px;margin-top:6px;padding-top:6px;font-family:inherit;}
@@ -503,15 +504,19 @@ const DEFAULT_TEMPLATE = [
    "Truss rod kanaal gefreesd",
    "Truss rod geplaatst",
    "Headstock vorm/hoek gemaakt (bv. scarf joint of peghead zagen)",
-   "Peghead veneer geplaatst (indien van toepassing)",
    "Fretboard verhard/gestabiliseerd (indien zacht hout)",
-   "Fretboard radius geschuurd",
    "Fret slots gezaagd",
-   "Inlays en side dots geplaatst (indien van toepassing)",
    "Fretboard op hals gelijmd",
-   "Halsprofiel gecarved (achterkant vorm)",
+   "Fretboard radius geschuurd",
+   "Inlays en side dots geplaatst (indien van toepassing)",
    "Frets geplaatst",
-   "Frets afgewerkt: level, crown, polish en fret ends",
+   "Hals op dikte getaperd (vlakke rug), vóór het carven",
+   "Halsprofiel gecarved (achterkant vorm)",
+   "Scarf joint gelijmd (indien van toepassing)",
+   "Zijvleugels aan de kop gelijmd (indien nodig)",
+   "Peghead veneer geplaatst (indien van toepassing)",
+   "Kop op vorm, overgangen kop en hiel afgewerkt",
+   "Hals stijfheid getest: buigt niet te veel, anders verstevigen",
    "Hals fijn afgewerkt/geschuurd rond de frets, klaar voor lak/was"
   ]
  },
@@ -550,6 +555,7 @@ const DEFAULT_TEMPLATE = [
   "phase": "Afwerking – Hals",
   "steps": [
    "Hals geschuurd tot eindkorrel",
+   "Kop afgewerkt: kleur of lak op de kopvoorkant (indien van toepassing)",
    "Bijenwas aangebracht",
    "Gepolijst/gebufferd"
   ]
@@ -570,6 +576,7 @@ const DEFAULT_TEMPLATE = [
  {
   "phase": "Setup & String-up",
   "steps": [
+   "Frets afgewerkt: level, crown, polish en fret ends",
    "Kam (nut) gemaakt en afgesteld",
    "Eerste besnaring",
    "Halskromming ingesteld (truss rod)",
@@ -585,6 +592,7 @@ const DEFAULT_TEMPLATE = [
    "Speelbaarheid getest over volledige hals",
    "Geluid getest / beoordeeld",
    "Na 1–2 weken rust: hals en setup opnieuw nagekeken (acclimatiseren)",
+   "Hoge frets nagekeken op buzz en waar nodig bijgewerkt",
    "Geluidsdemo opgenomen",
    "Eindfoto's gemaakt (studio/daglicht)"
   ]
@@ -786,11 +794,13 @@ function commitBuildPhaseOrder(buildId, list){
 
 function nextSteps(b, limit){
   const out = [];
+  /* "(indien ...)"-stappen niet tonen als de build er in die fase al voorbij is (een latere stap in de fase is afgevinkt). */
   for(let pi=0; pi<b.checklist.length; pi++){
     const ph = b.checklist[pi];
+    const lastDone = ph.steps.map(s=>!!s.checked).lastIndexOf(true);
     for(let si=0; si<ph.steps.length; si++){
       const s = ph.steps[si];
-      if(!s.checked){
+      if(!s.checked && !(/\(indien /.test(s.text) && si < lastDone)){
         out.push({phase: ph.phase, text: s.text, pi, si});
         if(out.length>=limit) return out;
       }
@@ -1001,7 +1011,7 @@ function renderStep(b,pi,si,s,canReorder){
     ${canReorder?'<span class="drag-handle">⠿</span>':''}
     <div class="box" onclick="toggleStep('${b.id}',${pi},${si})">${s.checked?'✓':''}</div>
     <div class="stext">
-      ${esc(s.text)}${s.photoPrompt?' <span title="Vraagt om foto bij afvinken">📷</span>':''}
+      <div class="stitle" onclick="toggleStep('${b.id}',${pi},${si})">${esc(s.text)}${s.photoPrompt?' <span title="Vraagt om foto bij afvinken">📷</span>':''}</div>
       <textarea class="step-note" placeholder="Notitie (optioneel)" onchange="updateStepNote('${b.id}',${pi},${si},this.value)">${esc(s.note||'')}</textarea>
     </div>
     <div class="del" onclick="deleteBuildStep('${b.id}',${pi},${si})">✕</div>
@@ -1243,8 +1253,9 @@ function addBuildStep(buildId,pi){
   b.checklist[pi].steps.push({id:uid(), text, checked:false, note:'', date:null});
   persist(); render(); loadPhotos(buildId);
 }
-function deleteBuildStep(buildId,pi,si){
+async function deleteBuildStep(buildId,pi,si){
   const b = getBuild(buildId);
+  if(!await appConfirm('Deze stap verwijderen?')) return;
   b.checklist[pi].steps.splice(si,1);
   persist(); render(); loadPhotos(buildId);
 }
