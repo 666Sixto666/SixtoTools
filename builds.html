@@ -157,6 +157,9 @@ textarea{resize:vertical;min-height:60px;}
 .sheet-handle{width:36px;height:4px;background:var(--line);border-radius:3px;margin:0 auto 14px auto;}
 .sheet h3{margin:0 0 14px 0;font-size:18px;}
 
+.backfab{position:fixed;left:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:30;display:none;
+  min-height:52px;padding:0 20px;border-radius:26px;border:1px solid var(--line);background:var(--card2);color:var(--text);
+  font-family:inherit;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;}
 .tabbar{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--bg2);
   border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);}
 .tabbar button{flex:1;background:none;border:none;color:var(--text-dim);padding:10px 4px 8px 4px;
@@ -277,6 +280,7 @@ textarea.step-note,input.step-note{min-height:0;height:auto;resize:none;padding:
 </div>
 
 <button class="fab" onclick="openNewBuildSheet()">+</button>
+<button class="backfab" id="backFab" onclick="backToList()">← Terug</button>
 
 <div id="overlayRoot"></div>
 <div id="modalRoot"></div>
@@ -683,6 +687,7 @@ function goto(tab){
 
 function render(){
   const main = document.getElementById('main');
+  document.getElementById('backFab').style.display = state.currentBuildId ? 'block' : 'none';
   const sub = document.getElementById('headerSub');
   if(state.currentBuildId){
     sub.textContent = 'Build detail';
@@ -755,7 +760,7 @@ function commitTemplateOrder(pi, list){
   const changed = domOrder.some((oldIdx,newIdx)=>oldIdx!==newIdx);
   if(!changed) return;
   t[pi].steps = domOrder.map(oldIdx=>oldSteps[oldIdx]);
-  saveTemplate(t);
+  saveTemplate(t); schedulePush();
   render();
 }
 
@@ -1269,39 +1274,40 @@ function togglePhase(buildId,pi){
 function saveAsTemplate(buildId){
   const b = getBuild(buildId);
   const t = b.checklist.map(ph=>({phase: ph.phase, steps: ph.steps.map(s=> s.photoPrompt ? {text:s.text, photoPrompt:true} : s.text)}));
-  saveTemplate(t);
+  saveTemplate(t); schedulePush();
   toast('Checklist bewaard als nieuwe standaard ✓');
 }
 
 /* ---------- Template editor actions ---------- */
-function templateRenamePhase(pi, val){ const t=loadTemplate(); t[pi].phase=val; saveTemplate(t); }
+function templateRenamePhase(pi, val){ const t=loadTemplate(); t[pi].phase=val; saveTemplate(t); schedulePush(); }
 function templateEditStep(pi,si,val){
   const t=loadTemplate();
   const s = t[pi].steps[si];
   if(typeof s === 'object' && s !== null){ s.text = val; }
   else { t[pi].steps[si] = val; }
-  saveTemplate(t);
+  saveTemplate(t); schedulePush();
 }
 function templateToggleStepPhoto(pi,si,val){
   const t=loadTemplate();
   const s = t[pi].steps[si];
   const text = (typeof s === 'object' && s !== null) ? s.text : s;
   t[pi].steps[si] = val ? {text, photoPrompt:true} : text;
-  saveTemplate(t);
+  saveTemplate(t); schedulePush();
 }
-function templateDeleteStep(pi,si){ const t=loadTemplate(); t[pi].steps.splice(si,1); saveTemplate(t); render(); }
+async function templateDeleteStep(pi,si){
+  if(!await appConfirm('Deze stap uit de standaard checklist verwijderen?')) return; const t=loadTemplate(); t[pi].steps.splice(si,1); saveTemplate(t); schedulePush(); render(); }
 function templateAddStep(pi){
   const input = document.getElementById('newstep-'+pi);
   const val = input.value.trim(); if(!val) return;
-  const t=loadTemplate(); t[pi].steps.push(val); saveTemplate(t); render();
+  const t=loadTemplate(); t[pi].steps.push(val); saveTemplate(t); schedulePush(); render();
 }
-function templateDeletePhase(pi){ const t=loadTemplate(); t.splice(pi,1); saveTemplate(t); render(); }
+async function templateDeletePhase(pi){ if(!await appConfirm('Deze hele fase uit de standaard checklist verwijderen?')) return; const t=loadTemplate(); t.splice(pi,1); saveTemplate(t); schedulePush(); render(); }
 function templateAddPhase(){
-  const t=loadTemplate(); t.push({phase:'Nieuwe fase', steps:[]}); saveTemplate(t); render();
+  const t=loadTemplate(); t.push({phase:'Nieuwe fase', steps:[]}); saveTemplate(t); schedulePush(); render();
 }
 async function resetTemplate(){
   if(await appConfirm('Standaard checklist herstellen naar origineel? Eigen aanpassingen gaan verloren.')){
-    saveTemplate(JSON.parse(JSON.stringify(DEFAULT_TEMPLATE))); render();
+    saveTemplate(JSON.parse(JSON.stringify(DEFAULT_TEMPLATE))); schedulePush(); render();
   }
 }
 
