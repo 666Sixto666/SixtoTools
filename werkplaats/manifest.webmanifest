@@ -1,0 +1,35 @@
+{
+  "name": "Sixto Werkplaats",
+  "short_name": "Werkplaats",
+  "description": "Wat nu, bouwen, maken en delen. Een donkere werkbank die offline werkt en alles lokaal bewaart.",
+  "lang": "nl-BE",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#100d09",
+  "theme_color": "#100d09",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
