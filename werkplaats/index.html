@@ -3011,8 +3011,7 @@ function sluitPaspoort(){ const el = $('#paspoort'); el.hidden = true; el.innerH
 /* ============================================================
    10. WERKBANK — groot, stil, één hand
    ============================================================ */
-let wbTick = null, wbWake = null, wbRecog = null;
-function spraakBeschikbaar(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+let wbTick = null, wbWake = null;
 function openWerkbank(id){
   const x = maakIndex().stappen[id]; if (!x) return;
   sluitSheet(); sluitWerkbank(true);
@@ -3024,7 +3023,7 @@ function openWerkbank(id){
   el.focus({preventScroll:true});
 }
 function sluitWerkbank(stil){
-  stopSpraak(); releaseWake(); clearInterval(wbTick); wbTick = null; ui.wb = null;
+  releaseWake(); clearInterval(wbTick); wbTick = null; ui.wb = null;
   const el = $('#workbench'); if (el) { el.hidden = true; el.innerHTML = ''; }
   if (!ui.sheet) document.body.classList.remove('locked');
   if (!stil) { const a = $('.tab[aria-current="page"]'); if (a) a.focus({preventScroll:true}); }
@@ -3072,7 +3071,7 @@ function renderWerkbank(){
       (ui.wb.noteOpen
         ? '<div class="wb-note"><textarea id="wb-notitie" maxlength="800" aria-label="Notitie bij deze stap" placeholder="Bv. hals voelt nog ruw bij fret 5.">' + esc(s.note || '') + '</textarea>' +
           '<div class="wb-note-actions"><button class="btn btn-brass" data-act="wb-note-save">Bewaar</button><button class="btn btn-ghost" data-act="wb-note-close">Sluit</button></div>' +
-          '<p class="wb-hint">' + (spraakBeschikbaar() ? 'Tik op Spraak en praat; de tekst komt hier. Typen kan altijd.' : 'Spraak werkt hier niet. Typ gerust.') + '</p></div>'
+          '<p class="wb-hint">Inspreken? Gebruik het microfoontje van je toetsenbord.</p></div>'
         : (s.note ? '<div class="wb-notitie"><b>Notitie</b>' + esc(s.note) + '</div>' : '')) +
       (fotos.length ? '<div class="wb-fotos">' + fotos.map(function(p){
           return '<button class="mini-foto" style="width:62px;height:62px" data-act="wb-foto-ster" data-id="' + esc(p.id) + '" aria-label="Foto, tik om ' + (p.postwaardig ? 'niet meer postwaardig' : 'postwaardig') + ' te maken"><img src="' + esc(fotoUrl(p)) + '" alt="">' + (p.postwaardig ? '<span class="ster" aria-hidden="true">★</span>' : '') + '</button>';
@@ -3083,23 +3082,14 @@ function renderWerkbank(){
         '<button class="wb-btn" id="wb-voice" data-act="wb-spraak">Spraak</button><button class="wb-btn" data-act="wb-note">Notitie</button></div></div></div>';
   updateWakeIndicatie();
 }
+/* Spraak = notitieveld met toetsenbord; inspreken met de microfoon dáár. De spraakherkenning van de browser bleef op de iPhone hangen (7/12/2026). */
 function startSpraak(){
   if (!ui.wb) return;
-  ui.wb.noteOpen = true; renderWerkbank();
-  if (!spraakBeschikbaar()) { toonToast('Spraak werkt hier niet. Typ je notitie gerust.'); setTimeout(function(){ const ta = $('#wb-notitie'); if (ta) ta.focus(); }, 80); return; }
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  try {
-    stopSpraak();
-    wbRecog = new SR(); wbRecog.lang = 'nl-BE'; wbRecog.interimResults = true; wbRecog.continuous = false;
-    const basis = ($('#wb-notitie') || {}).value || '';
-    const k = $('#wb-voice'); if (k) k.classList.add('actief');
-    wbRecog.onresult = function(e){ let t = ''; for (let i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript; const ta = $('#wb-notitie'); if (ta) ta.value = (basis.trim() ? basis.trim() + ' ' : '') + t; };
-    wbRecog.onerror = function(){ toonToast('Spraak lukte niet. Typ gerust.'); };
-    wbRecog.onend = function(){ const kk = $('#wb-voice'); if (kk) kk.classList.remove('actief'); wbRecog = null; };
-    wbRecog.start(); toonToast('Luisteren…');
-  } catch (e) { toonToast('Spraak lukte niet. Typ gerust.'); }
+  if (!ui.wb.noteOpen) { ui.wb.noteOpen = true; renderWerkbank(); }
+  const ta = $('#wb-notitie'); if (!ta) return;
+  ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  toonToast('Tik op het microfoontje van je toetsenbord.');
 }
-function stopSpraak(){ if (wbRecog) { try { wbRecog.stop(); } catch (e) {} wbRecog = null; } }
 
 /* ---------- foto's toevoegen ---------- */
 function kiesFoto(buildId, stapId, camera){
@@ -3419,8 +3409,8 @@ document.addEventListener('click', function(e){
     case 'wb-foto': { const ix = maakIndex().stappen[ui.wb.id]; kiesFoto(ix.o.id, ix.s.id, true); break; }
     case 'wb-spraak': startSpraak(); break;
     case 'wb-note': ui.wb.noteOpen = true; renderWerkbank(); setTimeout(function(){ const ta = $('#wb-notitie'); if (ta) ta.focus({preventScroll:true}); }, 80); break;
-    case 'wb-note-close': ui.wb.noteOpen = false; stopSpraak(); renderWerkbank(); break;
-    case 'wb-note-save': { const ix = maakIndex().stappen[ui.wb.id]; ix.s.note = $('#wb-notitie').value.trim(); raak(ix.s); bewaar(false, deelVan(ix)); ui.wb.noteOpen = false; stopSpraak(); renderWerkbank(); toonToast('Notitie bewaard.'); break; }
+    case 'wb-note-close': ui.wb.noteOpen = false; renderWerkbank(); break;
+    case 'wb-note-save': { const ix = maakIndex().stappen[ui.wb.id]; ix.s.note = $('#wb-notitie').value.trim(); raak(ix.s); bewaar(false, deelVan(ix)); ui.wb.noteOpen = false; renderWerkbank(); toonToast('Notitie bewaard.'); break; }
   }
 });
 
