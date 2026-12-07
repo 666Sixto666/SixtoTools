@@ -1045,31 +1045,63 @@ a.btn{text-decoration:none;display:flex}
 }
 
 /* voorstel: labels, plaat met oogje, grotere taken */
-.nu-blad .blok{margin-top:30px}
-.nu-blad .blok-head{align-items:center}
-.nu-blad .blok-head h2{font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2a1a0e;
+#view .blok{margin-top:30px}
+#view .blok-head{align-items:center}
+#view .blok-head h2{font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2a1a0e;
   background:linear-gradient(150deg,#e6cd98,#c7a165 55%,#a5824a);padding:6px 13px 5px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
-.nu-blad .blok-head .count{font-size:13px;color:var(--dim)}
-.nu-blad .plaat{position:relative;margin-top:18px;padding:12px 16px 4px;border:1px solid var(--line);border-radius:8px;
+#view .blok-head .count{font-size:13px;color:var(--dim)}
+#view .plaat{position:relative;margin-top:18px;padding:12px 16px 4px;border:1px solid var(--line);border-radius:8px;
   background:linear-gradient(160deg,rgba(66,47,29,.75),rgba(40,28,17,.85));box-shadow:var(--shadow)}
-.nu-blad .plaat::before{content:"";position:absolute;top:-9px;left:50%;width:8px;height:8px;margin-left:-8px;border-radius:50%;
+#view .plaat::before{content:"";position:absolute;top:-9px;left:50%;width:8px;height:8px;margin-left:-8px;border-radius:50%;
   background:#120c07;border:4px solid #c7a165;box-shadow:0 2px 4px rgba(0,0,0,.5)}
-.nu-blad .alt-title{white-space:normal}
-.nu-blad .niets{margin:0;padding:10px 0 14px;color:var(--faint);font-size:15px}
+#view .alt-title{white-space:normal}
+#view .niets{margin:0;padding:10px 0 14px;color:var(--faint);font-size:15px}
 .nu-blad .termijnen h2{display:inline-block;font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2a1a0e;background:linear-gradient(150deg,#e6cd98,#c7a165 55%,#a5824a);padding:6px 13px 5px;border-radius:2px}
 .nu-blad .spaan-stand{margin:34px 0 -12px;font-size:13px;color:var(--dim)}
 .nu-blad .blok-sub{margin:8px 0 0;font-size:13px;color:var(--dim)}
 .nu-blad .spaan-stand.oud,.nu-blad .blok-sub.oud{color:var(--rust);font-weight:700}
 .nu-blad .vraag{margin-top:22px}
-.nu-blad .taken{list-style:none;margin:0;padding:0}
-.nu-blad .taken li+li{border-top:1px solid var(--line-2)}
-.nu-blad .taken button,.nu-blad .taken li>div{display:flex;align-items:flex-start;gap:13px;width:100%;padding:13px 0;text-align:left;color:var(--ink);font-size:16px;line-height:1.45}
-.nu-blad .taken .vak{flex:none;width:26px;height:26px;margin-top:3px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.25);display:grid;place-items:center;color:#1a1209}
-.nu-blad .taken .done .vak{background:var(--brass)}
-.nu-blad .taken .done .wat{color:var(--faint);text-decoration:line-through}
-.nu-blad .taken .wat{flex:1}
-.nu-blad .taken small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:1px}
-.nu-blad .taken em{font-style:normal;font-size:12.5px;color:var(--dim)}
+#view .taken{list-style:none;margin:0;padding:0}
+#view .taken li+li{border-top:1px solid var(--line-2)}
+#view .taken button,#view .taken li>div{display:flex;align-items:flex-start;gap:13px;width:100%;padding:13px 0;text-align:left;color:var(--ink);font-size:16px;line-height:1.45}
+#view .taken .vak{flex:none;width:26px;height:26px;margin-top:3px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.25);display:grid;place-items:center;color:#1a1209}
+#view .taken .done .vak{background:var(--brass)}
+#view .taken .done .wat{color:var(--faint);text-decoration:line-through}
+#view .taken .wat{flex:1}
+#view .taken small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:1px}
+#view .taken em{font-style:normal;font-size:12.5px;color:var(--dim)}
+
+/* ---------- Overhaul 7/12/2026: één plek per ding ---------- */
+#view .card-head{align-items:center}
+#view .card-head h2{font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2a1a0e;
+  background:linear-gradient(150deg,#e6cd98,#c7a165 55%,#a5824a);padding:6px 13px 5px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.45);margin:0}
+
+#view .plaat .taken li.dringend .wat small{color:var(--rust)}
+#view .taken.info li>div{padding:12px 0}
+.cam{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;flex:none}
+.film{display:flex;align-items:flex-start;gap:12px;width:100%;margin:14px 0 0;padding:12px 14px;text-align:left;color:var(--ink);
+  border:1px dashed rgba(217,180,95,.55);border-radius:8px;background:rgba(217,180,95,.07);font-size:15.5px;line-height:1.4}
+.film .film-ico{color:var(--brass-hi);margin-top:2px}
+.film .wat{flex:1}
+.film small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
+.film .vak{flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.25)}
+.film-teken{display:inline-flex;align-items:center;gap:4px;color:var(--brass-hi);font-weight:600}
+.film-teken .cam{width:15px;height:15px}
+.wb-film{margin:6px 0 4px}
+.wb-film .film{margin-top:8px}
+.naar-delen{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;border-top:1px solid var(--line-2);color:var(--dim);font-size:14px;text-align:left}
+.naar-delen span{flex:1}
+.naar-delen em{font-style:normal;color:var(--brass)}
+#view details.later{border-top:1px solid var(--line-2)}
+#view details.later summary{padding:12px 0;color:var(--dim);font-size:14px;cursor:pointer;list-style:none}
+#view details.later summary::-webkit-details-marker{display:none}
+#view details.later summary::after{content:" ›";color:var(--brass)}
+#view details.later[open] summary::after{content:" ⌄"}
+#view details.later summary span{font-size:12.5px;color:var(--faint);margin-left:4px}
+#view details.later .taken{opacity:.9}
+.post-tel{font-size:12px;color:var(--faint);margin-left:4px;letter-spacing:0}
+#posts > .plaat{margin:12px 0 4px}
+#view .toolbar{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -1392,7 +1424,7 @@ function maakSeed(){
 let state = null;
 let laadBlokkade = null;
 const ui = { view:'nu', id:null, sheet:null, wb:null, laatstActie:null, saveFout:false,
-  bouwFilter:'lopend', serviceFilter:'lopend', open:{} };
+  bouwFilter:'lopend', serviceFilter:'lopend', deel:'posts', open:{} };
 let laatsteBackup = 0, toastTimer = null;
 
 function leegState(){
@@ -1933,7 +1965,7 @@ function scoreVoor(l, ctx, t){
     const v = bouwVoortgang(l.o);
     l.voortgang = v.total ? v.done / v.total : 0;
     score += l.voortgang * 24;
-    if (l.o.client) score += 10;
+    if (l.o.client && !l.o.prototype) score += 10;
     else if (!l.o.prototype) score += 4 + l.voortgang * 6;
     const dt = dagenTot(l.o.specs && l.o.specs.targetDate);
     if (dt !== null && dt <= 14) score += dt < 0 ? 16 : 12;
@@ -2003,7 +2035,7 @@ function redenVoor(l, ctx, t){
     const dt = dagenTot(l.o.specs && l.o.specs.targetDate);
     if (dt !== null && dt < 0) z.push('De streefdatum van ' + naam + ' is ' + aantalTekst(-dt, 'dag', 'dagen') + ' voorbij.');
     else if (dt !== null && dt <= 14) z.push('Streefdatum ' + (dt === 0 ? 'vandaag' : dt === 1 ? 'morgen' : 'over ' + dt + ' dagen') + '.');
-    else if (l.o.client) z.push(naam + ' is een klantbuild.');
+    else if (l.o.client && !l.o.prototype) z.push(naam + ' is een klantbuild.');
     else if (l.voortgang >= 0.7) z.push(naam + ' is ver gevorderd. Afwerken wat bezig is.');
     else z.push('Houdt ' + naam + ' in beweging.');
   }
@@ -2056,6 +2088,7 @@ function leesRoute(){
   const views = ['nu','bouwen','service','maken','delen'];
   ui.view = views.indexOf(delen[0]) >= 0 ? delen[0] : 'nu';
   ui.id = (ui.view === 'bouwen' || ui.view === 'service') && delen[1] ? decodeURIComponent(delen[1]) : null;
+  ui.deel = ui.view === 'delen' && delen[1] === 'cijfers' ? 'cijfers' : 'posts';
   if (ui.view === 'bouwen' && ui.id && !state.builds.some(function(b){ return b.id === ui.id; })) ui.id = null;
   if (ui.view === 'service' && ui.id && !state.jobs.some(function(j){ return j.id === ui.id; })) ui.id = null;
 }
@@ -2192,6 +2225,11 @@ function htmlHerstel(){
     '</div></section>';
 }
 
+/* Eén kop voor elk tabblad: datum in messing, titel, één zin. */
+function kopVan(titel, lead){
+  return '<header class="view-head"><p class="nu-dag">' + esc(DF_LANG.format(new Date())) + '</p><h1 class="display">' + esc(titel) + '</h1>' +
+    (lead ? '<p class="lead">' + esc(lead) + '</p>' : '') + '</header>';
+}
 /* ---------- Nu ---------- */
 function stapLabel(l){
   return l.k === 'b'
@@ -2217,6 +2255,7 @@ function htmlNu(){
         (info.lawaai ? '<span class="dot" aria-hidden="true"></span><span>machine</span>' : '') + '</div>' +
       '<div class="reason"><span class="reason-label">Waarom nu</span><p>' + esc(redenVoor(l, ctx, t)) + '</p></div>' +
       (l.s.note ? '<div class="notitie"><b>Notitie</b>' + esc(l.s.note) + '</div>' : '') +
+      htmlFilm(filmVoor(l.o, l.s)) +
       '<div class="stamp" aria-hidden="true">Klaar</div>' +
       '<div class="ticket-actions">' +
         '<button class="btn btn-brass btn-lg" data-act="klaar" data-id="' + esc(l.s.id) + '">Klaar</button>' +
@@ -2235,7 +2274,8 @@ function htmlNu(){
     ? '<section class="blok"><div class="blok-head"><h2>Daarna, als het past</h2></div><ul class="alt-list">' +
       plan.alternatieven.map(function(l){
         return '<li class="alt"><div class="alt-main"><p class="alt-title">' + esc(kaal(l.s.text)) + '</p>' +
-          '<p class="alt-meta"><b>' + esc(naamVan(l.o)) + '</b> · ± ' + duurTekst(l.info.duur) + '</p></div>' +
+          '<p class="alt-meta"><b>' + esc(naamVan(l.o)) + '</b> · ± ' + duurTekst(l.info.duur) +
+            (filmVoor(l.o, l.s).length ? ' · <span class="film-teken">' + CAMERA + 'filmen</span>' : '') + '</p></div>' +
           '<button class="btn-mini" data-act="werkbank" data-id="' + esc(l.s.id) + '">Open</button></li>';
       }).join('') + '</ul></section>' : '';
   const wacht = plan.wachten.length
@@ -2250,7 +2290,7 @@ function htmlNu(){
       }).join('') + '</div></section>' : '';
   return '<div class="nu-blad"><header class="view-head"><p class="nu-dag">' + esc(DF_LANG.format(new Date())) + (dagLabel ? ' · ' + dagLabel : '') + '</p>' +
       '<h1 class="display nu-groet">' + groet() + ', Tom</h1></header>' +
-    (htmlTermijnen(true) || '') + hoofd + som + opzij + (alt || leegBlok('Daarna, als het past')) + (htmlVandaagPosten() || '<div class="post-vandaag"><span class="tag">Posten</span><span>Vandaag niets te posten.</span></div>') + (wacht || leegBlok('Wat droogt')) + htmlVanSpaan() + '</div>';
+    hoofd + som + opzij + (alt || leegBlok('Daarna, als het past')) + (htmlVandaagPosten() || '<div class="post-vandaag"><span class="tag">Posten</span><span>Vandaag niets te posten.</span></div>') + (wacht || leegBlok('Wat droogt')) + htmlVanSpaan() + '</div>';
 }
 
 /* Niet vergeten: termijnen. Bovenaan enkel wat dringend is (vandaag, te laat of binnen "vooraf" dagen). */
@@ -2284,59 +2324,136 @@ function htmlVandaagPosten(){
     (laat.length ? (nu_.length ? '<br>' : '') + 'Nog niet gepost: ' + esc(laat.map(function(p){ return p.title; }).join(', ')) : '') +
     '</span><span aria-hidden="true">→</span></button>';
 }
-const SPAAN_OPEN = /^(Spaan wacht op Tom|Nu\b|Voorstel voor)/;
-const SPAAN_TIK = /^(Nu\b|Voorstel voor|Spaan wacht op Tom)/;
-function leegBlok(n){ return '<section class="blok"><div class="blok-head"><h2>' + n + '</h2></div><div class="plaat"><p class="niets">Niets.</p></div></section>'; }
-function htmlLater(){
-  const l = (state.feeds.nv || []).filter(function(x){ return !x.gedaan && !nvStaat(x).kl; }).sort(function(a, b){ return a.datum.localeCompare(b.datum); });
-  if (!l.length) return leegBlok('Later niet vergeten');
-  return '<section class="blok"><div class="blok-head"><h2>Later niet vergeten</h2><span class="count">' + l.length + '</span></div><div class="plaat"><ul class="taken">' + l.map(function(x){ return '<li><button data-act="nv-vink" data-id="' + esc(x.id) + '"><span class="vak"></span><span class="wat"><small>' + esc(DF_DAG.format(new Date(x.datum + 'T12:00'))) + '</small>' + esc(x.tekst) + '</span></button></li>'; }).join('') + '</ul></div></section>';
-}
-function spaanTaken(d, tik){
-  const klaar = new Set((state.feeds.done || []).map(function(x){ return x.text; }));
-  return '<ul class="taken">' + d.regels.map(function(r){
-    const li = r.match(/^\s*[-*] (.*)/); if (!li) return '';
-    const txt = li[1].trim(), m = txt.match(/^\*\*(.+?):\*\*\s*(.*)$/), af = klaar.has(txt);
+/* ---------- Van Spaan: één plek per ding (overhaul 7/12/2026) ----------
+   Voor jou = alles wat Tom buiten de werkbank doet, beslist of aanlevert: ## Nu, ## Spaan wacht op Tom, (oud) ## Voorstel voor,
+   plus de termijnen uit Niet vergeten die eraan komen. Zelfde kopje twee keer = één regel; een termijn wint (die heeft een datum).
+   Te filmen = ## Te filmen (en oude "Filmen:"-regels): staat bij de werkbankstap waar het bij hoort, niet in een eigen lijst. */
+const CAMERA = '<svg class="cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4Z"/><circle cx="12" cy="13" r="3.4"/></svg>';
+function sleutelVan(t){ return String(t || '').toLowerCase().replace(/^[^a-zà-ÿ0-9]+/, '').split(/[\s:·,.(]+/)[0] || ''; }
+function regelsVan(d){
+  if (!d) return [];
+  return d.regels.map(function(r){
+    const li = r.match(/^\s*[-*] (.*)/); if (!li) return null;
+    const txt = li[1].trim(), m = txt.match(/^\*\*(.+?):\*\*\s*(.*)$/);
     let body = m ? m[2] : txt, duur = '';
     body = kaal(body).replace(/\s*\((±[^)]*)\)\s*$/, function(a, x){ duur = x; return ''; });
-    const in_ = (tik ? '<span class="vak" aria-hidden="true">' + (af ? '✓' : '') + '</span>' : '') +
-      '<span class="wat">' + (m ? '<small>' + esc(m[1]) + '</small>' : '') + inline(body.charAt(0).toUpperCase() + body.slice(1)) + '</span>' +
-      (duur ? '<em>' + esc(duur) + '</em>' : '');
-    return '<li class="' + (af ? 'done' : '') + '">' + (tik ? '<button data-act="spaan-vink" data-k="' + esc(txt) + '" aria-pressed="' + af + '">' + in_ + '</button>' : '<div>' + in_ + '</div>') + '</li>';
-  }).join('') + '</ul>';
+    return { txt: txt, kop: m ? m[1] : '', body: body, duur: duur, sleutel: sleutelVan(m ? m[1] : body) };
+  }).filter(Boolean);
+}
+function spaanDelen(){ const st = state.feeds.status; return st && st.md ? statusDelen(st.md) : []; }
+function vindDeel(delen, re){ return delen.find(function(x){ return re.test(x.titel); }); }
+function klaarSet(){ return new Set((state.feeds.done || []).map(function(x){ return x.text; })); }
+/* Filmregels: "**Horreum · pickupkanalen:** frees van opzij, 20 s". Bouwnaam verplicht, stapwoord(en) na · optioneel. */
+function filmRegels(){
+  const delen = spaanDelen(), af = klaarSet();
+  const r = regelsVan(vindDeel(delen, /^Te filmen/)).concat(
+    regelsVan(vindDeel(delen, /^Voorstel voor/)).filter(function(x){ return /^(film|foto)/i.test(x.kop); }));
+  return r.map(function(x){
+    let kop = x.kop, body = x.body;
+    if (/^(filmen|foto)/i.test(kop)) { kop = body; }   /* oude vorm: "**Filmen:** Horreum overgangen" */
+    const oud = /^(filmen|foto)/i.test(x.kop);
+    const delen2 = oud ? [kop.split(/\s+/)[0], kop.split(/\s+/).slice(1).join(' ')] : kop.split(/\s+[·|–-]\s+/);
+    const bouw = sleutelVan(delen2[0]);
+    const woorden = (delen2[1] || '').toLowerCase().split(/[\s,]+/).filter(function(w){ return w.length >= 3 && !/^(van|het|een|de|met|voor)$/.test(w); });
+    return Object.assign(x, { bouw: bouw, woorden: woorden, af: af.has(x.txt), oud: oud });
+  });
+}
+function filmVoor(o, s){
+  if (!o || !s) return [];
+  const naam = String(naamVan(o)).toLowerCase(), tekst = kaal(s.text).toLowerCase();
+  return filmRegels().filter(function(f){
+    if (f.af || !f.bouw || naam.indexOf(f.bouw) < 0) return false;
+    return f.woorden.every(function(w){ return tekst.indexOf(w.slice(0, Math.min(w.length, 6))) >= 0; });
+  });
+}
+function htmlFilm(lijst){
+  if (!lijst.length) return '';
+  return lijst.map(function(f){
+    return '<button class="film" data-act="spaan-vink" data-k="' + esc(f.txt) + '"><span class="film-ico">' + CAMERA + '</span>' +
+      '<span class="wat"><small>Film dit' + (f.duur ? ' · ' + esc(f.duur) : '') + '</small>' + inline(f.body.charAt(0).toUpperCase() + f.body.slice(1)) + '</span>' +
+      '<span class="vak" aria-label="gefilmd"></span></button>';
+  }).join('');
+}
+function leegBlok(n){ return '<section class="blok"><div class="blok-head"><h2>' + n + '</h2></div><div class="plaat"><p class="niets">Niets.</p></div></section>'; }
+function regelHtml(o){
+  /* o: { soort:'spaan'|'nv', id/txt, kop, body, duur, af, dringend } — overal dezelfde vorm en hetzelfde vakje. */
+  const in_ = '<span class="vak" aria-hidden="true">' + (o.af ? '✓' : '') + '</span>' +
+    '<span class="wat">' + (o.kop ? '<small>' + esc(o.kop) + '</small>' : '') + inline(o.body.charAt(0).toUpperCase() + o.body.slice(1)) + '</span>' +
+    (o.duur ? '<em>' + esc(o.duur) + '</em>' : '');
+  return '<li class="' + (o.af ? 'done' : '') + (o.dringend ? ' dringend' : '') + '"><button data-act="' + (o.soort === 'nv' ? 'nv-vink' : 'spaan-vink') + '" ' +
+    (o.soort === 'nv' ? 'data-id="' + esc(o.id) + '"' : 'data-k="' + esc(o.txt) + '"') + ' aria-pressed="' + !!o.af + '">' + in_ + '</button></li>';
+}
+function nvRegel(x){
+  const st = nvStaat(x), i = x.tekst.indexOf(':');
+  const kop = i > 0 && i < 30 ? x.tekst.slice(0, i) : '';
+  return { soort:'nv', id: x.id, kop: (kop ? kop + ' · ' : '') + DF_DAG.format(new Date(x.datum + 'T12:00')) + (st.kl && !x.gedaan ? ' · ' + st.rel : ''),
+    body: kop ? x.tekst.slice(i + 1).trim() : x.tekst, af: !!x.gedaan, dringend: st.kl === 'laat', sleutel: sleutelVan(kop || x.tekst), datum: x.datum };
+}
+function voorJou(){
+  const delen = spaanDelen(), af = klaarSet();
+  const nv = (state.feeds.nv || []).filter(function(x){ return !x.gedaan || dagenTot(x.gedaan) >= 0; });
+  const nvOpen = new Set(nv.filter(function(x){ return !x.gedaan; }).map(function(x){ return nvRegel(x).sleutel; }));
+  const gezien = new Set(), spaan = [];
+  [[/^Nu\b/, true], [/^Spaan wacht op Tom/, false], [/^Voorstel voor/, false]].forEach(function(p){
+    regelsVan(vindDeel(delen, p[0])).forEach(function(r){
+      if (/^(film|foto)/i.test(r.kop)) return;                 // hoort bij de werkbank
+      if (r.sleutel && (nvOpen.has(r.sleutel) || gezien.has(r.sleutel))) return;   // dubbel
+      if (r.sleutel) gezien.add(r.sleutel);
+      spaan.push(Object.assign({ soort:'spaan', af: af.has(r.txt), dringend: p[1] }, r));
+    });
+  });
+  /* Termijnen: dringend, gedaan (vandaag nog zichtbaar) of horend bij een kopje van Spaan → in de lijst; de rest onder Later. */
+  const nu_ = [], later = [];
+  nv.slice().sort(function(a, b){ return a.datum.localeCompare(b.datum); }).forEach(function(x){
+    const r = nvRegel(x);
+    if (x.gedaan || nvStaat(x).kl || gezien.has(r.sleutel)) nu_.push(r); else later.push(r);
+  });
+  const lijst = spaan.filter(function(x){ return x.dringend; }).concat(nu_.filter(function(x){ return x.dringend; }),
+    spaan.filter(function(x){ return !x.dringend; }), nu_.filter(function(x){ return !x.dringend; }));
+  return { lijst: lijst, later: later };
+}
+function htmlVoorJou(){
+  const v = voorJou(), open = v.lijst.filter(function(x){ return !x.af; }).length;
+  const los = filmRegels().filter(function(f){ return !f.af; }).length;
+  return metDagwoorden('<section class="blok" id="voor-jou"><div class="blok-head"><h2>Voor jou</h2><span class="count">' + (open || '') + '</span></div><div class="plaat">' +
+    (v.lijst.length ? '<ul class="taken">' + v.lijst.map(regelHtml).join('') + '</ul>' : '<p class="niets">Niets. Alles wat je moet doen, staat aan de werkbank.</p>') +
+    (los ? '<button class="naar-delen" data-act="tab" data-view="delen">' + CAMERA + '<span>' + aantalTekst(los, 'shot', 'shots') + ' te filmen, telkens bij de stap zelf</span><em aria-hidden="true">→</em></button>' : '') +
+    (v.later.length ? '<details class="later" data-onthoud="later"' + (ui.open.later ? ' open' : '') + '><summary>Later <span>' + v.later.length + '</span></summary><ul class="taken">' + v.later.map(regelHtml).join('') + '</ul></details>' : '') +
+    '</div></section>');
+}
+function htmlInfoBlok(d, naam){
+  const r = regelsVan(d);
+  return metDagwoorden('<section class="blok"><div class="blok-head"><h2>' + naam + '</h2></div><div class="plaat">' +
+    (r.length ? '<ul class="taken info">' + r.map(function(x){
+      return '<li><div><span class="wat">' + (x.kop ? '<small>' + esc(x.kop) + '</small>' : '') + inline(x.body.charAt(0).toUpperCase() + x.body.slice(1)) + '</span>' + (x.duur ? '<em>' + esc(x.duur) + '</em>' : '') + '</div></li>';
+    }).join('') + '</ul>' : '<p class="niets">Niets.</p>') + '</div></section>');
+}
+/* Wat de werkplaats zelf telt, in gewone woorden (vervangt de grafieken van Weekblik). */
+function weekRegel(){
+  const t = nu(), wk = startVanWeek(t);
+  const deze = afgevinkt().filter(function(x){ return x.ms >= wk; });
+  const uren = deze.reduce(function(n, x){ return n + stapInfo(x.s).duur; }, 0) / 60;
+  const posts = (state.feeds.posts && state.feeds.posts.posts) || [];
+  const gepost = posts.filter(function(p){ const s = postStempels(p)[0]; return s && Date.parse(s) >= wk; }).length;
+  return 'Aan de werkbank: ' + aantalTekst(deze.length, 'stap', 'stappen') + ' afgevinkt' + (deze.length ? ' (± ' + uren.toFixed(1).replace('.', ',').replace(',0', '') + ' u)' : '') +
+    ' · gepost: ' + gepost + ' van ' + POSTS_PER_WEEK + '.';
 }
 function htmlVanSpaan(){
   const st = state.feeds.status, md = (st && st.md) || '';
   const delen = md ? statusDelen(md) : [];
-  const dagVan = function(titel){
-    const m = titel.match(/(\d{1,2})\/(\d{1,2})/); if (!m) return null;
-    return dagenTot(new Date().getFullYear() + '-' + pad(+m[2]) + '-' + pad(+m[1]));
-  };
   const oud = st && st.at && nu() - Date.parse(st.at) > 2 * DAG;
   const stand = md ? '<p class="spaan-stand' + (oud ? ' oud' : '') + '">Van Spaan · bijgewerkt ' + (st.at ? esc(datumKort(Date.parse(st.at))) : 'onbekend') + (oud ? ' · vraag onderaan een update' : '') + '</p>'
     : (heeftToken() || state.voorbeeld ? '<p class="spaan-stand">Van Spaan · nog niet opgehaald</p>' : '<p class="spaan-stand">Koppel eerst met GitHub (⋯ › Sync) om de status van Spaan te zien.</p>');
-  const blok = function(d, naam, tik){
-    const n = d ? d.regels.filter(function(r){ return /^\s*[-*] /.test(r); }).length : 0;
-    let sub = '';
-    if (d && /^Voorstel voor/.test(d.titel)) {
-      const n2 = dagVan(d.titel), dag = d.titel.replace(/^Voorstel voor\s*/, '').replace(/\s*\(.*$/, '');
-      sub = n2 !== null && n2 < 0 ? '<p class="blok-sub oud">Voorstel van ' + esc(dag) + ', nog niet vernieuwd</p>' : '<p class="blok-sub">Voorstel voor ' + esc(dag) + '</p>';
-    }
-    return metDagwoorden('<section class="blok"><div class="blok-head"><h2>' + naam + '</h2><span class="count">' + (n || '') + '</span></div>' + sub + '<div class="plaat">' +
-      (n ? spaanTaken(d, tik) : '<p class="niets">Niets.</p>') + '</div></section>');
-  };
-  const vind = function(re){ return delen.find(function(x){ return re.test(x.titel); }); };
-  const bekend = /^(Spaan wacht op Tom|Voorstel voor|Voorstel van Spaan|Klanten|Content|Spaan volgt op|Deze week|Builds|Cijfers)/;
+  const bekend = /^(Nu\b|Spaan wacht op Tom|Voorstel voor|Voorstel van Spaan|Te filmen|Klanten|Content|Spaan volgt op|Deze week|Builds|Cijfers)/;
   const f = state.feeds;
   const vraag = f.vraag && f.vraag.requestedAt && !f.vraag.mislukt && nu() - Date.parse(f.vraag.requestedAt) < 15 * 60000;
-  return stand +
-    blok(vind(/^Spaan wacht op Tom/), 'Wacht op jou', true) +
-    blok(vind(/^Voorstel voor/), 'Buiten de werkbank', true) +
-    delen.filter(function(d){ return !bekend.test(d.titel); }).map(function(d){ return blok(d, esc(d.titel), true); }).join('') +
-    blok(vind(/^Klanten/), 'Klanten', false) +
-    htmlLater() + htmlStraks() +
-    blok(vind(/^Spaan volgt op/), 'Spaan volgt op', false) +
-    blok(vind(/^Deze week/), 'Deze week gedaan', false) +
+  const week = vindDeel(delen, /^Deze week/);
+  return stand + htmlVoorJou() +
+    delen.filter(function(d){ return !bekend.test(d.titel); }).map(function(d){ return htmlInfoBlok(d, esc(d.titel)); }).join('') +
+    htmlInfoBlok(vindDeel(delen, /^Klanten/), 'Klanten') +
+    htmlStraks() +
+    htmlInfoBlok(vindDeel(delen, /^Spaan volgt op/), 'Spaan volgt op') +
+    htmlInfoBlok({ regels: (week ? week.regels : []).concat(['- ' + weekRegel()]) }, 'Deze week gedaan') +
     '<div class="vraag">' + (vraag
       ? '<p class="hint">Gevraagd ' + esc(datumKort(Date.parse(f.vraag.requestedAt))) + '. Spaan werkt eraan (als de pc aanstaat).</p>'
       : '<div class="veld"><label for="vraag-notitie">Vraag Spaan om een nieuwe status</label><input id="vraag-notitie" maxlength="300" placeholder="Korte notitie (mag leeg)"></div>' +
@@ -2380,7 +2497,7 @@ function htmlBouwen(){
       (thumb ? '<img class="bc-foto" src="' + esc(fotoUrl(thumb)) + '" alt="" loading="lazy">' : '') +
       '<div class="bc-top"><span class="bc-nr">' + esc(b.type || '') + '</span><span class="bc-status ' + st.code + '"><i aria-hidden="true"></i>' + esc(st.label) + '</span></div>' +
       '<h2 class="bc-name">' + esc(b.name || 'Naamloze build') + '</h2>' +
-      '<p class="bc-model">' + [b.client ? 'klant: ' + b.client : '', b.prototype ? 'prototype' : '', !b.client && !b.prototype ? 'eigen build' : ''].filter(Boolean).map(esc).join(' · ') +
+      '<p class="bc-model">' + [b.client ? (b.prototype ? 'voor ' : 'klant: ') + b.client : '', b.prototype ? 'prototype' : '', !b.client && !b.prototype ? 'eigen build' : ''].filter(Boolean).map(esc).join(' · ') +
         (dt !== null && b.status === 'in_progress' ? ' · <span class="' + (dt <= 7 ? 'warm' : '') + '">streefdatum ' + (dt < 0 ? (-dt) + ' d voorbij' : dt === 0 ? 'vandaag' : 'over ' + dt + ' d') + '</span>' : '') + '</p>' +
       (b.status === 'completed' ? '' : '<div class="bc-bar" aria-hidden="true"><i style="width:' + v.pct + '%"></i></div>') +
       '<div class="bc-bottom"><span><b>' + v.done + '/' + v.total + '</b> stappen</span><span>' + esc(st.detail) + '</span></div>' +
@@ -2389,8 +2506,7 @@ function htmlBouwen(){
     '</article>';
   }).join('');
   const chip = function(k, label){ return '<button class="chip" data-act="bouw-filter" data-k="' + k + '" aria-pressed="' + (ui.bouwFilter === k) + '">' + label + ' <span>' + groepen[k].length + '</span></button>'; };
-  return '<header class="view-head"><h1 class="display">Bouwen</h1>' +
-      '<p class="lead">' + aantalTekst(groepen.lopend.length, 'gitaar', 'gitaren') + ' in de werkplaats' + (groepen.af.length ? ' · ' + groepen.af.length + ' afgewerkt' : '') + '.</p></header>' +
+  return kopVan('Bouwen', aantalTekst(groepen.lopend.length, 'gitaar', 'gitaren') + ' in de werkplaats' + (groepen.af.length ? ' · ' + groepen.af.length + ' afgewerkt' : '') + '.') +
     '<div class="toolbar">' + chip('lopend', 'In bouw') + (groepen.stil.length ? chip('stil', 'Even stil') : '') + chip('af', 'Afgewerkt') + '</div>' +
     '<div class="build-grid">' + (kaarten || '<div class="leeg"><strong>Niets hier.</strong>' + (ui.bouwFilter === 'af' ? 'Afgewerkte gitaren komen hier, met paspoort.' : 'Start hieronder een nieuwe build.') + '</div>') + '</div>' +
     '<button class="btn btn-ghost btn-full" style="margin-top:18px" data-act="open-sheet" data-sheet="nieuwe-build">+ Nieuwe build</button>';
@@ -2425,7 +2541,7 @@ function htmlBuild(b){
     '<header class="detail-head"><div class="detail-top"><div>' +
         '<p class="eyebrow">' + esc(b.type || 'Build') + (b.prototype ? ' · prototype' : '') + '</p>' +
         '<h1 class="display' + langeNaam(b.name) + '">' + esc(b.name || 'Naamloze build') + '</h1>' +
-        '<p class="detail-model">' + (b.client ? 'Klant: ' + esc(b.client) + ' · ' : '') + 'gestart ' + esc(fmtDatum(b.startDate)) + (b.completedDate ? ' · af ' + esc(fmtDatum(b.completedDate)) : '') + '</p></div>' +
+        '<p class="detail-model">' + (b.client ? (b.prototype ? 'Voor ' : 'Klant: ') + esc(b.client) + ' · ' : '') + 'gestart ' + esc(fmtDatum(b.startDate)) + (b.completedDate ? ' · af ' + esc(fmtDatum(b.completedDate)) : '') + '</p></div>' +
       '<div class="detail-progress"><span class="pct">' + v.pct + '%</span><span class="lbl">' + v.done + ' / ' + v.total + '</span></div></div>' +
       '<div class="detail-bar" aria-hidden="true"><i style="width:' + v.pct + '%"></i></div>' +
       '<p class="lead" style="margin-top:12px">' + esc(st.label) + (st.detail ? ' · ' + esc(st.detail) : '') + '</p>' +
@@ -2496,7 +2612,7 @@ function htmlService(){
       '<div class="bc-bottom"><span><b>' + v.done + '/' + v.total + '</b> stappen</span><span>' + (j.status === 'ontvangen' || j.status === 'bezig' ? (d === 0 ? 'vandaag binnen' : d + ' d binnen') : esc(fmtDatum(j.dateOut || j.dateIn))) + '</span></div>' +
       '<div class="bc-foot"><small></small><button class="bc-open" data-act="open-job" data-id="' + esc(j.id) + '">Open <span aria-hidden="true">→</span></button></div></article>';
   }).join('');
-  return '<header class="view-head"><h1 class="display">Service</h1><p class="lead">Setups, herstellingen en upgrades voor klanten.</p></header>' +
+  return kopVan('Service', 'Setups, herstellingen en upgrades voor klanten.') +
     '<div class="toolbar">' + chip('lopend', 'Lopend') + chip('klaar', 'Klaar') + chip('opgehaald', 'Opgehaald') + chip('alle', 'Alle') + '</div>' +
     '<div class="build-grid">' + (kaarten || '<div class="leeg"><strong>Geen klussen hier.</strong>Een nieuwe klus start je hieronder.</div>') + '</div>' +
     '<button class="btn btn-ghost btn-full" style="margin-top:18px" data-act="open-sheet" data-sheet="nieuwe-job">+ Nieuwe klus</button>';
@@ -2552,7 +2668,7 @@ function htmlMaken(){
       '<button class="btn-mini stil" data-act="mal-weg" data-id="' + esc(j.id) + '" aria-label="Verwijder ' + esc(j.naam) + '">×</button></div></div>';
   }).join('');
   const opties = '<option value="">Algemeen</option>' + state.builds.filter(function(b){ return b.status !== 'completed'; }).map(function(b){ return '<option value="' + esc(b.id) + '">' + esc(b.name) + '</option>'; }).join('');
-  return '<header class="view-head"><h1 class="display">Maken</h1><p class="lead">Hout, mallen en wat nog besteld moet worden.</p></header>' +
+  return kopVan('Maken', 'Hout, mallen en wat nog besteld moet worden.') +
     (bestel.length ? '<section class="card"><div class="card-head"><h2>Bestellen</h2><span class="tag warm">' + bestel.filter(function(m){ return m.status === 'te_bestellen'; }).length + ' te bestellen · ' + bestel.filter(function(m){ return m.status === 'besteld'; }).length + ' onderweg</span></div>' + bestel.map(rij).join('') + '</section>' : '') +
     '<section class="blok"><div class="blok-head"><h2>Materiaal</h2><span class="count">' + rest.length + '</span></div><div class="mat-list">' + (rest.map(rij).join('') || '<p class="hint">Nog niets.</p>') + '</div>' +
       '<details class="add"><summary>+ Materiaal</summary><form data-form="materiaal">' +
@@ -2580,53 +2696,20 @@ function afgevinkt(){
   return out;
 }
 function htmlDelen(){
-  const t = nu(), wk = startVanWeek(t);
-  const log = afgevinkt();
-  const deze = log.filter(function(x){ return x.ms >= wk; });
-  const uren = deze.reduce(function(n, x){ return n + stapInfo(x.s).duur; }, 0) / 60;
   const posts = (state.feeds.posts && state.feeds.posts.posts) || [];
-  const gepostDezeWeek = posts.filter(function(p){ const s = postStempels(p)[0]; return s && Date.parse(s) >= wk; }).length;
-  /* 8 weken */
-  const weken = [];
-  for (let i = 7; i >= 0; i--) { const s = wk - i * 7 * DAG; weken.push({ s: s, n: log.filter(function(x){ return x.ms >= s && x.ms < s + 7 * DAG; }).length }); }
-  const max = Math.max(1, Math.max.apply(null, weken.map(function(w){ return w.n; })));
-  const chart = '<svg class="chart" viewBox="0 0 320 90" role="img" aria-label="Stappen per week, laatste acht weken"><line x1="4" y1="68.5" x2="316" y2="68.5" stroke="rgba(217,180,95,.18)"></line>' +
-    weken.map(function(w, i){
-      const h = w.n ? Math.max(4, Math.round(w.n / max * 52)) : 2, x = i * 38 + 10, y = 68 - h;
-      return '<rect x="' + x + '" y="' + y + '" width="22" height="' + h + '" rx="1" fill="' + (i === 7 ? 'var(--brass-hi)' : 'var(--brass-low)') + '"></rect>' +
-        (w.n ? '<text x="' + (x + 11) + '" y="' + (y - 5) + '" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--dim)">' + w.n + '</text>' : '') +
-        '<text x="' + (x + 11) + '" y="82" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--faint)">' + (i === 7 ? 'nu' : 'w' + weekNummerVan(w.s)) + '</text>';
-    }).join('') + '</svg>';
-  const dagen = [0,0,0,0,0,0,0]; let avond = 0, dag = 0;
-  log.filter(function(x){ return x.ms >= t - 28 * DAG; }).forEach(function(x){ const d = new Date(x.ms); dagen[(d.getDay() + 6) % 7]++; if (d.getHours() >= 17) avond++; else dag++; });
-  const dmax = Math.max(1, Math.max.apply(null, dagen)), vandaagI = (new Date().getDay() + 6) % 7;
-  let top = 0; dagen.forEach(function(n, i){ if (n > dagen[top]) top = i; });
-  const vorige = log.filter(function(x){ return x.ms >= wk - 7 * DAG && x.ms < wk; }).length;
-  const leer = dagen.some(Boolean) ? 'Het meeste gaat af op ' + DAGEN[(top + 1) % 7] + ', ' + (avond > dag ? '’s avonds' : 'overdag') + '. Deze week ' + aantalTekst(deze.length, 'stap', 'stappen') + ', vorige week ' + vorige + '.' : 'Nog te weinig afgevinkt om iets te zien.';
-
-  /* Beeld om te posten */
-  const kandidaat = alleFotos().filter(function(x){ return x.p.postwaardig && !x.p.gebruikt; });
-  const fotoKaarten = kandidaat.map(function(x){
-    const d = vindDubbel(x);
-    return '<article class="photo"><div class="photo-img"><img src="' + esc(fotoUrl(x.p)) + '" alt="" loading="lazy"><span class="tag">' + esc(x.b.name) + '</span></div>' +
-      '<div class="photo-body"><h3>' + esc(kaal(x.p.caption || 'Foto')) + '</h3><p>' + esc(x.p.datum ? datumKort(Date.parse(x.p.datum)) : '') + '</p>' +
-      (d ? '<p class="post-waarschuw">Lijkt op beeld van ' + esc(datumKort(Date.parse(d.p.gebruikt))) + ' (zelfde ' + d.reden + ').</p>' : '') +
-      '<button class="btn-mini" data-act="foto-gebruikt" data-id="' + esc(x.p.id) + '">' + (d ? 'Toch gebruikt' : 'Gebruikt in een post') + '</button></div></article>';
-  }).join('');
-
-  return '<header class="view-head"><h1 class="display">Delen</h1><p class="lead">Wat je post, wat komt en wat het doet.</p></header>' +
-    htmlPosts(posts) +
-    htmlCijfers() +
-    '<section class="blok"><div class="blok-head"><h2>Beeld om te posten</h2><span class="count">' + kandidaat.length + '</span></div>' +
-      (fotoKaarten ? '<div class="photo-grid">' + fotoKaarten + '</div>' : '<div class="leeg"><strong>Geen nieuw beeld.</strong>Tik bij een build of in de werkbank op een foto om ze postwaardig (★) te maken.</div>') + '</section>' +
-    '<section class="card"><div class="card-head"><h2>Weekblik</h2><span class="tag neutral">week ' + weekNummerVan(t) + '</span></div>' +
-      '<div class="stats"><div class="stat"><b>' + deze.length + '</b><span>stappen af</span></div>' +
-        '<div class="stat"><b>± ' + uren.toFixed(1).replace('.', ',') + '</b><span>uur werk (geschat)</span></div>' +
-        '<div class="stat"><b>' + gepostDezeWeek + '<small>/' + POSTS_PER_WEEK + '</small></b><span>posts</span></div></div>' +
-      '<div class="chart-wrap"><div class="chart-title"><b>Stappen per week</b><span>laatste 8 weken</span></div>' + chart +
-        '<div class="chart-title" style="margin-top:14px"><b>Welke dagen</b><span>laatste 4 weken</span></div>' +
-        '<div class="ritme">' + dagen.map(function(n, i){ return '<div class="ritme-dag' + (i === vandaagI ? ' vandaag' : '') + '"><div class="ritme-bar"><i style="height:' + (n ? Math.max(3, Math.round(n / dmax * 28)) : 1) + 'px"></i></div><span>' + DAGEN_KORT[i] + '</span></div>'; }).join('') + '</div>' +
-        '<p class="leer">' + esc(leer) + '</p></div></section>';
+  const open = posts.filter(function(p){ return !isAf(p); }).length;
+  const chip = function(k, label, n){ return '<button class="chip" data-act="deel" data-k="' + k + '" aria-pressed="' + (ui.deel === k) + '">' + label + (n !== undefined ? ' <span>' + n + '</span>' : '') + '</button>'; };
+  return kopVan('Delen', ui.deel === 'cijfers' ? 'Wat je posts doen, in een paar cijfers.' : 'Wat klaarstaat om te posten, en welk beeld nog nodig is.') +
+    '<div class="toolbar">' + chip('posts', 'Posts', open) + chip('cijfers', 'Cijfers') + '</div>' +
+    (ui.deel === 'cijfers' ? (htmlCijfers() || '<div class="leeg"><strong>Nog geen cijfers.</strong>Spaan zet ze hier na de volgende meting.</div>') : htmlPosts(posts));
+}
+/* Beeld nodig: wat Spaan gefilmd wil zien. Op Nu staat het bij de werkbankstap zelf; hier het hele lijstje. */
+function htmlBeeldNodig(){
+  const l = filmRegels();
+  if (!l.length) return '';
+  return '<h3 class="post-kop">Beeld nodig</h3><div class="plaat"><ul class="taken">' + l.map(function(f){
+    return regelHtml({ soort:'spaan', txt: f.txt, kop: f.kop, body: f.body, duur: f.duur, af: f.af });
+  }).join('') + '</ul><p class="hint" style="margin:4px 0 12px">Op Nu staat elk shot bij de stap waar het bij hoort.</p></div>';
 }
 
 /* ---------- Posts: nu, straks, gepost ---------- */
@@ -2647,10 +2730,11 @@ function htmlPosts(posts){
   const straks = open.filter(function(p){ return nuLijst.indexOf(p) < 0; });
   const af = posts.filter(isAf).sort(function(a, b){ return postStempels(b).pop().localeCompare(postStempels(a).pop()); }).slice(0, 12);
   const volgende = straks.find(function(p){ return p.date; });
-  return '<section class="blok" id="posts"><div class="blok-head"><h2>Posts</h2></div>' +
+  return '<section class="blok" id="posts">' +
     '<h3 class="post-kop">Nu posten</h3>' +
     (nuLijst.length ? nuLijst.map(htmlPostKaart).join('') : '<p class="hint">Vandaag niets.' + (volgende ? ' Volgende: ' + esc(dagKort(volgende.date)) + '.' : ' Spaan zet hier de volgende post klaar.') + '</p>') +
-    (straks.length ? '<h3 class="post-kop">Straks</h3>' + straks.map(function(p){
+    metDagwoorden(htmlBeeldNodig()) +
+    (straks.length ? '<h3 class="post-kop">Straks <span class="post-tel">' + straks.length + '</span></h3>' + straks.map(function(p){
       const k = 'post:' + p.id, st = postStaat(p);
       return '<details class="post-rij" data-onthoud="' + esc(k) + '"' + (ui.open[k] ? ' open' : '') + '><summary><span class="post-dag">' + (p.date ? esc(dagKort(p.date)) : '—') + '</span>' +
         '<span><h3>' + esc(korteTitel(p.title)) + '</h3><span class="post-waar">' + esc(platformTekst(p)) + (!p.date && p.info ? '<br>' + esc(p.info) : '') + '</span></span>' +
@@ -2863,7 +2947,7 @@ function htmlCijfers(){
     return '<li><b>' + esc(dagKort(p.d) + ' · ' + p.t) + '</b>' + esc(weergavenTekst(p)) + (p.d >= dagPlus(rijen[0].d, 1) ? '<br>' + esc(n.tekst + (n.samen ? ' ' + n.samen : '')) : '') + '</li>';
   };
   const vouw = function(k, titel, inhoud){ return '<details class="add" data-onthoud="' + k + '"' + (ui.open[k] ? ' open' : '') + '><summary>' + titel + '</summary><div style="padding:0 12px 12px">' + inhoud + '</div></details>'; };
-  return '<section class="blok"><div class="blok-head"><h2>Cijfers</h2><span class="count">sinds ' + kortDM(rijen[0].d) + '</span></div>' +
+  return '<section class="blok"><p class="hint" style="margin:0 0 12px">Gemeten sinds ' + kortDM(rijen[0].d) + '. Tik op een tegel voor zijn grafiek.</p>' +
     '<div class="cijfers">' + tegels + '</div>' + htmlGrafiek(rijen, posts, maat) +
     vouw('maandagen', 'Elke maandag', tabel) +
     (posts.length ? vouw('perpost', 'Per post (' + posts.length + ')', '<p class="hint">Wat na een post stijgt, is samenloop en geen bewijs. Klikken en profielbezoeken tellen de laatste 30 dagen, dus oude dagen vallen er ook weer uit. Weergaven zoals Spaan ze het laatst noteerde.</p><ul class="impact">' + posts.map(rij).join('') + '</ul>') : '') +
@@ -3136,6 +3220,7 @@ function renderWerkbank(){
       '<p class="wb-wie">' + esc(naamVan(x.o)) + ' · ' + (x.ph ? esc(x.ph.phase) : 'stap ' + x.nr + ' van ' + x.totaal) + '</p>' +
       '<h1 id="wb-title">' + esc(kaal(s.text)) + '</h1>' +
       '<p class="wb-meta"><span class="tag">± ' + duurTekst(info.duur) + '</span>' + (info.rust ? '<span>daarna ' + duurTekst(info.rust * 60) + ' rust</span>' : '') + '</p>' +
+      (filmVoor(x.o, s).length ? '<div class="wb-film">' + htmlFilm(filmVoor(x.o, s)) + '</div>' : '') +
       '<div class="wb-klok" id="wb-tijd">' + fmtStopwatch(nu() - ui.wb.start) + '<small>bezig</small></div>' +
       '<div class="wb-wacht uit" id="wb-wake"><i aria-hidden="true"></i></div>' +
       (ui.wb.noteOpen
@@ -3145,7 +3230,7 @@ function renderWerkbank(){
         : (s.note ? '<div class="wb-notitie"><b>Notitie</b>' + esc(s.note) + '</div>' : '')) +
       (fotos.length ? '<div class="wb-fotos">' + fotos.map(function(p){
           return '<button class="mini-foto" style="width:62px;height:62px" data-act="wb-foto-ster" data-id="' + esc(p.id) + '" aria-label="Foto, tik om ' + (p.postwaardig ? 'niet meer postwaardig' : 'postwaardig') + ' te maken"><img src="' + esc(fotoUrl(p)) + '" alt="">' + (p.postwaardig ? '<span class="ster" aria-hidden="true">★</span>' : '') + '</button>';
-        }).join('') + '</div><p class="wb-hint">Tik op een foto om ze postwaardig te maken (★).</p>' : '') +
+        }).join('') + '</div><p class="wb-hint">★ = mooi genoeg voor een post. Spaan kijkt daar eerst.</p>' : '') +
     '</div><div class="wb-actions"><button class="wb-klaar" data-act="wb-klaar">Klaar</button>' +
       '<div class="wb-grid ' + (x.k === 'b' ? 'wb-grid-3' : '') + '">' +
         (x.k === 'b' ? '<button class="wb-btn" data-act="wb-foto">Foto</button>' : '') +
@@ -3259,7 +3344,7 @@ async function spaanVink(k){
     f.done = f.done.filter(function(d){ return d.text !== k; });
     if (aan) f.done.push({ text: k, at: iso(nu()) });
   };
-  zet(!af); render();
+  zet(!af); render(); if (ui.wb) renderWerkbank();
   /* Met {stap:build/stap}: ook in de build afvinken. */
   const m = k.match(MERK);
   if (m && !af) {
@@ -3446,6 +3531,7 @@ document.addEventListener('click', function(e){
     case 'fotos-bewaar': bewaarFotos(id, k.dataset.k); break;
     case 'tekst-open': k.classList.toggle('heel'); break;
     case 'maat': ui.maat = k.dataset.k; render(); break;
+    case 'deel': history.replaceState(null, '', '#delen' + (k.dataset.k === 'cijfers' ? '/cijfers' : '')); render(); window.scrollTo(0, 0); break;
     case 'kopieer': { const tekst = k.closest('.kopie').querySelector('.kopie-tekst').textContent;
       (navigator.clipboard ? navigator.clipboard.writeText(tekst) : Promise.reject()).then(function(){ toonToast('Gekopieerd.'); }, function(){
         const ta = document.createElement('textarea'); ta.value = tekst; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toonToast('Gekopieerd.'); } catch (er) {} ta.remove(); });
