@@ -52,6 +52,23 @@
       "date": "2026-12-11"
     },
     {
+      "id": "setup-cadeau",
+      "title": "Cadeau voor een gitarist: een setup (NL, ook als story)",
+      "note": "ma 14/12 · wacht op beeld: snaren eraf, truss rod, actie meten, intonatie, akkoord",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "wacht op beeld: snaren eraf, truss rod, actie meten, intonatie, akkoord",
+      "date": "2026-12-14"
+    },
+    {
       "id": "neighbour-tree",
       "title": "The neighbour's tree (carrousel + Short)",
       "note": "wo 16/12",
@@ -81,6 +98,23 @@
         "data/post-media/neighbour-tree/tree_04.jpg",
         "data/post-media/neighbour-tree/tree_05.jpg"
       ]
+    },
+    {
+      "id": "loculus-nu",
+      "title": "Loculus: almost there",
+      "note": "do 17/12 · beeld is er, nog te monteren (IMG_2280–2285)",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "beeld is er, nog te monteren (IMG_2280–2285)",
+      "date": "2026-12-17"
     },
     {
       "id": "horreum-carved",
@@ -117,6 +151,57 @@
       "date": "2026-12-21"
     },
     {
+      "id": "solum-geluid",
+      "title": "Hear the Solum",
+      "note": "wo 23/12 · wacht op beeld: 20 s spelen, met snaren",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "wacht op beeld: 20 s spelen, met snaren",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "gradus-bas",
+      "title": "Gradus: a bass from a stair rail (prototype)",
+      "note": "do 24/12 · beeld is er, nog te monteren (3 foto's Gradus)",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "beeld is er, nog te monteren (3 foto's Gradus)",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "forma-mallen",
+      "title": "Forma: print your own templates (extra)",
+      "note": "za 26/12 · nog op te nemen in de live Forma",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "nog op te nemen in de live Forma",
+      "date": "2026-12-26"
+    },
+    {
       "id": "three-woods",
       "title": "Three old woods, three guitars (carrousel + Short)",
       "note": "ma 28/12",
@@ -148,6 +233,193 @@
         "data/post-media/three-woods/woods_05.jpg",
         "data/post-media/three-woods/woods_06.jpg"
       ]
+    },
+    {
+      "id": "horreum-kanalen",
+      "title": "Horreum: pickup channels",
+      "note": "wo 30/12 · wacht op beeld: kanalen frezen",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "wacht op beeld: kanalen frezen",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "fretstop",
+      "title": "A depth stop for fret slots",
+      "note": "do 31/12 · beeld is er, nog te monteren (IMG_2222)",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "beeld is er, nog te monteren (IMG_2222)",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "tignum-geluid",
+      "title": "Hear the Tignum (prototype)",
+      "note": "za 2/1 · wacht op beeld: geluid en eindbeeld vóór kerst filmen",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "wacht op beeld: geluid en eindbeeld vóór kerst filmen",
+      "date": "2027-01-02"
+    },
+    {
+      "id": "horreum-hals-erin",
+      "title": "Horreum: the neck goes in",
+      "note": "ma 4/1 · wacht op beeld: droogpassen en lijmen",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "wacht op beeld: droogpassen en lijmen",
+      "date": "2027-01-04"
+    },
+    {
+      "id": "vormen-wachten",
+      "title": "Shapes waiting their turn",
+      "note": "wo 6/1 · beeld is er, nog te monteren (IMG_2555)",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "beeld is er, nog te monteren (IMG_2555)",
+      "date": "2027-01-06"
+    },
+    {
+      "id": "forma-januari",
+      "title": "Forma (extra)",
+      "note": "do 7/1 · onderwerp en opname volgen",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "onderwerp en opname volgen",
+      "date": "2027-01-07"
+    },
+    {
+      "id": "setup-voor-na",
+      "title": "Setup: before and after",
+      "note": "vr 8/1 · wacht op beeld: zelfde gitaar voor en na",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "wacht op beeld: zelfde gitaar voor en na",
+      "date": "2027-01-08"
+    },
+    {
+      "id": "boom-drogen",
+      "title": "The neighbour's tree: sealed and drying",
+      "note": "ma 11/1 · wacht op beeld: kopse kanten verzegelen, schors eraf",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "wacht op beeld: kopse kanten verzegelen, schors eraf",
+      "date": "2027-01-11"
+    },
+    {
+      "id": "scarf-joint",
+      "title": "How a neck starts",
+      "note": "wo 13/1 · beeld is er, nog te monteren (IMG_2542–2552)",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "beeld is er, nog te monteren (IMG_2542–2552)",
+      "date": "2027-01-13"
+    },
+    {
+      "id": "side-carve",
+      "title": "Horreum: the side carve (rewind)",
+      "note": "do 14/1 · beeld is er, nog te monteren (video 29/10)",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "beeld is er, nog te monteren (video 29/10)",
+      "date": "2027-01-14"
+    },
+    {
+      "id": "rupes-of-kleur",
+      "title": "Rupes for sale, or Horreum gets colour",
+      "note": "vr 15/1 · wacht op beeld: wat eerst af is",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "wacht op beeld: wat eerst af is",
+      "date": "2027-01-15"
     },
     {
       "id": "neck-broke",
