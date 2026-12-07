@@ -168,23 +168,6 @@
       "date": "2026-12-23"
     },
     {
-      "id": "gradus-bas",
-      "title": "Gradus: a bass from a stair rail (prototype)",
-      "note": "do 24/12",
-      "readyAt": "2026-12-07T15:19:16+00:00",
-      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-gradus-bas/sixto_reel_gradus-bas.mp4",
-      "igCaption": "Gradus: a bass, partly from an old stair rail.\n\nGradus is Latin for step. My first bass, a prototype with a patchwork top and a pieced neck. The neck came out too thin, so it needs reinforcing. I'm looking at carbon fibre. The fretboard stays. Prototypes are where I find these things out. A customer build only gets what has already proven itself.\n\nWhat would you build a bass from?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #ReclaimedWood #BassGuitar",
-      "igCaptionLong": "Gradus: a bass, partly from an old stair rail.\n\nGradus is Latin for step. My first bass, a prototype with a patchwork top and a pieced neck. The neck came out too thin, so it needs reinforcing. I'm looking at carbon fibre. The fretboard stays. Prototypes are where I find these things out. A customer build only gets what has already proven itself.\n\nWhat would you build a bass from?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #ReclaimedWood #BassGuitar",
-      "ytTitle": "Gradus: a bass, partly from an old stair rail | Sixto Custom Guitars",
-      "ytDescription": "What would you build a bass from?\n\nGradus is Latin for step. My first bass, a prototype with a patchwork top and a pieced neck. The neck came out too thin, so it needs reinforcing. I'm looking at carbon fibre. The fretboard stays. Prototypes are where I find these things out. A customer build only gets what has already proven itself.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadebass #luthier #bassguitar #reclaimedwood #guitarbuild",
-      "posted": {
-        "instagram": null,
-        "youtube": null
-      },
-      "info": "",
-      "date": "2026-12-24"
-    },
-    {
       "id": "forma-mallen",
       "title": "Forma: print your own templates (extra)",
       "note": "za 26/12",
@@ -420,6 +403,23 @@
       },
       "info": "wacht op beeld: wat eerst af is",
       "date": "2027-01-15"
+    },
+    {
+      "id": "gradus-bas",
+      "title": "Gradus: a bass from a stair rail (prototype)",
+      "note": "Geen datum · tot de hals hersteld is",
+      "readyAt": "2026-12-07T15:19:16+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-gradus-bas/sixto_reel_gradus-bas.mp4",
+      "igCaption": "Gradus: a bass, partly from an old stair rail.\n\nGradus is Latin for step. My first bass, a prototype with a patchwork top and a pieced neck. The neck came out too thin, so it needs reinforcing. I'm looking at carbon fibre. The fretboard stays. Prototypes are where I find these things out. A customer build only gets what has already proven itself.\n\nWhat would you build a bass from?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #ReclaimedWood #BassGuitar",
+      "igCaptionLong": "Gradus: a bass, partly from an old stair rail.\n\nGradus is Latin for step. My first bass, a prototype with a patchwork top and a pieced neck. The neck came out too thin, so it needs reinforcing. I'm looking at carbon fibre. The fretboard stays. Prototypes are where I find these things out. A customer build only gets what has already proven itself.\n\nWhat would you build a bass from?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #ReclaimedWood #BassGuitar",
+      "ytTitle": "Gradus: a bass, partly from an old stair rail | Sixto Custom Guitars",
+      "ytDescription": "What would you build a bass from?\n\nGradus is Latin for step. My first bass, a prototype with a patchwork top and a pieced neck. The neck came out too thin, so it needs reinforcing. I'm looking at carbon fibre. The fretboard stays. Prototypes are where I find these things out. A customer build only gets what has already proven itself.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadebass #luthier #bassguitar #reclaimedwood #guitarbuild",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "tot de hals hersteld is",
+      "date": null
     },
     {
       "id": "neck-broke",
