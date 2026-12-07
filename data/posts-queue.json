@@ -73,7 +73,14 @@
         "https://github.com/666Sixto666/SixtoTools/releases/download/post-neighbour-tree/tree_05.jpg"
       ],
       "info": "",
-      "date": "2026-12-16"
+      "date": "2026-12-16",
+      "fotos": [
+        "data/post-media/neighbour-tree/tree_01.jpg",
+        "data/post-media/neighbour-tree/tree_02.jpg",
+        "data/post-media/neighbour-tree/tree_03.jpg",
+        "data/post-media/neighbour-tree/tree_04.jpg",
+        "data/post-media/neighbour-tree/tree_05.jpg"
+      ]
     },
     {
       "id": "horreum-carved",
