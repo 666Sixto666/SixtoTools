@@ -951,13 +951,43 @@ details.fase > summary::-webkit-details-marker{display:none}
 ul.gepost{list-style:none;margin:0;padding:0 14px 12px}
 ul.gepost li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line-2);font-size:13.5px;color:var(--ink-2)}
 ul.gepost small{color:var(--faint);white-space:nowrap}
+.post-kop{margin:14px 0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.post-nu{border:1px solid var(--line);border-radius:3px;background:var(--card);padding:14px;margin-bottom:10px}
+.post-nu h3,.post-rij h3{margin:0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.35}
+.post-waar{display:block;margin-top:2px;font-size:12px;color:var(--dim);line-height:1.4}
+.post-nu .post-foot{display:flex;gap:8px;margin-top:12px}
+.post-nu .post-foot .btn-mini{flex:1;min-height:46px}
+.post-nu .kopie-tekst{max-height:3em;overflow:hidden;padding-top:0;padding-bottom:0;margin:9px 0}
+.post-nu .kopie-tekst.heel{max-height:none}
+.post-rij{border-top:1px solid var(--line-2)}
+.post-rij>summary{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}
+.post-rij>summary::-webkit-details-marker{display:none}
+.post-dag{white-space:nowrap;font-size:12px;color:var(--ink-2);line-height:1.3;font-variant-numeric:tabular-nums}
+.post-rij .post-nu{margin-top:0}
+.post-rij .post-nu>h3,.post-rij .post-nu>.post-waar{display:none}
+.fotos{margin-top:10px}
+.fotos .carrousel{margin-top:6px}
+.fotos .carrousel .btn-mini{min-width:44px;justify-content:center}
 .cijfers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cijfer{border:1px solid var(--line-2);border-radius:3px;padding:10px 11px;background:rgba(27,21,14,.5)}
+.cijfer{display:block;width:100%;text-align:left;border:1px solid var(--line-2);border-radius:3px;padding:9px 11px;background:rgba(27,21,14,.5)}
+.cijfer[aria-pressed="true"]{border-color:var(--brass);background:rgba(217,180,95,.10)}
 .ckop{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--dim)}
 .cdelta{color:var(--ok)}
 .cdelta.neer{color:var(--rust)}
 .cijfer b{display:block;font-family:var(--serif);font-size:24px;font-weight:500;color:var(--brass-hi);margin:4px 0}
-.cijfer svg{width:100%;height:30px;display:block}
+.grafiek{margin-top:10px;border:1px solid var(--line-2);border-radius:3px;padding:10px 8px 8px;background:rgba(27,21,14,.5)}
+.grafiek svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:pointer}
+.grafiek svg text{font-family:var(--sans);font-size:10px;fill:var(--faint)}
+.uitlees{min-height:54px;margin:0 3px 6px;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.sleutel{margin:6px 3px 0;font-size:11px;color:var(--faint)}
+.sleutel i{display:inline-block;width:2px;height:9px;background:var(--copper);margin:0 5px 0 0;vertical-align:-1px}
+table.meet{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.meet th,table.meet td{text-align:right;padding:6px 4px;border-top:1px solid var(--line-2);color:var(--ink-2)}
+table.meet th{font-weight:600;font-size:10.5px;color:var(--faint)}
+table.meet th:first-child,table.meet td:first-child{text-align:left}
+ul.impact{list-style:none;margin:0;padding:0}
+ul.impact li{padding:9px 0;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--dim);line-height:1.5}
+ul.impact b{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2)}
 
 /* Bladen */
 .sheet-form{display:grid;gap:10px;margin-top:14px}
@@ -1077,7 +1107,7 @@ const BUILD_SJABLOON = [{"phase": "Intake & Ontwerp", "steps": ["Intake-vragenli
 const SERVICE_SJABLONEN = [{"name": "Setup", "steps": ["Intake-formulier ontvangen of probleem in eigen woorden genoteerd", "Gitaar binnen: staat gefotografeerd (schade, krassen) en genoteerd", "Stemming, snaardikte en brugtype genoteerd", "Probleem gereproduceerd", "Prijs gegeven en akkoord van de klant (vóór de start)", "Snaren eraf, toets en frets gereinigd", "Halskromming nagekeken en afgesteld (truss rod)", "Kam (nut): hoogte en sleuven nagekeken, gesmeerd", "Nieuwe snaren gelegd", "Action ingesteld", "Intonatie ingesteld", "Pickuphoogte ingesteld", "Elektronica getest (potmeters, schakelaar, jack), contactspray", "Hardware nagekeken (schroeven, strap buttons, mechanieken)", "Eindtest: speelbaarheid over de hele hals en via versterker", "Voor/na-foto's (content, enkel met toestemming klant)", "Klant verwittigd: klaar om op te halen", "Opgehaald en betaald, met korte uitleg en onderhoudstips"]}, {"name": "Fretwerk (level, crown, polish)", "steps": ["Intake-formulier ontvangen of probleem in eigen woorden genoteerd", "Gitaar binnen: staat gefotografeerd (schade, krassen) en genoteerd", "Stemming, snaardikte en brugtype genoteerd", "Probleem gereproduceerd", "Prijs gegeven en akkoord van de klant (vóór de start)", "Frets beoordeeld (slijtage, hoogteverschillen, losse frets)", "Snaren eraf, hals recht gezet (truss rod)", "Toets afgeplakt/beschermd", "Frets afgevlakt (level)", "Frets opnieuw geprofileerd (crown)", "Fret ends nagekeken en afgewerkt", "Frets gepolijst", "Toets gereinigd en geolied (niet bij een gelakte toets)", "Nieuwe snaren + volledige setup", "Eindtest: speelbaarheid over de hele hals en via versterker", "Voor/na-foto's (content, enkel met toestemming klant)", "Klant verwittigd: klaar om op te halen", "Opgehaald en betaald, met korte uitleg en onderhoudstips"]}, {"name": "Refret", "steps": ["Intake-formulier ontvangen of probleem in eigen woorden genoteerd", "Gitaar binnen: staat gefotografeerd (schade, krassen) en genoteerd", "Stemming, snaardikte en brugtype genoteerd", "Probleem gereproduceerd", "Prijs gegeven en akkoord van de klant (vóór de start)", "Fretmaat en materiaal gekozen met de klant (nikkel, RVS)", "Oude frets verwijderd (toets beschermd, eventueel verwarmd)", "Sleuven gereinigd en diepte nagekeken", "Toets bijgeschuurd / radius nagekeken", "Nieuwe frets geplaatst", "Fret ends afgewerkt", "Frets afgevlakt, geprofileerd en gepolijst", "Toets gereinigd en geolied (niet bij een gelakte toets)", "Nieuwe snaren + volledige setup", "Eindtest: speelbaarheid over de hele hals en via versterker", "Voor/na-foto's (content, enkel met toestemming klant)", "Klant verwittigd: klaar om op te halen", "Opgehaald en betaald, met korte uitleg en onderhoudstips"]}, {"name": "Kam (nut) of zadel vervangen", "steps": ["Intake-formulier ontvangen of probleem in eigen woorden genoteerd", "Gitaar binnen: staat gefotografeerd (schade, krassen) en genoteerd", "Stemming, snaardikte en brugtype genoteerd", "Probleem gereproduceerd", "Prijs gegeven en akkoord van de klant (vóór de start)", "Materiaal gekozen (bot, TUSQ, …)", "Oude kam/zadel verwijderd", "Nieuwe kam/zadel op maat gemaakt", "Sleuven gevijld op de juiste hoogte", "Nieuwe snaren + setup", "Eindtest: speelbaarheid over de hele hals en via versterker", "Voor/na-foto's (content, enkel met toestemming klant)", "Klant verwittigd: klaar om op te halen", "Opgehaald en betaald, met korte uitleg en onderhoudstips"]}, {"name": "Elektronica: storing", "steps": ["Intake-formulier ontvangen of probleem in eigen woorden genoteerd", "Gitaar binnen: staat gefotografeerd (schade, krassen) en genoteerd", "Stemming, snaardikte en brugtype genoteerd", "Prijs gegeven en akkoord van de klant (vóór de start)", "Probleem gereproduceerd en omschreven (kraken, brom, uitval)", "Elektronica visueel geïnspecteerd (soldeerpunten, bedrading)", "Potmeters getest en gereinigd", "Schakelaar getest", "Jack getest", "Pickup(s) gemeten (weerstand/signaal)", "Afscherming en massa nagekeken", "Defect onderdeel vervangen", "Volledige test na herstel", "Eindtest: speelbaarheid over de hele hals en via versterker", "Voor/na-foto's (content, enkel met toestemming klant)", "Klant verwittigd: klaar om op te halen", "Opgehaald en betaald, met korte uitleg en onderhoudstips"]}, {"name": "Pickups / bedrading vervangen", "steps": ["Intake-formulier ontvangen of probleem in eigen woorden genoteerd", "Gitaar binnen: staat gefotografeerd (schade, krassen) en genoteerd", "Stemming, snaardikte en brugtype genoteerd", "Probleem gereproduceerd", "Prijs gegeven en akkoord van de klant (vóór de start)", "Nieuwe onderdelen gekozen met de klant", "Schema opgemaakt (coil-split, killswitch, …)", "Oude onderdelen verwijderd en bewaard voor de klant", "Nieuwe pickups/onderdelen geplaatst en bedraad", "Volledige test na herstel", "Pickuphoogte afgesteld", "Eindtest: speelbaarheid over de hele hals en via versterker", "Voor/na-foto's (content, enkel met toestemming klant)", "Klant verwittigd: klaar om op te halen", "Opgehaald en betaald, met korte uitleg en onderhoudstips"]}, {"name": "Hardware vervangen", "steps": ["Intake-formulier ontvangen of probleem in eigen woorden genoteerd", "Gitaar binnen: staat gefotografeerd (schade, krassen) en genoteerd", "Stemming, snaardikte en brugtype genoteerd", "Probleem gereproduceerd", "Prijs gegeven en akkoord van de klant (vóór de start)", "Nieuwe hardware gekozen met de klant (brug, mechanieken, strap locks)", "Pasvorm nagekeken (gaten, maten)", "Oude hardware verwijderd en bewaard voor de klant", "Nieuwe hardware gemonteerd", "Nieuwe snaren + setup", "Eindtest: speelbaarheid over de hele hals en via versterker", "Voor/na-foto's (content, enkel met toestemming klant)", "Klant verwittigd: klaar om op te halen", "Opgehaald en betaald, met korte uitleg en onderhoudstips"]}, {"name": "Afwerking: bijwerken of herafwerken", "steps": ["Intake-formulier ontvangen of probleem in eigen woorden genoteerd", "Gitaar binnen: staat gefotografeerd (schade, krassen) en genoteerd", "Stemming, snaardikte en brugtype genoteerd", "Probleem gereproduceerd", "Prijs gegeven en akkoord van de klant (vóór de start)", "Omvang besproken (plaatselijk bijwerken of volledig herafwerken)", "Hardware en elektronica gedemonteerd", "Omliggende afwerking afgeplakt", "Schade bijgewerkt / oude afwerking verwijderd", "Kleur aangebracht", "Blanke lak aangebracht en laten uitharden", "Gepolijst", "Hardware en elektronica teruggeplaatst", "Nieuwe snaren + setup", "Eindtest: speelbaarheid over de hele hals en via versterker", "Voor/na-foto's (content, enkel met toestemming klant)", "Klant verwittigd: klaar om op te halen", "Opgehaald en betaald, met korte uitleg en onderhoudstips"]}, {"name": "Structurele herstelling", "steps": ["Intake-formulier ontvangen of probleem in eigen woorden genoteerd", "Gitaar binnen: staat gefotografeerd (schade, krassen) en genoteerd", "Stemming, snaardikte en brugtype genoteerd", "Probleem gereproduceerd", "Prijs gegeven en akkoord van de klant (vóór de start)", "Schade beoordeeld (barst, gebroken kop, losse hals) en aanpak besproken", "Breuk gereinigd en droog gepast", "Gelijmd en geklemd", "Uitharding afgewacht", "Lijmnaad nagekeken: houdt, geen kier", "Eventuele versterking (spline, cleats) aangebracht", "Lijmnaad bijgewerkt en afwerking hersteld", "Nieuwe snaren + setup", "Na enkele dagen spanning opnieuw nagekeken", "Eindtest: speelbaarheid over de hele hals en via versterker", "Voor/na-foto's (content, enkel met toestemming klant)", "Klant verwittigd: klaar om op te halen", "Opgehaald en betaald, met korte uitleg en onderhoudstips"]}, {"name": "Aanpassing / mod", "steps": ["Intake-formulier ontvangen of probleem in eigen woorden genoteerd", "Gitaar binnen: staat gefotografeerd (schade, krassen) en genoteerd", "Stemming, snaardikte en brugtype genoteerd", "Probleem gereproduceerd", "Prijs gegeven en akkoord van de klant (vóór de start)", "Wens en uitvoerbaarheid besproken", "Plan of mal gemaakt (slagplaat, frezing)", "Aanpassing uitgevoerd", "Afwerking bijgewerkt", "Alles teruggemonteerd en getest", "Eindtest: speelbaarheid over de hele hals en via versterker", "Voor/na-foto's (content, enkel met toestemming klant)", "Klant verwittigd: klaar om op te halen", "Opgehaald en betaald, met korte uitleg en onderhoudstips"]}];
 
 const SCHEMA_VERSIE = 3;
-const APP_VERSIE = '3.0';
+const APP_VERSIE = '3.1';
 const KEY = 'sixto-werkplaats';
 const BACKUP_KEY = 'sixto-werkplaats-backup';
 const VORIGE_KEY = 'sixto-werkplaats-vorige';
@@ -1699,6 +1729,8 @@ async function haalFeeds(){
     if (nv.ok) { const j = await nv.json(); try { f.nv = JSON.parse(unb64(j.content)).items || []; } catch (e) {} }
     const cf = await gh('sixto-private/contents/cijfers.csv?ref=main', { raw: true });
     if (cf.ok) f.cijfers = await cf.text();
+    const cp = await gh('sixto-private/contents/cijfers-posts.json?ref=main', { raw: true });
+    if (cp.ok) { try { f.postcijfers = JSON.parse(await cp.text()).posts || []; } catch (e) {} }
     const ps = await gh('SixtoTools/contents/data/posts-queue.json?ref=main');
     if (ps.ok) { const j = await ps.json(); try { f.posts = JSON.parse(unb64(j.content)); } catch (e) {} }
     const rq = await gh('sixto-private/contents/requests/update.json?ref=main');
@@ -2107,7 +2139,12 @@ function render(){
     maken: htmlMaken,
     delen: htmlDelen
   }[ui.view];
+  const route = ui.view + '/' + (ui.id || '');
+  const y = route === ui.route ? window.scrollY : null;   // zelfde scherm opnieuw tekenen: niet verspringen
+  ui.route = route;
   view.innerHTML = (state.voorbeeld && ui.view === 'nu' ? htmlVoorbeeldBalk() : '') + scherm();
+  if (y !== null && window.scrollY !== y) scrollNaar(y);
+  if (ui.view === 'delen') laadZichtbareFotos();
   updateKlok(); updateBewaard();
   document.title = capital(ui.view) + ' · Sixto Werkplaats';
   if (ui.sheet) renderSheet();
@@ -2507,26 +2544,11 @@ function htmlDelen(){
       '<button class="btn-mini" data-act="foto-gebruikt" data-id="' + esc(x.p.id) + '">' + (d ? 'Toch gebruikt' : 'Gebruikt in een post') + '</button></div></article>';
   }).join('');
 
-  /* Posts van Spaan */
-  const open = posts.filter(function(p){ return !(p.posted && p.posted.instagram && p.posted.youtube); })
-    .sort(function(a, b){ return (a.date || '9').localeCompare(b.date || '9'); });
-  const af = posts.filter(function(p){ return p.posted && p.posted.instagram && p.posted.youtube; })
-    .sort(function(a, b){ return postStempels(b).pop().localeCompare(postStempels(a).pop()); }).slice(0, 8);
-  const blok = function(label, tekst){ return tekst ? '<div class="kopie"><div class="kopie-kop"><span>' + esc(label) + '</span><button class="btn-mini" data-act="kopieer">Kopieer</button></div><div class="kopie-tekst">' + esc(tekst) + '</div></div>' : ''; };
-  const postKaarten = open.map(function(p){
-    const st = p.posted || {};
-    return '<article class="post klaar-post"><div class="post-top"><h3>' + esc(p.title) + '</h3><span class="post-datum">' + (p.date ? esc(DF_DAG.format(new Date(p.date + 'T12:00'))) : '') + '</span></div>' +
-      (p.note ? '<p class="small muted" style="margin:4px 0 0">' + esc(p.note) + '</p>' : '') +
-      (p.videoUrl ? '<a class="btn btn-ghost btn-full" style="margin-top:10px" href="' + esc(p.videoUrl) + '" download>Video bewaren</a>' : '') +
-      (p.carousel && p.carousel.length ? '<div class="carrousel">' + p.carousel.map(function(u, i){ return '<a class="btn-mini" href="' + esc(u) + '" download>Foto ' + (i + 1) + '</a>'; }).join('') + '</div>' : '') +
-      blok('Instagram', p.igCaption) +
-      (p.igCaptionLong ? '<details><summary class="hint">Langere versie</summary>' + blok('Instagram, lang', p.igCaptionLong) + '</details>' : '') +
-      blok('YouTube Short: titel', p.ytTitle) + blok('YouTube Short: beschrijving', p.ytDescription) +
-      '<div class="post-foot"><button class="btn-mini' + (st.instagram ? ' aan' : '') + '" data-act="gepost" data-id="' + esc(p.id) + '" data-k="instagram">' + (st.instagram ? '✓ Instagram' : 'Gepost op Instagram') + '</button>' +
-      '<button class="btn-mini' + (st.youtube ? ' aan' : '') + '" data-act="gepost" data-id="' + esc(p.id) + '" data-k="youtube">' + (st.youtube ? '✓ YouTube' : 'Gepost als Short') + '</button></div></article>';
-  }).join('');
-
-  return '<header class="view-head"><h1 class="display">Delen</h1><p class="lead">Posts, beeld en hoe je week liep.</p></header>' +
+  return '<header class="view-head"><h1 class="display">Delen</h1><p class="lead">Wat je post, wat komt en wat het doet.</p></header>' +
+    htmlPosts(posts) +
+    htmlCijfers() +
+    '<section class="blok"><div class="blok-head"><h2>Beeld om te posten</h2><span class="count">' + kandidaat.length + '</span></div>' +
+      (fotoKaarten ? '<div class="photo-grid">' + fotoKaarten + '</div>' : '<div class="leeg"><strong>Geen nieuw beeld.</strong>Tik bij een build of in de werkbank op een foto om ze postwaardig (★) te maken.</div>') + '</section>' +
     '<section class="card"><div class="card-head"><h2>Weekblik</h2><span class="tag neutral">week ' + weekNummerVan(t) + '</span></div>' +
       '<div class="stats"><div class="stat"><b>' + deze.length + '</b><span>stappen af</span></div>' +
         '<div class="stat"><b>± ' + uren.toFixed(1).replace('.', ',') + '</b><span>uur werk (geschat)</span></div>' +
@@ -2534,14 +2556,107 @@ function htmlDelen(){
       '<div class="chart-wrap"><div class="chart-title"><b>Stappen per week</b><span>laatste 8 weken</span></div>' + chart +
         '<div class="chart-title" style="margin-top:14px"><b>Welke dagen</b><span>laatste 4 weken</span></div>' +
         '<div class="ritme">' + dagen.map(function(n, i){ return '<div class="ritme-dag' + (i === vandaagI ? ' vandaag' : '') + '"><div class="ritme-bar"><i style="height:' + (n ? Math.max(3, Math.round(n / dmax * 28)) : 1) + 'px"></i></div><span>' + DAGEN_KORT[i] + '</span></div>'; }).join('') + '</div>' +
-        '<p class="leer">' + esc(leer) + '</p></div></section>' +
-    '<section class="blok"><div class="blok-head"><h2>Klaar om te posten</h2><span class="count">' + open.length + '</span></div>' +
-      (postKaarten || '<p class="hint">Niets klaar. Spaan zet hier de volgende post klaar, met video en tekst.</p>') +
-      (af.length ? '<details class="add"><summary>Gepost (' + af.length + ')</summary><ul class="gepost">' + af.map(function(p){ return '<li><span>' + esc(p.title) + '</span><small>' + esc(datumKort(Date.parse(postStempels(p).pop()))) + '</small></li>'; }).join('') + '</ul></details>' : '') + '</section>' +
-    '<section class="blok"><div class="blok-head"><h2>Beeld om te posten</h2><span class="count">' + kandidaat.length + '</span></div>' +
-      (fotoKaarten ? '<div class="photo-grid">' + fotoKaarten + '</div>' : '<div class="leeg"><strong>Geen nieuw beeld.</strong>Tik bij een build of in de werkbank op een foto om ze postwaardig (★) te maken.</div>') + '</section>' +
-    htmlCijfers();
+        '<p class="leer">' + esc(leer) + '</p></div></section>';
 }
+
+/* ---------- Posts: nu, straks, gepost ---------- */
+function isAf(p){ return !!(p.posted && p.posted.instagram && p.posted.youtube); }
+function korteTitel(t){ return String(t || '').replace(/\s*\((extra|carrousel[^)]*|prototype)\)\s*$/i, ''); }
+function dagKort(d){ const x = new Date(d + 'T12:00'); return WD[x.getDay()] + ' ' + x.getDate() + '/' + (x.getMonth() + 1); }
+function platformTekst(p){ return (p.carousel && p.carousel.length ? 'Instagram carrousel' : 'Instagram reel') + ' · YouTube Short'; }
+function postStaat(p){
+  if (!p.videoUrl && !(p.carousel && p.carousel.length)) return ['warm', 'geen beeld'];
+  if (!p.igCaption) return ['warm', 'geen tekst'];
+  if (!p.date) return ['neutral', 'wacht'];
+  return ['ok', 'klaar'];
+}
+function htmlPosts(posts){
+  const vandaag = dagStr();
+  const open = posts.filter(function(p){ return !isAf(p); }).sort(function(a, b){ return (a.date || '9').localeCompare(b.date || '9'); });
+  const nuLijst = open.filter(function(p){ return (p.date && p.date <= vandaag) || postStempels(p).length; });
+  const straks = open.filter(function(p){ return nuLijst.indexOf(p) < 0; });
+  const af = posts.filter(isAf).sort(function(a, b){ return postStempels(b).pop().localeCompare(postStempels(a).pop()); }).slice(0, 12);
+  const volgende = straks.find(function(p){ return p.date; });
+  return '<section class="blok" id="posts"><div class="blok-head"><h2>Posts</h2></div>' +
+    '<h3 class="post-kop">Nu posten</h3>' +
+    (nuLijst.length ? nuLijst.map(htmlPostKaart).join('') : '<p class="hint">Vandaag niets.' + (volgende ? ' Volgende: ' + esc(dagKort(volgende.date)) + '.' : ' Spaan zet hier de volgende post klaar.') + '</p>') +
+    (straks.length ? '<h3 class="post-kop">Straks</h3>' + straks.map(function(p){
+      const k = 'post:' + p.id, st = postStaat(p);
+      return '<details class="post-rij" data-onthoud="' + esc(k) + '"' + (ui.open[k] ? ' open' : '') + '><summary><span class="post-dag">' + (p.date ? esc(dagKort(p.date)) : '—') + '</span>' +
+        '<span><h3>' + esc(korteTitel(p.title)) + '</h3><span class="post-waar">' + esc(platformTekst(p)) + (!p.date && p.info ? '<br>' + esc(p.info) : '') + '</span></span>' +
+        '<span class="tag ' + st[0] + '">' + st[1] + '</span></summary>' + htmlPostKaart(p) + '</details>';
+    }).join('') : '') +
+    (af.length ? '<details class="add" data-onthoud="gepost"' + (ui.open.gepost ? ' open' : '') + '><summary>Gepost (' + af.length + ')</summary><ul class="gepost">' + af.map(function(p){ return '<li><span>' + esc(korteTitel(p.title)) + '</span><small>' + esc(datumKort(Date.parse(postStempels(p).pop()))) + '</small></li>'; }).join('') + '</ul></details>' : '') + '</section>';
+}
+function htmlPostKaart(p){
+  const st = p.posted || {};
+  const blok = function(label, tekst){ return tekst ? '<div class="kopie"><div class="kopie-kop"><span>' + esc(label) + '</span><button class="btn-mini" data-act="kopieer">Kopieer</button></div><div class="kopie-tekst" data-act="tekst-open">' + esc(tekst) + '</div></div>' : ''; };
+  const info = p.date ? p.info : '';
+  return '<article class="post-nu"><h3>' + esc(korteTitel(p.title)) + '</h3><span class="post-waar">' + esc((p.date && p.date < dagStr() ? 'Gepland ' + dagKort(p.date) + ' · ' : '') + platformTekst(p)) + '</span>' +
+    (info && info.indexOf('Instagram') !== 0 ? '<span class="post-waar">' + esc(info) + '</span>' : '') +
+    (p.carousel && p.carousel.length ? '<div class="fotos" data-fotos="' + esc(p.id) + '">' + htmlFotoKnoppen(p) + '</div>' : '') +
+    (p.videoUrl ? '<a class="btn btn-ghost btn-full" style="margin-top:10px" data-bewaar href="' + esc(p.videoUrl) + '" target="_blank" rel="noopener">Video bewaren</a>' : '') +
+    blok('Instagram', p.igCaption) +
+    (p.igCaptionLong ? '<details data-onthoud="lang:' + esc(p.id) + '"' + (ui.open['lang:' + p.id] ? ' open' : '') + '><summary class="hint">Langere versie</summary>' + blok('Instagram, lang', p.igCaptionLong) + '</details>' : '') +
+    blok('YouTube: titel', p.ytTitle) + blok('YouTube: beschrijving', p.ytDescription) +
+    '<div class="post-foot"><button class="btn-mini' + (st.instagram ? ' aan' : '') + '" data-act="gepost" data-id="' + esc(p.id) + '" data-k="instagram">' + (st.instagram ? '✓ Instagram' : 'Gepost op Instagram') + '</button>' +
+    '<button class="btn-mini' + (st.youtube ? ' aan' : '') + '" data-act="gepost" data-id="' + esc(p.id) + '" data-k="youtube">' + (st.youtube ? '✓ YouTube' : 'Gepost als Short') + '</button></div></article>';
+}
+
+/* ---------- Carrouselfoto's: zonder de pagina te verlaten ----------
+   De bijlagen van GitHub-releases mag de app niet ophalen (geen CORS). Staat er p.fotos
+   (kopie in de repo, zelfde adres als de app), dan laden we ze vooraf en gaan ze via de
+   deelknop van iOS. Anders blijven het gewone links, in een apart venster. */
+const fotoPakket = {};
+function pakketSleutel(p){ return p.id + '|' + (p.readyAt || '') + '|' + (p.fotos || []).join(','); }
+function htmlFotoKnoppen(p){
+  const n = p.carousel.length;
+  const links = function(){ return '<div class="carrousel">' + p.carousel.map(function(u, i){ return '<a class="btn-mini" data-bewaar href="' + esc(u) + '" target="_blank" rel="noopener">Foto ' + (i + 1) + '</a>'; }).join('') + '</div>'; };
+  if (!p.fotos || p.fotos.length !== n) return links();
+  const pk = fotoPakket[pakketSleutel(p)];
+  if (pk && pk.fout) return '<p class="hint">Foto’s niet geladen. Een voor een:</p>' + links();
+  if (!pk || !pk.files) return '<button class="btn btn-ghost btn-full" disabled>Foto’s laden…</button>';
+  return '<button class="btn btn-ghost btn-full" data-act="fotos-bewaar" data-id="' + esc(p.id) + '">Alle ' + n + ' foto’s bewaren</button>' +
+    '<div class="carrousel">' + pk.files.map(function(f, i){ return '<button class="btn-mini" data-act="fotos-bewaar" data-id="' + esc(p.id) + '" data-k="' + i + '">Foto ' + (i + 1) + '</button>'; }).join('') + '</div>';
+}
+function postMetId(id){ return ((state.feeds.posts && state.feeds.posts.posts) || []).find(function(x){ return x.id === id; }); }
+/* Enkel wat zichtbaar open staat: de kaarten van nu en een opengeklapte rij. */
+function laadZichtbareFotos(){
+  $$('.fotos[data-fotos]').forEach(function(el){
+    const rij = el.closest('.post-rij'); if (rij && !rij.open) return;
+    const p = postMetId(el.dataset.fotos); if (!p || !p.fotos || p.fotos.length !== p.carousel.length) return;
+    const k = pakketSleutel(p); if (fotoPakket[k]) return;
+    fotoPakket[k] = {};
+    Promise.all(p.fotos.map(function(pad){
+      return fetch(new URL('../' + pad, location.href)).then(function(r){ if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(function(b){ return new File([b], pad.split('/').pop(), { type: 'image/jpeg' }); });
+    })).then(function(files){ fotoPakket[k] = { files: files }; }, function(){ fotoPakket[k] = { fout: true }; })
+      .then(function(){ $$('.fotos[data-fotos]').forEach(function(x){ if (x.dataset.fotos === p.id) x.innerHTML = htmlFotoKnoppen(p); }); });
+  });
+}
+/* Rechtstreeks vanuit de tik: iOS laat delen niet toe na wachten. */
+function bewaarFotos(id, i){
+  const p = postMetId(id); const pk = p && fotoPakket[pakketSleutel(p)]; if (!pk || !pk.files) return;
+  const files = i === undefined ? pk.files : [pk.files[+i]];
+  if (navigator.canShare && navigator.canShare({ files: files })) {
+    navigator.share({ files: files }).catch(function(e){ if (e && e.name !== 'AbortError') toonToast('Delen lukte niet. Probeer foto per foto.', {fout:true}); });
+    return;
+  }
+  files.forEach(function(f){ const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 30000); });
+}
+/* Sluit iOS de app terwijl je een video bewaart, dan kom je terug op dezelfde plek. */
+const PLEK_KEY = 'sixto-werkplaats-plek';
+function onthoudPlek(){ try { localStorage.setItem(PLEK_KEY, JSON.stringify({ hash: location.hash, y: window.scrollY, open: ui.open, t: Date.now() })); } catch (e) {} }
+function vergeetPlek(){ try { localStorage.removeItem(PLEK_KEY); } catch (e) {} }
+function herstelPlek(){
+  let p = null; try { p = JSON.parse(localStorage.getItem(PLEK_KEY)); } catch (e) {}
+  vergeetPlek();
+  if (!p || Date.now() - p.t > 15 * 60000) return;
+  ui.open = p.open || {};
+  history.replaceState(null, '', p.hash || '#');
+  render(); scrollNaar(p.y);
+}
+function scrollNaar(y){ window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
 /* Beeld niet herhalen: dezelfde stap binnen 30 dagen, of dezelfde gitaar binnen 14 dagen al gebruikt. */
 function vindDubbel(x){
   const t = nu();
@@ -2551,34 +2666,141 @@ function vindDubbel(x){
   const gitaar = gebruikt.find(function(y){ return y.b === x.b && t - Date.parse(y.p.gebruikt) < 14 * DAG; });
   return gitaar ? { p: gitaar.p, reden: 'gitaar' } : null;
 }
-const MATEN = [['linkklikken_30d','Linkklikken (30 d)'], ['profielbezoeken_30d','Profielbezoeken (30 d)'], ['insta_volgers','Insta-volgers'], ['yt_abonnees','YouTube-abonnees']];
-function htmlCijfers(){
-  const csv = (state.feeds.cijfers || '').trim();
-  if (!csv) return '';
+const MATEN = [
+  ['linkklikken_30d','Linkklikken','30 dagen'], ['profielbezoeken_30d','Profielbezoeken','30 dagen'],
+  ['insta_volgers','Insta-volgers',''], ['yt_abonnees','YT-abonnees',''],
+  ['weergaven_30d','Insta-weergaven','30 dagen'], ['yt_weergaven_28d','YT-weergaven','28 dagen']];
+function getal(n){ return n === null || n === undefined ? '—' : Number(n).toLocaleString('nl-BE'); }
+function metTeken(n){ return n > 0 ? '+' + getal(n) : n < 0 ? '−' + getal(-n) : '0'; }
+function dagPlus(d, n){ const x = new Date(d + 'T12:00'); x.setDate(x.getDate() + n); return dagStr(x); }
+function kortDM(d){ return (+d.slice(8, 10)) + '/' + (+d.slice(5, 7)); }
+function leesCijfers(){
+  const csv = (state.feeds.cijfers || '').trim(); if (!csv) return [];
   const rijen = csv.split('\n').map(function(r){ return r.trim().split(','); });
   const kop = rijen.shift();
-  const kaarten = MATEN.map(function(m){
-    const i = kop.indexOf(m[0]);
-    if (i < 0) return '';
-    const p = rijen.filter(function(r){ return r[i]; }).map(function(r){ return { d: r[0], v: +r[i] }; });
-    if (p.length < 2) return '';
-    const last = p[p.length - 1];
-    const week = dagStr(new Date(Date.parse(last.d + 'T12:00') - 7 * DAG));
-    const oud = p.filter(function(x){ return x.d <= week; }).pop() || p[0];
+  return rijen.filter(function(r){ return /^\d{4}-\d\d-\d\d$/.test(r[0]); }).map(function(r){
+    const o = { d: r[0] };
+    kop.forEach(function(k, i){ if (i && r[i] !== undefined && r[i] !== '' && isFinite(+r[i])) o[k] = +r[i]; });
+    return o;
+  }).sort(function(a, b){ return a.d.localeCompare(b.d); });
+}
+function reeks(rijen, k){ return rijen.filter(function(r){ return r[k] !== undefined; }).map(function(r){ return { d: r.d, v: r[k] }; }); }
+/* Posts: weergaven uit cijfers-posts.json, aangevuld met wat in de wachtrij als gepost staat. */
+function gepostePosts(){
+  const perDag = {};
+  (state.feeds.postcijfers || []).forEach(function(x){ perDag[x.d] = (perDag[x.d] || []).concat({ d: x.d, t: x.t, ig: x.ig, yt: x.yt }); });
+  const nieuw = {};
+  ((state.feeds.posts && state.feeds.posts.posts) || []).forEach(function(p){
+    const s = postStempels(p)[0]; if (!s) return;
+    const d = dagStr(new Date(s));
+    if (!perDag[d]) nieuw[d] = (nieuw[d] || []).concat({ d: d, t: korteTitel(p.title), ig: null, yt: null });
+  });
+  return Object.values(perDag).concat(Object.values(nieuw)).reduce(function(a, b){ return a.concat(b); }, []).sort(function(a, b){ return b.d.localeCompare(a.d); });
+}
+/* Verschil tussen de laatste meting vóór de post en die 3 dagen erna. Samenloop, geen bewijs. */
+function naPost(rijen, posts, post){
+  const tot = dagPlus(post.d, 3);
+  if (dagStr() < tot || !rijen.length || rijen[rijen.length - 1].d < tot) return { tekst: '3 dagen erna: nog te vroeg.' };
+  const delen = [['insta_volgers','volgers'], ['linkklikken_30d','linkklikken'], ['profielbezoeken_30d','profielbezoeken']].map(function(m){
+    const r = reeks(rijen, m[0]);
+    const voor = r.filter(function(x){ return x.d < post.d && x.d >= dagPlus(post.d, -3); }).pop();
+    const na = r.filter(function(x){ return x.d > post.d && x.d <= tot && x.d >= dagPlus(post.d, 2); }).pop();
+    return voor && na ? m[1] + ' ' + metTeken(na.v - voor.v) : null;
+  }).filter(Boolean);
+  if (!delen.length) return { tekst: '3 dagen erna: niet gemeten.' };
+  const samen = posts.filter(function(x){ return x !== post && x.d > dagPlus(post.d, -3) && x.d <= tot; }).length;
+  return { tekst: '3 dagen erna: ' + delen.join(' · ') + '.', samen: samen ? 'Samen met ' + aantalTekst(samen, 'andere post', 'andere posts') + '.' : '' };
+}
+function weergavenTekst(p){
+  const d = [];
+  if (p.ig !== null && p.ig !== undefined) d.push('Insta ' + getal(p.ig));
+  if (p.yt !== null && p.yt !== undefined) d.push('YouTube ' + getal(p.yt));
+  return d.length ? d.join(' · ') + ' weergaven' : 'Weergaven nog niet gelezen';
+}
+const GB = 340, GH = 170, GL = 40, GR = 8, GT = 10, GBOD = 34;
+function grafiekMaten(rijen, k){
+  const r = reeks(rijen, k);
+  const d0 = rijen[0].d, d1 = rijen[rijen.length - 1].d;
+  const t0 = Date.parse(d0 + 'T12:00'), span = (Date.parse(d1 + 'T12:00') - t0) || 1;
+  return { r: r, d0: d0, d1: d1, x: function(d){ return GL + (GB - GL - GR) * (Date.parse(d + 'T12:00') - t0) / span; } };
+}
+function htmlGrafiek(rijen, posts, maat){
+  const g = grafiekMaten(rijen, maat[0]), r = g.r;
+  if (r.length < 2) return '';
+  let mn = Math.min.apply(null, r.map(function(x){ return x.v; })), mx = Math.max.apply(null, r.map(function(x){ return x.v; }));
+  const marge = Math.max(1, Math.round((mx - mn) * .08)); mn = Math.max(0, mn - marge); mx += marge;
+  const y = function(v){ return GT + (GH - GT - GBOD) * (1 - (v - mn) / (mx - mn)); };
+  const as = function(v){ return v >= 10000 ? (v / 1000).toFixed(0) + 'k' : v >= 1000 ? (v / 1000).toFixed(1).replace('.', ',') + 'k' : String(Math.round(v)); };
+  let s = [mn, (mn + mx) / 2, mx].map(function(v){ return '<line x1="' + GL + '" x2="' + (GB - GR) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="rgba(243,233,214,.09)"/><text x="' + (GL - 5) + '" y="' + (y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + as(v) + '</text>'; }).join('');
+  /* Vaste meetpunten op de as: elke maandag (bij een lange reeks om de zoveel weken). */
+  const maandagen = [];
+  for (let d = g.d0; d <= g.d1; d = dagPlus(d, 1)) if (new Date(d + 'T12:00').getDay() === 1) maandagen.push(d);
+  const stap = Math.ceil(maandagen.length / 6) || 1;
+  s += maandagen.filter(function(d, i){ return (maandagen.length - 1 - i) % stap === 0; }).map(function(d){ const x = g.x(d); return '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + GT + '" y2="' + (GH - GBOD) + '" stroke="rgba(243,233,214,.06)"/><text x="' + Math.min(x, GB - 14).toFixed(1) + '" y="' + (GH - 4) + '" text-anchor="middle">' + kortDM(d) + '</text>'; }).join('');
+  s += posts.filter(function(p){ return p.d >= g.d0 && p.d <= g.d1; }).map(function(p){ const x = g.x(p.d).toFixed(1); return '<line x1="' + x + '" x2="' + x + '" y1="' + (GH - GBOD + 4) + '" y2="' + (GH - GBOD + 13) + '" stroke="var(--copper)" stroke-width="2"/>'; }).join('');
+  s += '<line class="kies" x1="0" x2="0" y1="' + GT + '" y2="' + (GH - GBOD + 13) + '" stroke="var(--ink-2)" stroke-width="1" opacity="0"/>';
+  s += '<polyline fill="none" stroke="var(--brass)" stroke-width="2" stroke-linejoin="round" points="' + r.map(function(p){ return g.x(p.d).toFixed(1) + ',' + y(p.v).toFixed(1); }).join(' ') + '"/>';
+  s += r.map(function(p){ return '<circle cx="' + g.x(p.d).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="2.2" fill="var(--brass-hi)"/>'; }).join('');
+  const eerste = r[0], laatste = r[r.length - 1];
+  const uitleg = '<b>' + esc(maat[1]) + (maat[2] ? ' (' + maat[2] + ')' : '') + ':</b> ' + getal(eerste.v) + ' op ' + kortDM(eerste.d) + ', ' + getal(laatste.v) + ' op ' + kortDM(laatste.d) + ' (' + metTeken(laatste.v - eerste.v) + ').<br><span class="muted">Tik in de grafiek voor een dag.</span>';
+  return '<div class="grafiek"><p class="uitlees" aria-live="polite">' + uitleg + '</p><svg viewBox="0 0 ' + GB + ' ' + GH + '" data-grafiek="' + maat[0] + '" role="img" aria-label="' + esc(maat[1]) + ' sinds ' + kortDM(g.d0) + '">' + s + '</svg><p class="sleutel"><i></i>dag met een post</p></div>';
+}
+function tikGrafiek(svg, clientX){
+  const rijen = leesCijfers(), posts = gepostePosts(), k = svg.dataset.grafiek;
+  const g = grafiekMaten(rijen, k), vak = svg.getBoundingClientRect();
+  const px = (clientX - vak.left) / vak.width * GB;
+  /* Dichtstbijzijnde dag met een meting of een post. */
+  const dagen = g.r.map(function(x){ return x.d; }).concat(posts.map(function(p){ return p.d; }).filter(function(d){ return d >= g.d0 && d <= g.d1; }));
+  const d = dagen.reduce(function(best, x){ return Math.abs(g.x(x) - px) < Math.abs(g.x(best) - px) ? x : best; }, dagen[0]);
+  const m = g.r.find(function(x){ return x.d === d; });
+  const maat = MATEN.find(function(x){ return x[0] === k; });
+  const hier = posts.filter(function(p){ return p.d === d; });
+  const na = hier.length ? naPost(rijen, posts, hier[0]) : null;
+  svg.parentNode.querySelector('.uitlees').innerHTML = '<b>' + esc(dagKort(d)) + ':</b> ' + (m ? getal(m.v) + ' ' + esc(maat[1].toLowerCase()) : 'niet gemeten') +
+    hier.map(function(p){ return '<br>Post: ' + esc(p.t) + ' <span class="muted">(' + esc(weergavenTekst(p)) + ')</span>'; }).join('') +
+    (na ? '<br><span class="muted">' + esc(na.tekst + (na.samen ? ' ' + na.samen : '')) + '</span>' : '');
+  const lijn = svg.querySelector('.kies'), x = g.x(d).toFixed(1);
+  lijn.setAttribute('x1', x); lijn.setAttribute('x2', x); lijn.setAttribute('opacity', '.55');
+}
+function htmlCijfers(){
+  const rijen = leesCijfers();
+  if (rijen.length < 2) return '';
+  const maten = MATEN.filter(function(m){ return reeks(rijen, m[0]).length > 1; });
+  if (!maten.length) return '';
+  const maat = maten.find(function(m){ return m[0] === ui.maat; }) || maten[0];
+  const tegels = maten.map(function(m){
+    const p = reeks(rijen, m[0]), last = p[p.length - 1];
+    const oud = p.filter(function(x){ return x.d <= dagPlus(last.d, -7); }).pop() || p[0];
     const vers = last.v - oud.v;
-    const t0 = Date.parse(p[0].d), span = (Date.parse(last.d) - t0) || 1;
-    const mx = Math.max.apply(null, p.map(function(x){ return x.v; })), mn = Math.min.apply(null, p.map(function(x){ return x.v; }));
-    const pts = p.map(function(x){ return (4 + 292 * (Date.parse(x.d) - t0) / span).toFixed(1) + ',' + (38 - 32 * (x.v - mn) / ((mx - mn) || 1)).toFixed(1); }).join(' ');
-    const kort = function(d){ return (+d.slice(8, 10)) + '/' + (+d.slice(5, 7)); };
-    return '<div class="cijfer"><div class="ckop"><span>' + m[1] + '</span><span class="cdelta' + (vers < 0 ? ' neer' : '') + '">' + (vers > 0 ? '↑ ' + vers : vers < 0 ? '↓ ' + (-vers) : 'gelijk') + ' sinds ' + kort(oud.d) + '</span></div>' +
-      '<b>' + last.v + '</b><svg viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" fill="none" stroke="var(--brass)" stroke-width="1.6"></polyline></svg></div>';
+    return '<button class="cijfer" data-act="maat" data-k="' + m[0] + '" aria-pressed="' + (m === maat) + '"><span class="ckop">' + m[1] + '</span><b>' + getal(last.v) + '</b>' +
+      '<span class="ckop"><span class="cdelta' + (vers < 0 ? ' neer' : '') + '">' + metTeken(vers) + ' sinds ' + kortDM(oud.d) + '</span></span></button>';
   }).join('');
-  return kaarten ? '<section class="blok"><div class="blok-head"><h2>Cijfers</h2><span class="count">sociale media</span></div><div class="cijfers">' + kaarten + '</div></section>' : '';
+  const posts = gepostePosts();
+
+  /* Vaste meetmomenten: elke maandag (de laatste meting tot en met die dag). */
+  const kolom = [['linkklikken_30d','Klikken'], ['profielbezoeken_30d','Profiel'], ['insta_volgers','Volgers'], ['yt_abonnees','Abonnees']];
+  const momenten = [rijen[0]];
+  for (let d = dagPlus(rijen[0].d, 1); d <= dagStr(); d = dagPlus(d, 1)) {
+    if (new Date(d + 'T12:00').getDay() !== 1) continue;
+    const r = rijen.filter(function(x){ return x.d <= d && x.d > dagPlus(d, -4); }).pop();
+    if (r && momenten.indexOf(r) < 0) momenten.push(r);
+  }
+  const tabel = '<table class="meet"><thead><tr><th>Meting</th>' + kolom.map(function(c){ return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    momenten.slice().reverse().map(function(r){ return '<tr><td>' + esc(dagKort(r.d)) + '</td>' + kolom.map(function(c){ return '<td>' + getal(r[c[0]]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+
+  const rij = function(p){
+    const n = naPost(rijen, posts, p);
+    return '<li><b>' + esc(dagKort(p.d) + ' · ' + p.t) + '</b>' + esc(weergavenTekst(p)) + (p.d >= dagPlus(rijen[0].d, 1) ? '<br>' + esc(n.tekst + (n.samen ? ' ' + n.samen : '')) : '') + '</li>';
+  };
+  const vouw = function(k, titel, inhoud){ return '<details class="add" data-onthoud="' + k + '"' + (ui.open[k] ? ' open' : '') + '><summary>' + titel + '</summary><div style="padding:0 12px 12px">' + inhoud + '</div></details>'; };
+  return '<section class="blok"><div class="blok-head"><h2>Cijfers</h2><span class="count">sinds ' + kortDM(rijen[0].d) + '</span></div>' +
+    '<div class="cijfers">' + tegels + '</div>' + htmlGrafiek(rijen, posts, maat) +
+    vouw('maandagen', 'Elke maandag', tabel) +
+    (posts.length ? vouw('perpost', 'Per post (' + posts.length + ')', '<p class="hint">Wat na een post stijgt, is samenloop en geen bewijs. Klikken en profielbezoeken tellen de laatste 30 dagen, dus oude dagen vallen er ook weer uit. Weergaven zoals Spaan ze het laatst noteerde.</p><ul class="impact">' + posts.map(rij).join('') + '</ul>') : '') +
+    '</section>';
 }
 
-/* ============================================================
-   9. BLADEN (onderaan openschuivend)
-   ============================================================ */
+/* ---------- bladen ---------- */
 function renderSheet(){
   const body = $('#sheet-body'); if (!body || !ui.sheet) return;
   const n = ui.sheet.naam, id = ui.sheet.id;
@@ -3161,6 +3383,9 @@ document.addEventListener('click', function(e){
       f.b.photos = f.b.photos.filter(function(p){ return p !== f.p; }); fotoWeg(id); verwijderMerk(id); raak(f.b); bewaar(false, 'builds'); sluitSheet(); render(); toonToast('Foto verwijderd.'); break; }
     case 'foto-gebruikt': { const f = alleFotos().find(function(y){ return y.p.id === id; }); f.p.gebruikt = iso(nu()); raak(f.p); bewaar(false, 'builds'); render(); toonToast('Genoteerd: dit beeld is gebruikt.'); break; }
     case 'gepost': markeerGepost(id, k.dataset.k); break;
+    case 'fotos-bewaar': bewaarFotos(id, k.dataset.k); break;
+    case 'tekst-open': k.classList.toggle('heel'); break;
+    case 'maat': ui.maat = k.dataset.k; render(); break;
     case 'kopieer': { const tekst = k.closest('.kopie').querySelector('.kopie-tekst').textContent;
       (navigator.clipboard ? navigator.clipboard.writeText(tekst) : Promise.reject()).then(function(){ toonToast('Gekopieerd.'); }, function(){
         const ta = document.createElement('textarea'); ta.value = tekst; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toonToast('Gekopieerd.'); } catch (er) {} ta.remove(); });
@@ -3288,7 +3513,15 @@ document.addEventListener('change', function(e){
   if (el.dataset.tpl.indexOf('s-') === 0) { state.serviceTemplatesGewijzigd = iso(nu()); bewaar(true, 'service'); }
 });
 /* Open of dicht van een fase onthouden. */
-document.addEventListener('toggle', function(e){ const d = e.target; if (d.classList && d.classList.contains('fase')) ui.open[d.dataset.fase] = d.open; }, true);
+document.addEventListener('toggle', function(e){
+  const d = e.target; if (!d.classList) return;
+  if (d.classList.contains('fase')) ui.open[d.dataset.fase] = d.open;
+  if (d.dataset.onthoud) { ui.open[d.dataset.onthoud] = d.open; if (d.open) laadZichtbareFotos(); }
+}, true);
+document.addEventListener('click', function(e){
+  if (e.target.closest('a[data-bewaar]')) onthoudPlek();
+  const svg = e.target.closest('svg[data-grafiek]'); if (svg) tikGrafiek(svg, e.clientX);
+});
 
 $('#photo-input').addEventListener('change', function(e){ const f = Array.from(e.target.files || []); e.target.value = ''; voegFotosToe(f); });
 $('#photo-pick').addEventListener('change', function(e){ const f = Array.from(e.target.files || []); e.target.value = ''; voegFotosToe(f); });
@@ -3299,6 +3532,7 @@ document.addEventListener('keydown', function(e){
 });
 document.addEventListener('visibilitychange', function(){
   if (document.visibilityState !== 'visible') return;
+  vergeetPlek();   // de app leefde nog: de plek staat er al
   updateKlok();
   if (ui.wb && !wbWake) requestWake();
   syncAlles();
@@ -3328,6 +3562,7 @@ function start(){
   laadSyncMeta();
   laadState();
   render();
+  herstelPlek();
   fotosKlaar = startFotos().catch(function(){});
   setInterval(updateKlok, 30000);
   setInterval(tik, 1000);
