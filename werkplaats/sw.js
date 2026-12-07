@@ -101,3 +101,4 @@ self.addEventListener('fetch', function(event){
     })
   );
 });
+/* herbouw 7/12 */
