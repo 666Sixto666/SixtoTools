@@ -52,23 +52,6 @@
       "date": "2026-12-11"
     },
     {
-      "id": "horreum-carved",
-      "title": "Horreum: the neck is carved",
-      "note": "vr 11/12",
-      "readyAt": "2026-12-05T07:15:25+00:00",
-      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-carved/sixto_reel_horreum-carved.mp4",
-      "igCaption": "Horreum: the neck is carved.\n\nRouter table first, with the printed jig. Heel and head transitions are blended by hand.\n\nHow should a neck feel in your hand: full or slim?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #ReclaimedWood",
-      "igCaptionLong": "Horreum: the neck is carved.\n\nRouter table first, with the printed jig. Heel and head transitions are blended by hand.\n\nHow should a neck feel in your hand: full or slim?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #ReclaimedWood",
-      "ytTitle": "Horreum: the neck is carved | Sixto Custom Guitars",
-      "ytDescription": "How should a neck feel in your hand: full or slim?\n\nRouter table first, with the printed jig. Heel and head transitions are blended by hand.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #guitarneck #reclaimedwood #guitarbuild",
-      "posted": {
-        "instagram": null,
-        "youtube": null
-      },
-      "info": "",
-      "date": "2026-12-11"
-    },
-    {
       "id": "three-woods",
       "title": "Three old woods, three guitars (carrousel + Short)",
       "note": "ma 14/12",
@@ -100,6 +83,23 @@
         "data/post-media/three-woods/woods_05.jpg",
         "data/post-media/three-woods/woods_06.jpg"
       ]
+    },
+    {
+      "id": "horreum-carved",
+      "title": "Horreum: the neck is carved",
+      "note": "vr 18/12",
+      "readyAt": "2026-12-05T07:15:25+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-carved/sixto_reel_horreum-carved.mp4",
+      "igCaption": "Horreum: the neck is carved.\n\nRouter table first, with the printed jig. Heel and head transitions are blended by hand.\n\nHow should a neck feel in your hand: full or slim?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #ReclaimedWood",
+      "igCaptionLong": "Horreum: the neck is carved.\n\nRouter table first, with the printed jig. Heel and head transitions are blended by hand.\n\nHow should a neck feel in your hand: full or slim?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #GuitarNeck #ReclaimedWood",
+      "ytTitle": "Horreum: the neck is carved | Sixto Custom Guitars",
+      "ytDescription": "How should a neck feel in your hand: full or slim?\n\nRouter table first, with the printed jig. Heel and head transitions are blended by hand.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #guitarneck #reclaimedwood #guitarbuild",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "",
+      "date": "2026-12-18"
     },
     {
       "id": "neck-broke",
