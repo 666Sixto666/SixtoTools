@@ -101,4 +101,4 @@ self.addEventListener('fetch', function(event){
     })
   );
 });
-/* herbouw 7/12 */
+/* herbouw 7/12, 21 u */
