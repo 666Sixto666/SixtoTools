@@ -8,7 +8,7 @@
    hetzelfde domein blijven ongemoeid.
 */
 const PREFIX = 'sixto-werkplaats-app-';
-const CACHE = PREFIX + '4';
+const CACHE = PREFIX + '5';
 const ASSETS = [
   './',
   './index.html',
@@ -53,6 +53,7 @@ self.addEventListener('fetch', function(event){
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf('/data/') >= 0) return;   // postfoto's: altijd van het net, niet bewaren
 
   if (req.mode === 'navigate') {
     event.respondWith(new Promise(function(klaar){
