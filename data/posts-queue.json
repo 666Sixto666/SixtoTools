@@ -1,41 +1,15 @@
 {
   "posts": [
     {
-      "id": "horreum-barn",
-      "title": "Horreum: this guitar was a barn (carrousel + Short)",
-      "note": "ma 7/12 · Instagram: carrousel (7 foto's) · YouTube: de video",
-      "readyAt": "2026-11-26T11:01:00+00:00",
-      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/sixto_reel_horreum-barn.mp4",
-      "igCaption": "This guitar was a barn.\n\nOld-growth pine, over a hundred years in a barn. Nails out, a shape on the boards, two hollow wings around a solid centre block, black grain filler, an ebony fretboard with wooden dots. Not finished yet.\n\nWhich old wood would you want your guitar made of?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #ReclaimedWood #SemiHollow",
-      "igCaptionLong": "",
-      "ytTitle": "This guitar was a barn | Sixto Horreum, reclaimed wood",
-      "ytDescription": "Which old wood would you want your guitar made of?\n\nSixto Horreum: a semi-hollow electric guitar, both wings hollow around a solid centre block, from old-growth pine that spent over a hundred years in a barn. Handbuilt in Belgium. Not finished yet.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #reclaimedwood #guitarbuild #semihollow",
-      "posted": {
-        "instagram": "2026-12-07T12:48:54.714Z",
-        "youtube": "2026-12-07T12:48:56.602Z"
-      },
-      "carousel": [
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_01.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_02.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_03.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_04.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_05.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_06.jpg",
-        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_07.jpg"
-      ],
-      "info": "Instagram: carrousel (7 foto's) · YouTube: de video",
-      "date": "2026-12-07"
-    },
-    {
       "id": "horreum-tap",
       "title": "How the frets go in",
       "note": "wo 9/12",
-      "readyAt": "2026-12-01T07:20:04+00:00",
+      "readyAt": "2026-12-07T14:29:53+00:00",
       "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-tap/sixto_reel_horreum-tap.mp4",
-      "igCaption": "How the frets go in.\n\nOne fret at a time, tapped into the ebony. Then the ends get trimmed. This is the Horreum neck.\n\nDo you like tall frets or low ones?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #Fretwork #GuitarNeck",
+      "igCaption": "Rewind: before the neck was carved, the frets went in.\n\nOne fret at a time, tapped into the ebony. Then the ends get trimmed. This is the Horreum neck.\n\nDo you like tall frets or low ones?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #Fretwork #GuitarNeck",
       "igCaptionLong": "",
       "ytTitle": "Fretting an ebony fretboard by hand | Sixto Custom Guitars",
-      "ytDescription": "Do you like tall frets or low ones?\n\nThe Horreum neck: frets tapped in one at a time, then the ends trimmed. Ebony fretboard with wooden dots. Handbuilt in Belgium.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #fretwork #guitarbuild #guitarneck",
+      "ytDescription": "Do you like tall frets or low ones?\n\nRewind to before the neck was carved. The Horreum neck: frets tapped in one at a time, then the ends trimmed. Ebony fretboard with wooden dots. Handbuilt in Belgium.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #fretwork #guitarbuild #guitarneck",
       "posted": {
         "instagram": null,
         "youtube": null
@@ -194,6 +168,32 @@
       },
       "info": "",
       "date": "2026-12-04"
+    },
+    {
+      "id": "horreum-barn",
+      "title": "Horreum: this guitar was a barn (carrousel + Short)",
+      "note": "ma 7/12 · Instagram: carrousel (7 foto's) · YouTube: de video",
+      "readyAt": "2026-11-26T11:01:00+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/sixto_reel_horreum-barn.mp4",
+      "igCaption": "This guitar was a barn.\n\nOld-growth pine, over a hundred years in a barn. Nails out, a shape on the boards, two hollow wings around a solid centre block, black grain filler, an ebony fretboard with wooden dots. Not finished yet.\n\nWhich old wood would you want your guitar made of?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #ReclaimedWood #SemiHollow",
+      "igCaptionLong": "",
+      "ytTitle": "This guitar was a barn | Sixto Horreum, reclaimed wood",
+      "ytDescription": "Which old wood would you want your guitar made of?\n\nSixto Horreum: a semi-hollow electric guitar, both wings hollow around a solid centre block, from old-growth pine that spent over a hundred years in a barn. Handbuilt in Belgium. Not finished yet.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #reclaimedwood #guitarbuild #semihollow",
+      "posted": {
+        "instagram": "2026-12-07T12:48:54.714Z",
+        "youtube": "2026-12-07T12:48:56.602Z"
+      },
+      "carousel": [
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_01.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_02.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_03.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_04.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_05.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_06.jpg",
+        "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-barn/horreum_07.jpg"
+      ],
+      "info": "Instagram: carrousel (7 foto's) · YouTube: de video",
+      "date": "2026-12-07"
     },
     {
       "id": "forma-wood",
