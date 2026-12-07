@@ -1043,6 +1043,33 @@ a.btn{text-decoration:none;display:flex}
   .cijfers{grid-template-columns:1fr}
   .status-rij button{font-size:11.5px}
 }
+
+/* voorstel: labels, plaat met oogje, grotere taken */
+.nu-blad .blok{margin-top:30px}
+.nu-blad .blok-head{align-items:center}
+.nu-blad .blok-head h2{font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2a1a0e;
+  background:linear-gradient(150deg,#e6cd98,#c7a165 55%,#a5824a);padding:6px 13px 5px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.nu-blad .blok-head .count{font-size:13px;color:var(--dim)}
+.nu-blad .plaat{position:relative;margin-top:18px;padding:12px 16px 4px;border:1px solid var(--line);border-radius:8px;
+  background:linear-gradient(160deg,rgba(66,47,29,.75),rgba(40,28,17,.85));box-shadow:var(--shadow)}
+.nu-blad .plaat::before{content:"";position:absolute;top:-9px;left:50%;width:8px;height:8px;margin-left:-8px;border-radius:50%;
+  background:#120c07;border:4px solid #c7a165;box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.nu-blad .alt-title{white-space:normal}
+.nu-blad .niets{margin:0;padding:10px 0 14px;color:var(--faint);font-size:15px}
+.nu-blad .termijnen h2{display:inline-block;font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2a1a0e;background:linear-gradient(150deg,#e6cd98,#c7a165 55%,#a5824a);padding:6px 13px 5px;border-radius:2px}
+.nu-blad .spaan-stand{margin:34px 0 -12px;font-size:13px;color:var(--dim)}
+.nu-blad .blok-sub{margin:8px 0 0;font-size:13px;color:var(--dim)}
+.nu-blad .spaan-stand.oud,.nu-blad .blok-sub.oud{color:var(--rust);font-weight:700}
+.nu-blad .vraag{margin-top:22px}
+.nu-blad .taken{list-style:none;margin:0;padding:0}
+.nu-blad .taken li+li{border-top:1px solid var(--line-2)}
+.nu-blad .taken button,.nu-blad .taken li>div{display:flex;align-items:flex-start;gap:13px;width:100%;padding:13px 0;text-align:left;color:var(--ink);font-size:16px;line-height:1.45}
+.nu-blad .taken .vak{flex:none;width:26px;height:26px;margin-top:3px;border:1px solid var(--line);border-radius:6px;background:rgba(0,0,0,.25);display:grid;place-items:center;color:#1a1209}
+.nu-blad .taken .done .vak{background:var(--brass)}
+.nu-blad .taken .done .wat{color:var(--faint);text-decoration:line-through}
+.nu-blad .taken .wat{flex:1}
+.nu-blad .taken small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:1px}
+.nu-blad .taken em{font-style:normal;font-size:12.5px;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -2173,12 +2200,12 @@ function stapLabel(l){
 }
 function htmlNu(){
   const plan = maakPlan(), ctx = plan.ctx, t = nu();
-  const dagLabel = ctx.soort === 'werkdag' ? 'werkdag' : ctx.soort === 'rustig' ? 'rustige dag' : ctx.soort === 'soms' ? 'vrije werkdag' : '';
+  const dagLabel = ctx.soort === 'werkdag' ? 'werkdag' : ctx.soort === 'rustig' ? 'rustige dag' : ctx.soort === 'soms' ? 'als het past' : '';
   let hoofd = '';
   if (ctx.nacht) {
     const morgen = maakPlan(volgendWerkmoment());
     hoofd = '<section class="nacht"><h2>Het is laat.</h2><p>De wachttijden lopen gewoon door. Niets meer voor vandaag.</p>' +
-      (morgen.hoofd ? '<p class="morgen">Morgen staat klaar: <b>' + esc(kaal(morgen.hoofd.s.text)) + '</b> · ' + esc(naamVan(morgen.hoofd.o)) + '</p>' : '') + '</section>';
+      (morgen.hoofd ? '<p class="morgen">' + (ctx.uur < RITME.ochtend ? 'Straks' : 'Morgen') + ' staat klaar: <b>' + esc(kaal(morgen.hoofd.s.text)) + '</b> · ' + esc(naamVan(morgen.hoofd.o)) + '</p>' : '') + '</section>';
   } else if (plan.hoofd) {
     const l = plan.hoofd, info = l.info;
     hoofd = '<article class="ticket" aria-labelledby="stap-titel">' +
@@ -2221,9 +2248,9 @@ function htmlNu(){
           '<div class="bar" aria-hidden="true"><i data-bar data-start="' + start + '" data-until="' + l.wachtTot + '" style="width:' + Math.round(clamp((t - start) / (l.wachtTot - start), 0, 1) * 100) + '%"></i></div>' +
           '<p class="wait-free">Daarna: <b>' + esc(kaal(l.s.text).toLowerCase()) + '</b> · ' + esc(tijdOfDag(l.wachtTot)) + '</p></article>';
       }).join('') + '</div></section>' : '';
-  return '<header class="view-head"><p class="nu-dag">' + esc(DF_LANG.format(new Date())) + (dagLabel ? ' · ' + dagLabel : '') + '</p>' +
+  return '<div class="nu-blad"><header class="view-head"><p class="nu-dag">' + esc(DF_LANG.format(new Date())) + (dagLabel ? ' · ' + dagLabel : '') + '</p>' +
       '<h1 class="display nu-groet">' + groet() + ', Tom</h1></header>' +
-    htmlTermijnen(true) + hoofd + som + opzij + alt + htmlVandaagPosten() + wacht + htmlVanSpaan();
+    (htmlTermijnen(true) || '') + hoofd + som + opzij + (alt || leegBlok('Daarna, als het past')) + (htmlVandaagPosten() || '<div class="post-vandaag"><span class="tag">Posten</span><span>Vandaag niets te posten.</span></div>') + (wacht || leegBlok('Wat droogt')) + htmlVanSpaan() + '</div>';
 }
 
 /* Niet vergeten: termijnen. Bovenaan enkel wat dringend is (vandaag, te laat of binnen "vooraf" dagen). */
@@ -2259,30 +2286,73 @@ function htmlVandaagPosten(){
 }
 const SPAAN_OPEN = /^(Spaan wacht op Tom|Nu\b|Voorstel voor)/;
 const SPAAN_TIK = /^(Nu\b|Voorstel voor|Spaan wacht op Tom)/;
+function leegBlok(n){ return '<section class="blok"><div class="blok-head"><h2>' + n + '</h2></div><div class="plaat"><p class="niets">Niets.</p></div></section>'; }
+function htmlLater(){
+  const l = (state.feeds.nv || []).filter(function(x){ return !x.gedaan && !nvStaat(x).kl; }).sort(function(a, b){ return a.datum.localeCompare(b.datum); });
+  if (!l.length) return leegBlok('Later niet vergeten');
+  return '<section class="blok"><div class="blok-head"><h2>Later niet vergeten</h2><span class="count">' + l.length + '</span></div><div class="plaat"><ul class="taken">' + l.map(function(x){ return '<li><button data-act="nv-vink" data-id="' + esc(x.id) + '"><span class="vak"></span><span class="wat"><small>' + esc(DF_DAG.format(new Date(x.datum + 'T12:00'))) + '</small>' + esc(x.tekst) + '</span></button></li>'; }).join('') + '</ul></div></section>';
+}
+function spaanTaken(d, tik){
+  const klaar = new Set((state.feeds.done || []).map(function(x){ return x.text; }));
+  return '<ul class="taken">' + d.regels.map(function(r){
+    const li = r.match(/^\s*[-*] (.*)/); if (!li) return '';
+    const txt = li[1].trim(), m = txt.match(/^\*\*(.+?):\*\*\s*(.*)$/), af = klaar.has(txt);
+    let body = m ? m[2] : txt, duur = '';
+    body = kaal(body).replace(/\s*\((±[^)]*)\)\s*$/, function(a, x){ duur = x; return ''; });
+    const in_ = (tik ? '<span class="vak" aria-hidden="true">' + (af ? '✓' : '') + '</span>' : '') +
+      '<span class="wat">' + (m ? '<small>' + esc(m[1]) + '</small>' : '') + inline(body.charAt(0).toUpperCase() + body.slice(1)) + '</span>' +
+      (duur ? '<em>' + esc(duur) + '</em>' : '');
+    return '<li class="' + (af ? 'done' : '') + '">' + (tik ? '<button data-act="spaan-vink" data-k="' + esc(txt) + '" aria-pressed="' + af + '">' + in_ + '</button>' : '<div>' + in_ + '</div>') + '</li>';
+  }).join('') + '</ul>';
+}
 function htmlVanSpaan(){
-  const st = state.feeds.status;
-  if (!st || !st.md) {
-    return heeftToken() || state.voorbeeld ? '' :
-      '<section class="card spaan"><div class="card-head"><h2>Van Spaan</h2></div><p class="hint">Koppel eerst met GitHub (⋯ › Sync) om de status van Spaan hier te zien.</p></section>';
-  }
-  const delen = statusDelen(st.md).filter(function(d){ return !/^Builds|^Cijfers|^Voorstel van Spaan/.test(d.titel); });
-  const open = delen.filter(function(d){ return SPAAN_OPEN.test(d.titel); });
-  const rest = delen.filter(function(d){ return !SPAAN_OPEN.test(d.titel); });
+  const st = state.feeds.status, md = (st && st.md) || '';
+  const delen = md ? statusDelen(md) : [];
+  const dagVan = function(titel){
+    const m = titel.match(/(\d{1,2})\/(\d{1,2})/); if (!m) return null;
+    return dagenTot(new Date().getFullYear() + '-' + pad(+m[2]) + '-' + pad(+m[1]));
+  };
+  const oud = st && st.at && nu() - Date.parse(st.at) > 2 * DAG;
+  const stand = md ? '<p class="spaan-stand' + (oud ? ' oud' : '') + '">Van Spaan · bijgewerkt ' + (st.at ? esc(datumKort(Date.parse(st.at))) : 'onbekend') + (oud ? ' · vraag onderaan een update' : '') + '</p>'
+    : (heeftToken() || state.voorbeeld ? '<p class="spaan-stand">Van Spaan · nog niet opgehaald</p>' : '<p class="spaan-stand">Koppel eerst met GitHub (⋯ › Sync) om de status van Spaan te zien.</p>');
+  const blok = function(d, naam, tik){
+    const n = d ? d.regels.filter(function(r){ return /^\s*[-*] /.test(r); }).length : 0;
+    let sub = '';
+    if (d && /^Voorstel voor/.test(d.titel)) {
+      const n2 = dagVan(d.titel), dag = d.titel.replace(/^Voorstel voor\s*/, '').replace(/\s*\(.*$/, '');
+      sub = n2 !== null && n2 < 0 ? '<p class="blok-sub oud">Voorstel van ' + esc(dag) + ', nog niet vernieuwd</p>' : '<p class="blok-sub">Voorstel voor ' + esc(dag) + '</p>';
+    }
+    return metDagwoorden('<section class="blok"><div class="blok-head"><h2>' + naam + '</h2><span class="count">' + (n || '') + '</span></div>' + sub + '<div class="plaat">' +
+      (n ? spaanTaken(d, tik) : '<p class="niets">Niets.</p>') + '</div></section>');
+  };
+  const vind = function(re){ return delen.find(function(x){ return re.test(x.titel); }); };
+  const bekend = /^(Spaan wacht op Tom|Voorstel voor|Voorstel van Spaan|Klanten|Content|Spaan volgt op|Deze week|Builds|Cijfers)/;
   const f = state.feeds;
   const vraag = f.vraag && f.vraag.requestedAt && !f.vraag.mislukt && nu() - Date.parse(f.vraag.requestedAt) < 15 * 60000;
-  return '<section class="card spaan" aria-labelledby="spaan-titel">' +
-    '<div class="card-head"><h2 id="spaan-titel">Van Spaan</h2><span class="tag neutral">' + (st.at ? esc(datumKort(Date.parse(st.at))) : 'rapport') + '</span></div>' +
-    open.map(function(d){ return '<h3>' + inline(d.titel) + '</h3>' + mdBlok(d.regels, SPAAN_TIK.test(d.titel)); }).join('') +
-    (rest.length ? '<details class="meer"><summary>Meer van Spaan · ' + rest.map(function(d){ return esc(d.titel); }).join(', ') + '</summary>' +
-      rest.map(function(d){ return '<h3>' + inline(d.titel) + '</h3>' + mdBlok(d.regels, false); }).join('') + '</details>' : '') +
+  return stand +
+    blok(vind(/^Spaan wacht op Tom/), 'Wacht op jou', true) +
+    blok(vind(/^Voorstel voor/), 'Buiten de werkbank', true) +
+    delen.filter(function(d){ return !bekend.test(d.titel); }).map(function(d){ return blok(d, esc(d.titel), true); }).join('') +
+    blok(vind(/^Klanten/), 'Klanten', false) +
+    htmlLater() + htmlStraks() +
+    blok(vind(/^Spaan volgt op/), 'Spaan volgt op', false) +
+    blok(vind(/^Deze week/), 'Deze week gedaan', false) +
     '<div class="vraag">' + (vraag
       ? '<p class="hint">Gevraagd ' + esc(datumKort(Date.parse(f.vraag.requestedAt))) + '. Spaan werkt eraan (als de pc aanstaat).</p>'
       : '<div class="veld"><label for="vraag-notitie">Vraag Spaan om een nieuwe status</label><input id="vraag-notitie" maxlength="300" placeholder="Korte notitie (mag leeg)"></div>' +
         '<button class="btn btn-ghost btn-full" data-act="vraag-update">Vraag een update</button>') +
       (f.vraag && f.vraag.mislukt ? '<p class="hint fout-tekst">Vorige vraag lukte niet (' + esc(f.vraag.mislukt.tegoed ? 'tegoed op' : 'Claude niet beschikbaar') + ').</p>' : '') +
-    '</div></section>';
+    '</div>';
 }
-
+function htmlStraks(){
+  const v = dagStr();
+  const l = ((state.feeds.posts && state.feeds.posts.posts) || []).filter(function(p){ return p.date > v && !postStempels(p).length; })
+    .sort(function(a, b){ return a.date.localeCompare(b.date); }).slice(0, 4);
+  if (!l.length) return leegBlok('Volgende posts');
+  return '<section class="blok"><div class="blok-head"><h2>Volgende posts</h2></div><div class="plaat"><ul class="taken">' + l.map(function(p){
+    return '<li><button data-act="tab" data-view="delen"><span class="wat"><small>' + esc(DF_DAG.format(new Date(p.date + 'T12:00'))) + '</small>' + esc(p.title) + '</span><em aria-hidden="true">→</em></button></li>';
+  }).join('') + '</ul></div></section>';
+}
 /* ---------- Bouwen ---------- */
 function bouwStand(b, t){
   if (b.status === 'completed') return { code:'af', label:'Afgewerkt', detail: b.completedDate ? fmtDatum(b.completedDate) : '' };
@@ -3533,8 +3603,14 @@ window.addEventListener('online', function(){ syncAlles(); });
    13. TIKKENDE TIMERS EN START
    ============================================================ */
 const afgelopen = new Set();
+let uurStempel = '';
 function tik(){
   const t = nu(); let herteken = false;
+  const stempel = dagStr() + ' ' + new Date().getHours();
+  if (!ui.sheet && !ui.wb && !document.activeElement.matches('input,textarea,select')) {
+    if (uurStempel && stempel !== uurStempel) { herteken = true; updateKlok(); }
+    uurStempel = stempel;
+  }
   $$('[data-left]').forEach(function(el){
     const tot = Number(el.dataset.left); if (!tot) return;
     const rest = tot - t;
