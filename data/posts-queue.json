@@ -1,23 +1,6 @@
 {
   "posts": [
     {
-      "id": "horreum-tap",
-      "title": "How the frets go in",
-      "note": "do 10/12",
-      "readyAt": "2026-12-07T14:29:53+00:00",
-      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-tap/sixto_reel_horreum-tap.mp4",
-      "igCaption": "Rewind: before the neck was carved, the frets went in.\n\nHorreum started as a barn: old-growth pine that stood there for over a hundred years. This is its neck, with an ebony fretboard and wooden dots, each one glued in as a plug and sanded flush.\n\nThe frets go in one at a time, tapped into the ebony. When they are all in, the ends get trimmed. Only then does the neck get its shape.\n\nDo you like tall frets or low ones?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #Fretwork #GuitarNeck",
-      "igCaptionLong": "",
-      "ytTitle": "Fretting an ebony fretboard by hand | Sixto Custom Guitars",
-      "ytDescription": "Do you like tall frets or low ones?\n\nHorreum started as a barn: old-growth pine that stood there for over a hundred years. This is its neck, with an ebony fretboard and wooden dots, each one glued in as a plug and sanded flush.\n\nThe frets go in one at a time, tapped into the ebony. When they are all in, the ends get trimmed. Only then does the neck get its shape.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #fretwork #guitarbuild #guitarneck",
-      "posted": {
-        "instagram": null,
-        "youtube": null
-      },
-      "info": "",
-      "date": "2026-12-10"
-    },
-    {
       "id": "sg-semihollow",
       "title": "A thick semi-hollow SG",
       "note": "vr 11/12",
@@ -548,6 +531,23 @@
       ],
       "info": "Instagram: carrousel (7 foto's) · YouTube: de video",
       "date": "2026-12-07"
+    },
+    {
+      "id": "horreum-tap",
+      "title": "How the frets go in",
+      "note": "do 10/12",
+      "readyAt": "2026-12-07T14:29:53+00:00",
+      "videoUrl": "https://github.com/666Sixto666/SixtoTools/releases/download/post-horreum-tap/sixto_reel_horreum-tap.mp4",
+      "igCaption": "Rewind: before the neck was carved, the frets went in.\n\nHorreum started as a barn: old-growth pine that stood there for over a hundred years. This is its neck, with an ebony fretboard and wooden dots, each one glued in as a plug and sanded flush.\n\nThe frets go in one at a time, tapped into the ebony. When they are all in, the ends get trimmed. Only then does the neck get its shape.\n\nDo you like tall frets or low ones?\n\n#SixtoCustomGuitars #HandmadeGuitar #Luthier #Fretwork #GuitarNeck",
+      "igCaptionLong": "",
+      "ytTitle": "Fretting an ebony fretboard by hand | Sixto Custom Guitars",
+      "ytDescription": "Do you like tall frets or low ones?\n\nHorreum started as a barn: old-growth pine that stood there for over a hundred years. This is its neck, with an ebony fretboard and wooden dots, each one glued in as a plug and sanded flush.\n\nThe frets go in one at a time, tapped into the ebony. When they are all in, the ends get trimmed. Only then does the neck get its shape.\n\nWebsite: https://sixtocustomguitars.github.io/\nInstagram: https://www.instagram.com/sixtocustomguitars/\n\n#handmadeguitar #luthier #fretwork #guitarbuild #guitarneck",
+      "posted": {
+        "instagram": "2026-12-10T11:58:26.028Z",
+        "youtube": "2026-12-10T11:58:26.028Z"
+      },
+      "info": "",
+      "date": "2026-12-10"
     },
     {
       "id": "forma-wood",
