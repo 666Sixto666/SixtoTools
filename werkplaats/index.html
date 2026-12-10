@@ -1074,6 +1074,19 @@ a.btn{text-decoration:none;display:flex}
 .film-teken{display:inline-flex;align-items:center;gap:4px;color:var(--brass-hi);font-weight:600}
 .film-teken .cam{width:15px;height:15px}
 .wb-film{margin:6px 0 4px}
+.wb-body h1{font-size:clamp(30px,8.4vw,40px);max-width:none;line-height:1.1}
+.wb-sub{margin:8px 0 0;font-size:17px;line-height:1.35;color:var(--dim)}
+.wb-bezig{margin-left:auto;font-size:13px;color:var(--faint)}
+.wb-wacht:not(.uit){display:none}
+.wb-beeld{margin:18px 0 4px;border-top:1px solid var(--nik1);padding-top:12px;text-align:left}
+.wb-beeld b{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--messing);margin-bottom:4px}
+.wb-beeld b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.wb-beeld ul{margin:0;padding-left:18px}
+.wb-beeld li{font-size:17px;line-height:1.4;padding:3px 0}
+.wb-beeld summary{min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--dim);cursor:pointer}
+.wb-beeld details li{font-size:14px;color:var(--dim)}
+.workbench .wb-klaar{min-height:64px}
+.workbench .wb-btn{min-height:50px}
 .wb-film .film{margin-top:8px}
 .naar-delen{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;border-top:1px solid var(--line-2);color:var(--dim);font-size:14px;text-align:left}
 .naar-delen span{flex:1}
@@ -2044,6 +2057,8 @@ async function haalFeeds(){
     if (cf.ok) f.cijfers = await cf.text();
     const cp = await gh('sixto-private/contents/cijfers-posts.json?ref=main', { raw: true });
     if (cp.ok) { try { f.postcijfers = JSON.parse(await cp.text()).posts || []; } catch (e) {} }
+    const bd = await gh('sixto-private/contents/data/beeld.json?ref=main', { raw: true });
+    if (bd.ok) { try { f.beeld = JSON.parse(await bd.text()).stappen || {}; } catch (e) {} }
     const ps = await gh('SixtoTools/contents/data/posts-queue.json?ref=main');
     if (ps.ok) { const j = await ps.json(); try { f.posts = JSON.parse(unb64(j.content)); } catch (e) {} }
     const rq = await gh('sixto-private/contents/requests/update.json?ref=main');
@@ -2969,6 +2984,19 @@ function htmlFilm(lijst){
       '<span class="vak" aria-label="gefilmd"></span></button>';
   }).join('');
 }
+function wbTitel(t){
+  const i = t.indexOf(',');
+  return '<h1 id="wb-title">' + esc(i < 0 ? t : t.slice(0, i)) + '</h1>' + (i < 0 ? '' : '<p class="wb-sub">' + esc(t.slice(i + 1).trim()) + '</p>');
+}
+/* Eerst wat nog nodig is (staat er al een Film-dit-kaart, dan niet dubbel); wat al gefilmd is achter een tik. */
+function htmlBeeld(id, filmkaart){
+  const x = (state.feeds.beeld || {})[id]; if (!x) return '';
+  const nog = filmkaart ? [] : (x.nog || []), op = x.gefilmd || [];
+  if (!nog.length && !op.length) return '';
+  const li = function(l){ return '<ul>' + l.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; };
+  return '<div class="wb-beeld">' + (nog.length ? '<b>' + CAMERA + 'Nog filmen</b>' + li(nog) : '') +
+    (op.length ? '<details><summary>✓ ' + op.length + ' al gefilmd</summary>' + li(op) + '</details>' : '') + '</div>';
+}
 function leegBlok(n){ return '<section class="blok"><div class="blok-head"><h2>' + n + '</h2></div><div class="plaat"><p class="niets">Niets.</p></div></section>'; }
 function regelHtml(o){
   /* o: { soort:'spaan'|'nv', id/txt, kop, body, duur, af, dringend } — overal dezelfde vorm en hetzelfde vakje. */
@@ -3820,13 +3848,12 @@ function renderWerkbank(){
   const fotos = x.k === 'b' ? x.o.photos.filter(function(p){ return p.stap === s.id; }) : [];
   $('#workbench').innerHTML =
     '<div class="wb-top"><button class="wb-terug" data-act="close-wb"><span aria-hidden="true">←</span> Terug</button>' +
-      '<span class="wb-clock" id="wb-tijd-klein">' + fmtStopwatch(nu() - ui.wb.start) + '</span></div>' +
+      '<span class="wb-bezig">bezig</span><span class="wb-clock" id="wb-tijd-klein">' + fmtStopwatch(nu() - ui.wb.start) + '</span></div>' +
     '<div class="wb-body"><div class="wb-info">' +
       '<p class="wb-wie">' + esc(naamVan(x.o)) + ' · ' + (x.ph ? esc(x.ph.phase) : 'stap ' + x.nr + ' van ' + x.totaal) + '</p>' +
-      '<h1 id="wb-title">' + esc(doeKort(s.text)) + '</h1>' + (doeKort(s.text) !== kaal(s.text) ? '<p class="wb-orig">In de checklist: ' + esc(kaal(s.text)) + '</p>' : '') +
+      wbTitel(doeKort(s.text)) +
       '<p class="wb-meta"><span class="tag">± ' + duurTekst(info.duur) + '</span>' + (info.rust ? '<span>daarna ' + duurTekst(info.rust * 60) + ' rust</span>' : '') + '</p>' +
-      (filmVoor(x.o, s).length ? '<div class="wb-film">' + htmlFilm(filmVoor(x.o, s)) + '</div>' : '') +
-      '<div class="wb-klok" id="wb-tijd">' + fmtStopwatch(nu() - ui.wb.start) + '<small>bezig</small></div>' +
+      (filmVoor(x.o, s).length ? '<div class="wb-film">' + htmlFilm(filmVoor(x.o, s)) + '</div>' : '') + htmlBeeld(s.id, filmVoor(x.o, s).length) +
       '<div class="wb-wacht uit" id="wb-wake"><i aria-hidden="true"></i></div>' +
       (ui.wb.noteOpen
         ? '<div class="wb-note"><textarea id="wb-notitie" maxlength="800" aria-label="Notitie bij deze stap" placeholder="Bv. hals voelt nog ruw bij fret 5.">' + esc(s.note || '') + '</textarea>' +
