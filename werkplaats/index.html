@@ -89,7 +89,7 @@ a{color:var(--brass-hi);text-decoration:none}
 /* ---------- shell ---------- */
 .app{
   width:100%;max-width:780px;margin:0 auto;
-  padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(var(--tab-h) + 44px + var(--safe-b));
+  padding:calc(16px + env(safe-area-inset-top,0px) * 1.35) 18px calc(var(--tab-h) + 44px + var(--safe-b));
 }
 .top{
   display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
@@ -605,7 +605,7 @@ a{color:var(--brass-hi);text-decoration:none}
   background:radial-gradient(900px 600px at 80% -10%,rgba(227,179,94,0.26),transparent 60%),
     linear-gradient(180deg,var(--card),var(--card));
   min-height:100vh;min-height:100dvh;
-  padding:calc(14px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));
+  padding:calc(14px + env(safe-area-inset-top,0px) * 1.35) 20px calc(24px + env(safe-area-inset-bottom,0px));
 }
 .wb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;width:100%;max-width:640px;margin-left:auto;margin-right:auto}
 .wb-terug{
@@ -784,7 +784,7 @@ a{color:var(--brass-hi);text-decoration:none}
   .stats{grid-template-columns:1fr 1fr}
 }
 @media (max-height:730px){
-  .app{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .app{padding-top:calc(10px + env(safe-area-inset-top,0px) * 1.35)}
   .top{padding-bottom:10px;margin-bottom:16px}
   .brand-mark{width:34px;height:34px;font-size:20px}
   .save-line{margin-top:2px}
@@ -1139,7 +1139,7 @@ body{font-size:16px;line-height:1.4;color:var(--ink);-webkit-font-smoothing:anti
   background:repeating-linear-gradient(90deg,rgba(255,255,255,.011) 0 1px,transparent 1px 7px,rgba(0,0,0,.18) 7px 8px,transparent 8px 19px),
     radial-gradient(140% 60% at 50% -10%,#1b1915,transparent 70%),var(--bg);background-attachment:scroll}
 body::before,.grain{display:none}
-.app{max-width:560px;overflow-x:clip;padding:calc(8px + env(safe-area-inset-top,0px)) 16px calc(var(--tab-h) + 24px + var(--safe-b))}
+.app{max-width:560px;overflow-x:clip;padding:calc(8px + env(safe-area-inset-top,0px) * 1.35) 16px calc(var(--tab-h) + 24px + var(--safe-b))}
 ::selection{background:var(--kam);color:var(--kam-ink)}
 :focus-visible{outline:2px solid var(--kam)}
 .skip{background:var(--kam);color:var(--kam-ink)}
@@ -1507,6 +1507,7 @@ const RITME = {
 /* Duur, rust en lawaai per stap, afgeleid uit de tekst van Toms eigen checklist.
    Een stap kan dit zelf overschrijven (s.duur in minuten, s.rust in uren). */
 function stapInfo(s){
+  if (s.mal) return { duur:15, rust:0, lawaai:false, admin:false, rustWoord:'het', wachtVoor:0 };
   const t = String(s.text || '').toLowerCase();
   let duur = 45, rust = 0, lawaai = false, admin = false, rw = 'het', wachtVoor = 0;
   if (/genoteerd|vastgelegd|ontvangen|bepaald|ingevuld|verzameld|getekend|gepost|verwittigd|opgehaald en betaald|verkocht|te koop gezet|gearchiveerd|overdracht|geschreven|prijs gegeven|gekozen met de klant|snijplan/.test(t)) { duur = 15; admin = true; }
@@ -2086,6 +2087,35 @@ async function syncAlles(){
 /* ============================================================
    6. INDEX EN PLANNER
    ============================================================ */
+/* 3D-prints (tab Maken) die aan een build hangen, tellen als stap van die build. */
+function printsVan(b){ return (state.mallen || []).filter(function(m){ return m.buildId === b.id; }); }
+function printStap(m){
+  return { id: m.id, mal: m, text: m.naam + ' printen',
+    get checked(){ return m.stand !== 'te_printen'; }, set checked(v){ m.stand = v ? 'klaar' : 'te_printen'; },
+    get at(){ return m.geprintOp; }, set at(v){ m.geprintOp = v; },
+    get date(){ return m.geprintDatum || null; }, set date(v){ m.geprintDatum = v; },
+    get note(){ return m.notitie; }, set note(v){ m.notitie = v; },
+    get gewijzigd(){ return m.gewijzigd; }, set gewijzigd(v){ m.gewijzigd = v; } };
+}
+/* Welke stap wacht op welke print. */
+function printNodigVoor(m){
+  const n = String(m.naam || '').toLowerCase(), mal = /mal|template|sjabloon/.test(n);
+  if (/neck ?plate|neckplaat/.test(n)) return /^Neck vastgezet/;
+  if (/cover|slagplaat|pickguard|bedieningsplaat|control ?plate/.test(n)) return /^Slagplaat \/ covers/;
+  if (mal && /headstock|kop/.test(n)) return /^(Headstock vorm|Kop op vorm)/;
+  if (mal && /body/.test(n)) return /^Body vorm/;
+  return null;
+}
+function nodigTekst(b, m){
+  const r = printNodigVoor(m); if (!r) return '';
+  const s = b.checklist.flatMap(function(p){ return p.steps; }).find(function(x){ return !x.checked && r.test(x.text); });
+  return s ? doeKort(s.text) : '';
+}
+function wachtOpPrint(b, fasen){
+  const r = printsVan(b).filter(function(m){ return m.stand === 'te_printen'; }).map(printNodigVoor).filter(Boolean);
+  if (!r.length) return fasen;
+  return fasen.map(function(p){ return { phase: p.phase, steps: p.steps.filter(function(s){ return s.checked || !r.some(function(x){ return x.test(s.text); }); }) }; });
+}
 /* Elke stap (van een build of een klus) met zijn eigenaar en plaats. */
 function maakIndex(){
   const stappen = {};
@@ -2096,6 +2126,9 @@ function maakIndex(){
       ph.steps.forEach(function(s, si){ nr++; stappen[s.id] = { k:'b', o:b, ph:ph, pi:pi, si:si, s:s, nr:nr, totaal:totaal }; });
     });
   });
+  state.builds.forEach(function(b){
+    printsVan(b).forEach(function(m){ stappen[m.id] = { k:'b', o:b, ph:{ phase:'3D-print', steps:[] }, s:printStap(m), nr:1, totaal:1 }; });
+  });
   state.jobs.forEach(function(j){
     j.checklist.forEach(function(s, si){ stappen[s.id] = { k:'j', o:j, ph:null, si:si, s:s, nr:si + 1, totaal:j.checklist.length }; });
   });
@@ -2105,6 +2138,7 @@ function naamVan(o){ return o.name || o.clientName || 'Naamloos'; }
 function bouwVoortgang(b){
   let done = 0, total = 0;
   b.checklist.forEach(function(p){ p.steps.forEach(function(s){ total++; if (s.checked) done++; }); });
+  printsVan(b).forEach(function(m){ total++; if (m.stand !== 'te_printen') done++; });
   return { done: done, total: total, pct: total ? Math.round(done / total * 100) : 0 };
 }
 function jobVoortgang(j){
@@ -2146,7 +2180,7 @@ function wachtOpHals(b){
 }
 function lijnenVan(b, t){
   if (b.status !== 'in_progress') return [];
-  const ph = wachtOpHals(b);
+  const ph = wachtOpPrint(b, wachtOpHals(b));
   let cur = -1;
   ph.forEach(function(p, i){ if (p.steps.some(function(s){ return s.checked; })) cur = i; });
   const lijnen = [];
@@ -2180,7 +2214,10 @@ function lijnenVan(b, t){
       if (vorige + info.wachtVoor * UUR > t) wachtTot = Math.max(wachtTot, vorige + info.wachtVoor * UUR);
     }
     return { k:'b', o:b, ph:l.ph, s:l.s, info:info, rust:rust, wachtTot:wachtTot };
-  });
+  }).concat(printsVan(b).filter(function(m){ return m.stand === 'te_printen'; }).map(function(m){
+    const s = printStap(m);
+    return { k:'b', o:b, ph:{ phase:'3D-print', steps:[] }, s:s, mal:m, info:stapInfo(s), rust:null, wachtTot:0 };
+  }));
 }
 function lijnenVanJob(j, t){
   if (j.status !== 'ontvangen' && j.status !== 'bezig') return [];
@@ -2212,9 +2249,14 @@ function planContext(datum){
 }
 function volgendWerkmoment(){
   const d = new Date();
-  if (d.getHours() >= RITME.nachtBegin) d.setDate(d.getDate() + 1);
-  d.setHours(RITME.werkdagen.indexOf(d.getDay()) >= 0 ? RITME.dagBegin : RITME.avondBegin, 0, 0, 0);
+  if (d.getHours() >= RITME.ochtend) d.setDate(d.getDate() + 1);
+  while (RITME.werkdagen.indexOf(d.getDay()) < 0) d.setDate(d.getDate() + 1);
+  d.setHours(RITME.dagBegin, 0, 0, 0);
   return d;
+}
+function eerstLabel(){
+  const d = volgendWerkmoment(), n = dagenTot(dagStr(d));
+  return (n === 0 ? 'Straks' : n === 1 ? 'Morgen' : capital(new Intl.DateTimeFormat('nl-BE', {weekday:'long'}).format(d))) + ' eerst';
 }
 function dagenTot(datumStr){
   if (!datumStr) return null;
@@ -2285,7 +2327,7 @@ function maakPlan(datum){
     if (gekozen.length >= RITME.maxVoorstellen) return;
     if (k.info.lawaai && (ctx.soort === 'avond' || ctx.soort === 'tussen')) return;
     if (som + k.info.duur > budget) return;
-    if (gekozen.some(function(g){ return g.o === k.o; })) return;      // één stap per gitaar of klus
+    if (gekozen.some(function(g){ return g.o === k.o && !g.mal === !k.mal; })) return;      // één stap per gitaar of klus
     gekozen.push(k); som += k.info.duur;
   });
   wachten.sort(function(a, b){ return a.wachtTot - b.wachtTot; });
@@ -2296,6 +2338,7 @@ function maakPlan(datum){
 /* De reden in gewone woorden: één of twee korte zinnen, nooit een bevel. */
 function redenVoor(l, ctx, t){
   const z = [], naam = naamVan(l.o), info = l.info;
+  if (l.mal) { const n = nodigTekst(l.o, l.mal); return (n ? 'Nodig voor: ' + n + '. ' : '') + 'Zet de printer aan, hij werkt terwijl jij verder doet.'; }
   if (l.k === 'j') {
     const d = dagenBinnen(l.o);
     z.push('Een klant wacht: deze gitaar ligt hier ' + (d === 0 ? 'sinds vandaag' : d === 1 ? 'sinds gisteren' : 'al ' + d + ' dagen') + '.');
@@ -2558,6 +2601,7 @@ function vinkAlle(ids){
   });
   if (!vorig.length) return;
   ui.laatstActie = { meer: vorig };
+  if (vorig.some(function(m){ return idx[m.id].s.mal; })) bewaar(false, 'werkplaats');
   bewaar(false, 'builds'); sluitSheet(); render();
   toonToast(vorig.length + ' stappen klaar.', {actie:'undo', label:'Ongedaan', duur:6200});
 }
@@ -2601,9 +2645,9 @@ function ebEerst(l, groep, ctx, t){
     (l.s.note ? '<div class="notitie"><b>Notitie</b>' + esc(l.s.note) + '</div>' : '') +
     htmlFilm([].concat.apply([], alle.map(function(x){ return filmVoor(x.o, x.s); }))) +
     '<div class="stamp" aria-hidden="true">Klaar</div>' +
-    '<div class="eb-knoppen' + (alle.length === 1 ? ' drie' : '') + '"><button class="eb-knop vol" data-act="klaar" data-id="' + esc(ids) + '">' + (alle.length > 1 ? 'Alle ' + alle.length + ' klaar' : 'Klaar') + '</button>' +
+    '<div class="eb-knoppen' + (alle.length === 1 && !l.mal ? ' drie' : '') + '"><button class="eb-knop vol" data-act="klaar" data-id="' + esc(ids) + '">' + (alle.length > 1 ? 'Alle ' + alle.length + ' klaar' : 'Klaar') + '</button>' +
       '<button class="eb-knop hol" data-act="later" data-id="' + esc(ids) + '">Later</button>' +
-      (alle.length === 1 ? '<button class="eb-knop hol eb-wb" data-act="werkbank" data-id="' + esc(l.s.id) + '" aria-label="Naar de werkbank">' + WERKBANK_IC + '</button>' : '') + '</div>' +
+      (alle.length === 1 && !l.mal ? '<button class="eb-knop hol eb-wb" data-act="werkbank" data-id="' + esc(l.s.id) + '" aria-label="Naar de werkbank">' + WERKBANK_IC + '</button>' : '') + '</div>' +
   '</article>';
 }
 function ebGroepRij(g, i){
@@ -2611,7 +2655,7 @@ function ebGroepRij(g, i){
   const film = g.lijnen.some(function(l){ return filmVoor(l.o, l.s).length; });
   const lab = g.lijnen.map(function(l){ return '<span>' + stip(l.o) + '<b>' + esc(l.k === 'b' ? kortNaam(l.o) : naamVan(l.o)) + '</b></span>'; }).join('') +
     (film ? '<span class="m">' + CAMERA + 'filmen</span>' : '');
-  const act = g.lijnen.length > 1 ? 'data-act="open-sheet" data-sheet="groep" data-id="' + esc(g.stap) + '"' : 'data-act="werkbank" data-id="' + esc(l0.s.id) + '"';
+  const act = g.lijnen.length > 1 ? 'data-act="open-sheet" data-sheet="groep" data-id="' + esc(g.stap) + '"' : l0.mal ? 'data-act="open-build" data-id="' + esc(l0.o.id) + '"' : 'data-act="werkbank" data-id="' + esc(l0.s.id) + '"';
   return (i ? '<div class="eb-fret dun"></div>' : '') + '<button class="eb-rij-l" ' + act + '><span class="goot"><b>' + Math.round(min) + '′</b><span>' + (g.lijnen.length > 1 ? g.lijnen.length + ' × ' + Math.round(l0.info.duur) : 'min') + '</span></span>' +
     '<span class="wat"><span class="t">' + esc(g.stap) + '</span><span class="eb-labels">' + lab + '</span></span><span class="pijl" aria-hidden="true">›</span></button>';
 }
@@ -2664,6 +2708,7 @@ function ebAvond(ctx, t){
     const st = o.checklist && o.checklist[0] && o.checklist[0].steps ? o.checklist.flatMap(function(p){ return p.steps; }) : (o.checklist || []);
     st.forEach(function(s){ if (s.checked && s.date === v) { gezien[s.id] = 1; rijen.push({ o: o, s: s }); } });
   });
+  state.builds.forEach(function(b){ printsVan(b).forEach(function(m){ if (m.stand !== 'te_printen' && m.geprintDatum === v) { gezien[m.id] = 1; rijen.push({ o: b, s: printStap(m) }); } }); });
   const ochtend = new Date(); ochtend.setHours(RITME.dagBegin, 0, 0, 0);
   const p = maakPlan(ochtend);
   [p.hoofd].concat(p.alternatieven).filter(Boolean).forEach(function(l){ if (!gezien[l.s.id]) { gezien[l.s.id] = 1; rijen.push({ o: l.o, s: l.s }); } });
@@ -2676,7 +2721,7 @@ function ebAvond(ctx, t){
   const morgen = maakPlan(volgendWerkmoment());
   return '<section class="eb-avond"><h2>Hoe was <em>je dag?</em></h2><p class="sub">Tik aan wat lukte. Het staat meteen in je checklist.</p>' +
     (lijst || '<p class="niets">Vandaag stond er niets klaar.</p>') +
-    (morgen.hoofd ? '<p class="eb-morgen"><small>Morgen eerst</small>' + stip(morgen.hoofd.o) + ' ' + esc(doeKort(morgen.hoofd.s.text)) + '</p>' : '') + '</section>';
+    (morgen.hoofd ? '<p class="eb-morgen"><small>' + eerstLabel() + '</small>' + stip(morgen.hoofd.o) + ' ' + esc(doeKort(morgen.hoofd.s.text)) + '</p>' : '') + '</section>';
 }
 function htmlNu(){
   const plan = maakPlan(), ctx = plan.ctx, t = nu(), stand = nuStand();
@@ -2687,7 +2732,7 @@ function htmlNu(){
   if (stand === 'nacht') {
     const morgen = maakPlan(volgendWerkmoment());
     h += '<section class="eb-avond eb-nacht"><h2>Het is <em>laat.</em></h2><p class="sub">De wachttijden lopen gewoon door. Niets meer voor vandaag.</p>' +
-      (morgen.hoofd ? '<p class="eb-morgen"><small>' + (ctx.uur < RITME.ochtend ? 'Straks' : 'Morgen') + ' eerst</small>' + stip(morgen.hoofd.o) + ' ' + esc(doeKort(morgen.hoofd.s.text)) + '</p>' : '') + '</section>' +
+      (morgen.hoofd ? '<p class="eb-morgen"><small>' + eerstLabel() + '</small>' + stip(morgen.hoofd.o) + ' ' + esc(doeKort(morgen.hoofd.s.text)) + '</p>' : '') + '</section>' +
       '<div class="eb-fret dun"></div>' + ebPost(c, stand);
   } else if (stand === 'avond') {
     h += ebAvond(ctx, t) + '<div class="eb-fret dun"></div>' + ebPost(c, stand);
@@ -2718,7 +2763,7 @@ function sheetGroep(stap){
     '<p class="hint">' + g.lijnen.length + ' gitaren · samen ± ' + duurTekst(g.lijnen.reduce(function(s, l){ return s + l.info.duur; }, 0)) + '</p>' +
     g.lijnen.map(function(l){
       return '<div class="eb-sheetrij" style="--b:' + beitsVan(l.o) + '"><div class="wat"><b>' + stip(l.o) + ' ' + esc(l.k === 'b' ? kortNaam(l.o) : naamVan(l.o)) + '</b><span>' + esc(l.ph ? l.ph.phase : '') + ' · ' + esc(kaal(l.s.text)) + '</span>' +
-        htmlFilm(filmVoor(l.o, l.s)) + '</div><button class="btn-mini" data-act="werkbank" data-id="' + esc(l.s.id) + '">Open</button></div>';
+        htmlFilm(filmVoor(l.o, l.s)) + '</div>' + (l.mal ? '' : '<button class="btn-mini" data-act="werkbank" data-id="' + esc(l.s.id) + '">Open</button>') + '</div>';
     }).join('') +
     '<div class="eb-knoppen"><button class="eb-knop vol" data-act="klaar" data-id="' + esc(g.lijnen.map(function(l){ return l.s.id; }).join(';')) + '">Alle ' + g.lijnen.length + ' klaar</button>' +
     '<button class="eb-knop hol" data-act="later" data-id="' + esc(g.lijnen.map(function(l){ return l.s.id; }).join(';')) + '">Later</button></div>';
@@ -3063,7 +3108,7 @@ function htmlBuild(b){
   if (!b) return '<div class="leeg"><strong>Deze build bestaat niet.</strong><button class="btn btn-ghost" data-act="tab" data-view="bouwen">Terug</button></div>';
   const t = nu(), v = bouwVoortgang(b), st = bouwStand(b, t);
   const lijnen = lijnenVan(b, t);
-  const volgende = lijnen.find(function(l){ return l.wachtTot <= t; });
+  const volgende = lijnen.find(function(l){ return !l.mal && l.wachtTot <= t; });
   const sp = b.specs || {};
   const specs = SPEC_VELDEN.filter(function(f){ return sp[f[0]]; }).map(function(f){
     return '<dt>' + esc(f[1]) + '</dt><dd>' + esc(f[0] === 'targetDate' ? fmtDatum(sp[f[0]]) : sp[f[0]]) + '</dd>';
@@ -3104,7 +3149,7 @@ function htmlBuild(b){
     (specs ? '<section class="card specs"><div class="card-head"><h2>Specs</h2></div><dl>' + specs + '</dl></section>' : '') +
     verkoop +
     '<section class="blok"><div class="blok-head"><h2>Checklist</h2><span class="count">' + v.done + ' / ' + v.total + '</span></div>' +
-      '<p class="hint">Tik op het vakje om af te vinken. Tik op de tekst voor notitie, duur, rust of foto.</p>' + fasen + '</section>' +
+      '<p class="hint">Tik op het vakje om af te vinken. Tik op de tekst voor notitie, duur, rust of foto.</p>' + htmlPrints(b) + fasen + '</section>' +
     '<section class="blok"><div class="blok-head"><h2>Foto’s</h2><span class="count">' + (b.photos || []).length + '</span></div>' +
       '<div class="foto-rij">' + fotos + '<button class="mini-foto erbij" data-act="foto-erbij" data-id="' + esc(b.id) + '" aria-label="Foto toevoegen">+</button></div>' +
       '<p class="hint">★ = postwaardig · P = in het paspoort. Tik op een foto om dat te wisselen.</p></section>' +
@@ -3115,6 +3160,16 @@ function htmlBuild(b){
         '<div class="form-actions"><button class="btn btn-ghost" type="submit">Bewaar</button></div></form></section>' +
     '<button class="btn btn-quiet btn-full" data-act="bewaar-als-standaard" data-id="' + esc(b.id) + '">Bewaar deze checklist als standaard</button>' +
     '<button class="btn btn-quiet btn-full gevaar" data-act="build-weg" data-id="' + esc(b.id) + '">Verwijder deze build</button>';
+}
+function htmlPrints(b){
+  const l = printsVan(b); if (!l.length) return '';
+  const open = l.filter(function(m){ return m.stand === 'te_printen'; }).length;
+  return '<details class="fase"' + (open ? ' open' : '') + '><summary><span class="fase-naam">' + (open ? '' : '✓ ') + '3D-prints</span><span class="fase-tel">' + (l.length - open) + '/' + l.length + '</span></summary><ul class="check-list stap-lijst">' +
+    l.map(function(m){
+      const af = m.stand !== 'te_printen', n = af ? '' : nodigTekst(b, m);
+      return '<li class="check-row stap' + (af ? ' done' : '') + '"><button class="vink" data-act="vink" data-id="' + esc(m.id) + '" aria-pressed="' + af + '" aria-label="' + (af ? 'Vinkje weghalen: ' : 'Geprint: ') + esc(m.naam) + '"><span class="check-box" aria-hidden="true">' + (af ? '✓' : '') + '</span></button>' +
+        '<button class="stap-tekst" data-act="tab" data-view="maken"><span>' + esc(m.naam) + (n ? ' <span class="muted">· nodig voor ' + esc(n.toLowerCase()) + '</span>' : '') + '</span></button></li>';
+    }).join('') + '</ul></details>';
 }
 function htmlStapRij(s, o){
   const info = stapInfo(s);
@@ -3842,7 +3897,7 @@ async function voegFotosToe(files){
 /* ============================================================
    11. ACTIES
    ============================================================ */
-function deelVan(x){ return x.k === 'b' ? 'builds' : 'service'; }
+function deelVan(x){ return x.s.mal ? 'werkplaats' : x.k === 'b' ? 'builds' : 'service'; }
 function vink(id, viaNu){
   const x = maakIndex().stappen[id]; if (!x) return;
   const s = x.s;
@@ -3872,6 +3927,7 @@ function ongedaan(){
   if (a.meer) {
     const idx = maakIndex().stappen;
     a.meer.forEach(function(m){ const x = idx[m.id]; if (!x) return; x.s.checked = m.vorig.checked; x.s.date = m.vorig.date; if (m.vorig.at) x.s.at = m.vorig.at; else delete x.s.at; raak(x.s); });
+    if (a.meer.some(function(m){ return idx[m.id] && idx[m.id].s.mal; })) bewaar(false, 'werkplaats');
     ui.laatstActie = null; bewaar(false, 'builds'); verbergToast(); render(); toonToast('Teruggedraaid.'); return;
   }
   const x = maakIndex().stappen[a.id]; if (!x) return;
@@ -4099,7 +4155,7 @@ document.addEventListener('click', function(e){
     case 'mat-volgende': { const m = state.materiaal.find(function(y){ return y.id === id; }); const v = { droogt:'klaar', te_bestellen:'besteld', besteld:'binnen' }[m.status]; if (!v) return;
       m.status = v; m.sinds = iso(nu()); raak(m); bewaar(false, 'werkplaats'); render(); break; }
     case 'mat-weg': { const m = state.materiaal.find(function(y){ return y.id === id; }); if (!window.confirm(m.naam + ' verwijderen?')) return; verwijderMerk(id); state.materiaal = state.materiaal.filter(function(y){ return y !== m; }); bewaar(false, 'werkplaats'); render(); break; }
-    case 'mal-geprint': { const m = state.mallen.find(function(y){ return y.id === id; }); m.stand = 'klaar'; raak(m); bewaar(false, 'werkplaats'); render(); toonToast(m.naam + ' is geprint.'); break; }
+    case 'mal-geprint': { const m = state.mallen.find(function(y){ return y.id === id; }); if (m.buildId && getBuild(m.buildId)) { vink(id); break; } m.stand = 'klaar'; raak(m); bewaar(false, 'werkplaats'); render(); toonToast(m.naam + ' is geprint.'); break; }
     case 'mal-weg': { const m = state.mallen.find(function(y){ return y.id === id; }); if (!window.confirm(m.naam + ' verwijderen?')) return; verwijderMerk(id); state.mallen = state.mallen.filter(function(y){ return y !== m; }); bewaar(false, 'werkplaats'); render(); break; }
     case 'tpl-weg': {
       if (k.dataset.k === 'b') { state.template[+k.dataset.pi].steps.splice(+k.dataset.si, 1); state.templateGewijzigd = iso(nu()); bewaar(false, 'builds'); }
