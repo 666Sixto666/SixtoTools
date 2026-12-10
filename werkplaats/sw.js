@@ -8,7 +8,7 @@
    hetzelfde domein blijven ongemoeid.
 */
 const PREFIX = 'sixto-werkplaats-app-';
-const CACHE = PREFIX + '11';
+const CACHE = PREFIX + '12';
 const ASSETS = [
   './',
   './index.html',
@@ -19,7 +19,7 @@ const ASSETS = [
   './icon-180.png'
 ];
 /* Lettertypes: enkel als ze er staan (een ontbrekend bestand mag de installatie niet breken). */
-const OPTIONEEL = ['./fonts/Bitter.woff2', './fonts/IBMPlexSans.woff2', './fonts/Fraunces.woff2', './fonts/Inter.woff2'];
+const OPTIONEEL = ['./fonts/Fraunces.woff2', './fonts/Inter.woff2'];
 
 self.addEventListener('install', function(event){
   event.waitUntil(
