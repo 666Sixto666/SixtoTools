@@ -959,8 +959,6 @@ ul.gepost small{color:var(--faint);white-space:nowrap}
 .post-waar{display:block;margin-top:2px;font-size:12px;color:var(--dim);line-height:1.4}
 .post-nu .post-foot{display:flex;gap:8px;margin-top:12px}
 .post-nu .post-foot .btn-mini{flex:1;min-height:46px}
-.post-nu .kopie-tekst{max-height:3em;overflow:hidden;padding-top:0;padding-bottom:0;margin:9px 0}
-.post-nu .kopie-tekst.heel{max-height:none}
 .post-rij{border-top:1px solid var(--line-2)}
 .post-rij>summary{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}
 .post-rij>summary::-webkit-details-marker{display:none}
@@ -2941,7 +2939,7 @@ function htmlPosts(posts){
 }
 function htmlPostKaart(p){
   const st = p.posted || {};
-  const blok = function(label, tekst){ return tekst ? '<div class="kopie"><div class="kopie-kop"><span>' + esc(label) + '</span><button class="btn-mini" data-act="kopieer">Kopieer</button></div><div class="kopie-tekst" data-act="tekst-open">' + esc(tekst) + '</div></div>' : ''; };
+  const blok = function(label, tekst){ return tekst ? '<div class="kopie"><div class="kopie-kop"><span>' + esc(label) + '</span><button class="btn-mini" data-act="kopieer">Kopieer</button></div><div class="kopie-tekst">' + esc(tekst) + '</div></div>' : ''; };
   const info = p.date ? p.info : '';
   return '<article class="post-nu"><h3>' + esc(korteTitel(p.title)) + '</h3><span class="post-waar">' + esc((p.date && p.date < dagStr() ? 'Gepland ' + dagKort(p.date) + ' · ' : '') + platformTekst(p)) + '</span>' +
     (info && info.indexOf('Instagram') !== 0 ? '<span class="post-waar">' + esc(info) + '</span>' : '') +
@@ -3727,7 +3725,6 @@ document.addEventListener('click', function(e){
     case 'foto-gebruikt': { const f = alleFotos().find(function(y){ return y.p.id === id; }); f.p.gebruikt = iso(nu()); raak(f.p); bewaar(false, 'builds'); render(); toonToast('Genoteerd: dit beeld is gebruikt.'); break; }
     case 'gepost': markeerGepost(id, k.dataset.k); break;
     case 'fotos-bewaar': bewaarFotos(id, k.dataset.k); break;
-    case 'tekst-open': k.classList.toggle('heel'); break;
     case 'maat': ui.maat = k.dataset.k; render(); break;
     case 'deel': history.replaceState(null, '', '#delen' + (k.dataset.k === 'cijfers' ? '/cijfers' : '')); render(); window.scrollTo(0, 0); break;
     case 'kopieer': { const tekst = k.closest('.kopie').querySelector('.kopie-tekst').textContent;
