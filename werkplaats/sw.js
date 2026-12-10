@@ -8,7 +8,7 @@
    hetzelfde domein blijven ongemoeid.
 */
 const PREFIX = 'sixto-werkplaats-app-';
-const CACHE = PREFIX + '12';
+const CACHE = PREFIX + '13';
 const ASSETS = [
   './',
   './index.html',
