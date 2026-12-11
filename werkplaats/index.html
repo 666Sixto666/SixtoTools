@@ -973,6 +973,16 @@ table.meet th{font-weight:600;font-size:10.5px;color:var(--faint)}
 table.meet th:first-child,table.meet td:first-child{text-align:left}
 ul.impact{list-style:none;margin:0;padding:0}
 ul.impact li{padding:9px 0;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--dim);line-height:1.5}
+.kanalen{display:flex;gap:8px;margin:5px 0 3px}
+.kan{flex:1;text-align:left;border:1px solid var(--line-2);border-radius:8px;padding:5px 8px;display:flex;flex-direction:column;gap:1px}
+.kan i{font-style:normal;font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+ul.impact .kan b{display:block;font-size:15px;font-weight:600;color:var(--ink-2)}
+.kan.ig{border-left:3px solid #c9709a}.kan.yt{border-left:3px solid #d46a5a}
+.kan em{font-style:normal;font-size:10.5px;color:var(--dim)}
+.kan em.boven{color:var(--brass-hi)}.kan em.onder{color:var(--copper)}
+.kan.leeg{opacity:.6}
+.soort{font-weight:400;font-size:10.5px;color:var(--faint);margin-left:4px}
+p.gewoon{margin:0 0 10px;font-size:12px;color:var(--ink-2);line-height:1.55}
 ul.impact b{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2)}
 
 /* Bladen */
@@ -3451,9 +3461,9 @@ function vindDubbel(x){
   return gitaar ? { p: gitaar.p, reden: 'gitaar' } : null;
 }
 const MATEN = [
-  ['linkklikken_30d','Linkklikken','30 dagen'], ['profielbezoeken_30d','Profielbezoeken','30 dagen'],
-  ['insta_volgers','Insta-volgers',''], ['yt_abonnees','YT-abonnees',''],
-  ['weergaven_30d','Insta-weergaven','30 dagen'], ['yt_weergaven_28d','YT-weergaven','28 dagen']];
+  ['linkklikken_30d','Instagram · linkklikken','laatste 30 dagen'], ['profielbezoeken_30d','Instagram · profielbezoeken','laatste 30 dagen'],
+  ['insta_volgers','Instagram · volgers',''], ['yt_abonnees','YouTube · abonnees',''],
+  ['weergaven_30d','Instagram · weergaven','laatste 30 dagen'], ['yt_weergaven_28d','YouTube · weergaven','laatste 28 dagen']];
 function getal(n){ return n === null || n === undefined ? '—' : Number(n).toLocaleString('nl-BE'); }
 function metTeken(n){ return n > 0 ? '+' + getal(n) : n < 0 ? '−' + getal(-n) : '0'; }
 function dagPlus(d, n){ const x = new Date(d + 'T12:00'); x.setDate(x.getDate() + n); return dagStr(x); }
@@ -3494,6 +3504,25 @@ function naPost(rijen, posts, post){
   if (!delen.length) return { tekst: '3 dagen erna: niet gemeten.' };
   const samen = posts.filter(function(x){ return x !== post && x.d > dagPlus(post.d, -3) && x.d <= tot; }).length;
   return { tekst: '3 dagen erna: ' + delen.join(' · ') + '.', samen: samen ? 'Samen met ' + aantalTekst(samen, 'andere post', 'andere posts') + '.' : '' };
+}
+function mediaan(a){ const s = a.slice().sort(function(x, y){ return x - y; }), m = s.length >> 1; return s.length ? Math.round(s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; }
+function soortPost(p){ return /^forma/i.test(p.t) ? 'Forma' : 'Bouw en rest'; }
+function leeftijd(p){ return Math.round((Date.parse(dagStr() + 'T12:00') - Date.parse(p.d + 'T12:00')) / DAG); }
+/* Mediaan per kanaal en soort, enkel posts van minstens 3 dagen oud met een getal. De mediaan telt uitschieters niet zwaar mee. */
+function gewoon(posts){
+  const o = {};
+  posts.filter(function(p){ return leeftijd(p) >= 3; }).forEach(function(p){
+    ['ig', 'yt'].forEach(function(k){ if (p[k] !== null && p[k] !== undefined && p[k] >= 100) (o[soortPost(p) + k] = o[soortPost(p) + k] || []).push(p[k]); });
+  });
+  return function(p, k){ const a = o[soortPost(p) + k]; return a && a.length >= 3 ? mediaan(a) : null; };
+}
+function kanaalVak(p, k, naam, med){
+  const v = p[k], jong = leeftijd(p) < 3;
+  if (v === null || v === undefined) return '<span class="kan leeg"><i>' + naam + '</i>nog niet gelezen</span>';
+  let tag = '';
+  if (jong) tag = '<em>pas ' + leeftijd(p) + ' d oud</em>';
+  else if (med) tag = v >= med * 1.5 ? '<em class="boven">boven gewoon</em>' : v <= med * 0.67 ? '<em class="onder">onder gewoon</em>' : '<em>gewoon</em>';
+  return '<span class="kan ' + k + '"><i>' + naam + '</i><b>' + getal(v) + '</b>' + tag + '</span>';
 }
 function weergavenTekst(p){
   const d = [];
@@ -3572,15 +3601,20 @@ function htmlCijfers(){
   const tabel = '<table class="meet"><thead><tr><th>Meting</th>' + kolom.map(function(c){ return '<th>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
     momenten.slice().reverse().map(function(r){ return '<tr><td>' + esc(dagKort(r.d)) + '</td>' + kolom.map(function(c){ return '<td>' + getal(r[c[0]]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
 
+  const med = gewoon(posts);
   const rij = function(p){
     const n = naPost(rijen, posts, p);
-    return '<li><b>' + esc(dagKort(p.d) + ' · ' + p.t) + '</b>' + esc(weergavenTekst(p)) + (p.d >= dagPlus(rijen[0].d, 1) ? '<br>' + esc(n.tekst + (n.samen ? ' ' + n.samen : '')) : '') + '</li>';
+    return '<li><b>' + esc(dagKort(p.d) + ' · ' + p.t) + ' <span class="soort">' + soortPost(p) + '</span></b><span class="kanalen">' + kanaalVak(p, 'ig', 'Instagram', med(p, 'ig')) + kanaalVak(p, 'yt', 'YouTube', med(p, 'yt')) + '</span>' + (p.d >= dagPlus(rijen[0].d, 1) ? '<br>' + esc(n.tekst + (n.samen ? ' ' + n.samen : '')) : '') + '</li>';
   };
   const vouw = function(k, titel, inhoud){ return '<details class="add" data-onthoud="' + k + '"' + (ui.open[k] ? ' open' : '') + '><summary>' + titel + '</summary><div style="padding:0 12px 12px">' + inhoud + '</div></details>'; };
   return '<section class="blok"><p class="hint" style="margin:0 0 12px">Gemeten sinds ' + kortDM(rijen[0].d) + '. Tik op een tegel voor zijn grafiek.</p>' +
     '<div class="cijfers">' + tegels + '</div>' + htmlGrafiek(rijen, posts, maat) +
     vouw('maandagen', 'Elke maandag', tabel) +
-    (posts.length ? vouw('perpost', 'Per post (' + posts.length + ')', '<p class="hint">Wat na een post stijgt, is samenloop en geen bewijs. Klikken en profielbezoeken tellen de laatste 30 dagen, dus oude dagen vallen er ook weer uit. Weergaven zoals Spaan ze het laatst noteerde.</p><ul class="impact">' + posts.map(rij).join('') + '</ul>') : '') +
+    (posts.length ? vouw('perpost', 'Per post (' + posts.length + ')', '<p class="gewoon"><b>Gewoon (mediaan, posts vanaf 3 dagen oud):</b><br>' + [['Bouw en rest', 'Bouw en rest'], ['Forma', 'Forma']].map(function(s){
+      const f = posts.find(function(p){ return soortPost(p) === s[0]; });
+      return esc(s[1]) + ': Instagram ' + getal(med({ t: s[0] === 'Forma' ? 'Forma' : '' }, 'ig')) + ' · YouTube ' + getal(med({ t: s[0] === 'Forma' ? 'Forma' : '' }, 'yt'));
+    }).join('<br>') + '<br><span class="muted">Instagram en YouTube tel je niet bij elkaar: dezelfde video, twee kanalen, elk met eigen kijkers. Uitschieters (lancering) tellen weinig mee in een mediaan.</span></p>' +
+    '<p class="hint">Wat na een post stijgt, is samenloop en geen bewijs. Klikken en profielbezoeken tellen de laatste 30 dagen, dus oude dagen vallen er ook weer uit. Weergaven zoals Spaan ze het laatst noteerde.</p><ul class="impact">' + posts.map(rij).join('') + '</ul>') : '') +
     '</section>';
 }
 
