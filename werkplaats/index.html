@@ -1378,6 +1378,60 @@ body.op-nu .top{display:none}
 .eb-nu .nu-lijst .wat b{display:block;line-height:1.5;text-wrap:pretty}
 .eb-nu .eb-dagrij{padding:9px 0}
 .eb-nu .eb-dagrij .k,.eb-nu .eb-dagrij .t{line-height:1.5}
+
+/* KOERS-CSS-BEGIN */
+.koers{--k-ink:var(--ink,#F1EBDD);--k-ink2:var(--ink-2,#E2DACB);--k-dim:var(--dim,#C9C2B3);--k-faint:var(--faint,#A39D90);
+  --k-lijn:var(--line-2,rgba(241,235,221,.11));--k-fret:var(--nik1,#3B3D39);--k-fret2:var(--nik2,#6E726B);--k-kam:var(--kam,#EDE4CF);
+  --k-messing:var(--messing,#E3B35E);--k-groen:var(--ok,#93D9B0);--k-lak:var(--rust,#FF8F7D);
+  color:var(--k-ink);font-family:var(--sans,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.koers *,.koers *::before,.koers *::after{box-sizing:border-box}
+.koers p,.koers ul,.koers ol,.koers h3,.koers h4{margin:0;padding:0}
+.koers .k-samen{border-top:3px solid var(--k-fret);padding:12px 0 4px}
+.koers .k-samen p{font-size:16px;color:var(--k-ink)}
+.koers .k-meta{font-size:14px;color:var(--k-faint);margin-top:6px}
+.koers .k-oud{color:var(--k-lak)}
+.koers details.k-sectie{border-top:3px solid var(--k-fret);margin-top:18px}
+.koers details.k-sectie>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;
+  font:650 13px/1.2 var(--sans,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--k-dim)}
+.koers details.k-sectie>summary::-webkit-details-marker{display:none}
+.koers details.k-sectie>summary .k-tal{letter-spacing:0;text-transform:none;font-weight:600;font-size:14px;color:var(--k-faint)}
+.koers details.k-sectie>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:1.5px solid var(--k-faint);border-bottom:1.5px solid var(--k-faint);transform:rotate(45deg) translateY(-3px);flex:none}
+.koers details.k-sectie[open]>summary::after{transform:rotate(225deg) translateY(-3px)}
+.koers summary:focus-visible,.koers button:focus-visible,.koers a:focus-visible{outline:2px solid var(--k-kam);outline-offset:2px;border-radius:4px}
+.koers .k-sub{font:650 12px/1 var(--sans,inherit);letter-spacing:.14em;text-transform:uppercase;color:var(--k-faint);margin:14px 0 2px}
+.koers .k-lijst{list-style:none}
+.koers .k-lijst>li{padding:12px 0;border-top:1px solid var(--k-lijn)}
+.koers .k-lijst>li:first-child{border-top:0}
+.koers .k-titel{display:block;font-size:16px;font-weight:600;color:var(--k-ink);line-height:1.35}
+.koers .k-getal{display:block;font-size:16px;color:var(--brass-hi,#EDC27A);font-variant-numeric:tabular-nums;margin-top:2px}
+.koers .k-tekst{font-size:16px;color:var(--k-ink2);margin-top:4px}
+.koers .k-veld{font-size:16px;color:var(--k-ink2);margin-top:6px}
+.koers .k-veld b{color:var(--k-ink);font-weight:600}
+.koers .k-z{font-weight:700}
+.koers .k-z-feit{color:var(--k-groen)}
+.koers .k-z-vermoeden{color:var(--k-messing)}
+.koers .k-z-oordeel,.koers .k-z-anders{color:var(--k-dim)}
+.koers .k-z-controle{color:var(--k-lak)}
+.koers .k-bron{display:inline-flex;align-items:center;min-height:44px;color:var(--k-kam);text-decoration:underline;text-underline-offset:3px}
+.koers .k-uit{list-style:none;margin-top:6px}
+.koers .k-uit li{position:relative;padding-left:16px;font-size:15px;color:var(--k-dim);margin-top:3px}
+.koers .k-uit li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--k-fret2)}
+.koers .k-keuzes{display:flex;gap:8px;margin-top:10px}
+.koers .k-keuze{flex:1;min-height:46px;border:1.5px solid var(--k-fret2);border-radius:12px;background:transparent;color:var(--k-ink);font:600 16px/1 var(--sans,inherit);cursor:pointer;padding:0 8px}
+.koers .k-keuze[aria-pressed="true"]{background:var(--k-kam);border-color:var(--k-kam);color:var(--kam-ink,#16130E)}
+.koers .k-keuze[disabled]{opacity:.55;cursor:wait}
+.koers .k-gekozen{font-size:14px;color:var(--k-faint);margin-top:6px;min-height:1.4em}
+.koers .k-voorstellen>li{counter-increment:k-v}
+.koers .k-voorstellen .k-titel::before{content:counter(k-v) ". ";color:var(--k-messing)}
+.koers .k-voorstellen{counter-reset:k-v}
+.koers .k-leeg{border-top:1px solid var(--k-fret);padding:22px 0;color:var(--k-faint);font-size:16px}
+.koers .k-leeg strong{display:block;font-family:var(--serif,Georgia,serif);font-size:22px;font-weight:560;color:var(--k-ink);margin-bottom:6px}
+/* KOERS-CSS-EINDE */
+/* BAND-BEGIN */
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);z-index:60;pointer-events:none;background:var(--bg)}
+@media (display-mode:standalone){.app{padding-top:max(calc(8px + env(safe-area-inset-top,0px) * 1.35),58px)}}
+/* BAND-EINDE */
+
 </style>
 </head>
 <body>
@@ -1426,6 +1480,195 @@ body.op-nu .top{display:none}
 <input type="file" id="photo-pick" accept="image/*" multiple hidden>
 <input type="file" id="import-input" accept="application/json,.json" hidden>
 
+<script>
+/* KOERS-JS-BEGIN */
+/* Koers: window.Koers.render(container, data, opties). Bouwt alles met textContent. Faalt stil naar een lege staat.
+   opties: { besluiten: {id: {keuze, tijd}}, beslis(voorstel, keuze|null) -> Promise, vandaag: Date, laden: bool, leeg: tekst } */
+(function(){
+  'use strict';
+  if (window.Koers) return;
+  var openStaat = { voorstellen: true, tests: true };
+  var ZEKER = { feit: 'Feit', vermoeden: 'Vermoeden', oordeel: 'Oordeel' };
+  var GEZAG = { officieel: 'Officieel', studie: 'Studie', blog: 'Blog', anekdote: 'Anekdote' };
+  var KANAAL = { instagram: 'Instagram', youtube: 'YouTube', beide: 'Instagram en YouTube, elk apart', site: 'Site' };
+  var TERMIJN = [['kort', 'Deze week'], ['middel', 'Vier weken'], ['lang', 'Doelen']];
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined && txt !== null && txt !== '') n.textContent = String(txt); return n; }
+  function t(v){ return typeof v === 'string' ? v.trim() : (typeof v === 'number' && isFinite(v) ? String(v) : ''); }
+  function lijst(v){ return Array.isArray(v) ? v : []; }
+  function obj(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
+  function leeg(n){ while (n.firstChild) n.removeChild(n.firstChild); }
+  function dm(d){ return d.getDate() + '/' + (d.getMonth() + 1); }
+
+  function isoDag(s){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t(s)); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  /* "23/12" naar een datum rond vandaag (binnen een half jaar ervoor of erna). */
+  function dagMaand(s, vandaag){
+    var m = /^(\d{1,2})\/(\d{1,2})$/.exec(t(s)); if (!m) return null;
+    var d = new Date(vandaag.getFullYear(), +m[2] - 1, +m[1]);
+    if (d - vandaag > 183 * 864e5) d.setFullYear(d.getFullYear() - 1);
+    if (vandaag - d > 183 * 864e5) d.setFullYear(d.getFullYear() + 1);
+    return d;
+  }
+  function dagenTussen(a, b){ return Math.round((new Date(b.getFullYear(), b.getMonth(), b.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5); }
+
+  function zekerheid(z){ var k = t(z).toLowerCase(); return el('span', 'k-z ' + (ZEKER[k] ? 'k-z-' + k : 'k-z-anders'), ZEKER[k] || 'Zekerheid onbekend'); }
+  function meta(delen){ var p = el('p', 'k-meta'); delen.filter(Boolean).forEach(function(d, i){ if (i) p.appendChild(document.createTextNode(' · ')); p.appendChild(typeof d === 'string' ? document.createTextNode(d) : d); }); return p; }
+  function veld(label, waarde){ var w = t(waarde); if (!w) return null; var p = el('p', 'k-veld'); p.appendChild(el('b', null, label + ': ')); p.appendChild(document.createTextNode(w)); return p; }
+  function voeg(ouder, kinderen){ kinderen.forEach(function(k){ if (k) ouder.appendChild(k); }); return ouder; }
+
+  /* Enkel https-links, uit de tekst van "bron" gehaald. */
+  function bronKnoop(bron){
+    var s = t(bron); if (!s) return null;
+    var p = el('p', 'k-veld'); p.appendChild(el('b', null, 'Bron: '));
+    var re = /https:\/\/[^\s<>"']+/g, vorige = 0, m;
+    while ((m = re.exec(s))) {
+      var voor = s.slice(vorige, m.index).trim(); if (voor) p.appendChild(document.createTextNode(voor + ' '));
+      var a = el('a', 'k-bron', 'link'); a.setAttribute('href', m[0]); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener noreferrer');
+      a.setAttribute('aria-label', 'Bron openen: ' + (voor || m[0])); p.appendChild(a); p.appendChild(document.createTextNode(' '));
+      vorige = re.lastIndex;
+    }
+    var rest = s.slice(vorige).trim(); if (rest) p.appendChild(document.createTextNode(rest));
+    return p;
+  }
+
+  function sectie(sleutel, titel, tal){
+    var d = el('details', 'k-sectie'); d.open = !!openStaat[sleutel];
+    var s = el('summary'); s.appendChild(el('span', null, titel)); if (tal) s.appendChild(el('span', 'k-tal', tal));
+    d.appendChild(s);
+    d.addEventListener('toggle', function(){ openStaat[sleutel] = d.open; });
+    return d;
+  }
+
+  function cijferItem(c){
+    var li = el('li');
+    return voeg(li, [el('span', 'k-titel', t(c.titel)), t(c.cijfer) ? el('span', 'k-getal', t(c.cijfer)) : null,
+      t(c.tekst) ? el('p', 'k-tekst', t(c.tekst)) : null,
+      meta([zekerheid(c.zekerheid), KANAAL[t(c.kanaal).toLowerCase()] || '', t(c.gemeten)])]);
+  }
+  function bouwCijfers(data){
+    var items = lijst(data.cijfers).filter(function(c){ return obj(c) && t(c.titel); });
+    if (!items.length) return null;
+    var d = sectie('cijfers', 'Wat de cijfers zeggen', String(items.length));
+    TERMIJN.concat([['', 'Andere']]).forEach(function(tm){
+      var groep = items.filter(function(c){ var k = t(c.termijn).toLowerCase(); return tm[0] ? k === tm[0] : !TERMIJN.some(function(x){ return x[0] === k; }); });
+      if (!groep.length) return;
+      d.appendChild(el('h4', 'k-sub', tm[1]));
+      var ul = el('ul', 'k-lijst'); groep.forEach(function(c){ ul.appendChild(cijferItem(c)); }); d.appendChild(ul);
+    });
+    return d;
+  }
+  function bouwOnderzoek(data){
+    var items = lijst(data.onderzoek).filter(function(o){ return obj(o) && t(o.titel); });
+    if (!items.length) return null;
+    var d = sectie('onderzoek', 'Wat het onderzoek zegt', String(items.length)), ul = el('ul', 'k-lijst');
+    items.forEach(function(o){
+      var g = t(o.gecontroleerd), dag = isoDag(g), nog = !dag;
+      var ctl = nog ? el('span', 'k-z k-z-controle', g ? 'Nog te controleren' : 'Niet nagekeken') : 'nagekeken ' + dm(dag);
+      ul.appendChild(voeg(el('li'), [el('span', 'k-titel', t(o.titel)), t(o.tekst) ? el('p', 'k-tekst', t(o.tekst)) : null,
+        veld('Voor Sixto', o.voor_sixto), bronKnoop(o.bron), meta([GEZAG[t(o.gezag).toLowerCase()] || 'Gezag onbekend', ctl])]));
+    });
+    d.appendChild(ul); return d;
+  }
+  function bouwTests(data, vandaag){
+    var items = lijst(data.tests).filter(function(x){ return obj(x) && t(x.naam); });
+    if (!items.length) return null;
+    var d = sectie('tests', 'Lopende tests', String(items.length)), ul = el('ul', 'k-lijst');
+    items.forEach(function(x){
+      var b = dagMaand(x.besluit_op, vandaag), wanneer = t(x.besluit_op) ? 'besluit ' + t(x.besluit_op) : '';
+      var stip = null;
+      if (b) { var n = dagenTussen(vandaag, b);
+        stip = n > 1 ? 'nog ' + n + ' dagen' : n === 1 ? 'morgen' : n === 0 ? 'vandaag' : null;
+        if (n < 0) stip = el('span', 'k-z k-z-controle', 'besluit staat nog open'); }
+      var loop = (t(x.sinds) || '?') + ' → ' + (t(x.tot) || '?');
+      var uit = lijst(x.mogelijke_uitkomsten).map(t).filter(Boolean), uul = null;
+      if (uit.length) { uul = el('ul', 'k-uit'); uit.forEach(function(u){ uul.appendChild(el('li', null, u)); }); }
+      ul.appendChild(voeg(el('li'), [el('span', 'k-titel', t(x.naam)), meta([loop, wanneer, stip]), veld('Meet', x.meet), veld('Stand', x.stand),
+        uul ? el('p', 'k-veld', 'Kan uitdraaien op:') : null, uul]));
+    });
+    d.appendChild(ul); return d;
+  }
+
+  function bouwVoorstellen(data, opties){
+    var items = lijst(data.voorstellen).filter(function(v){ return obj(v) && t(v.titel) && t(v.id); });
+    if (!items.length) return null;
+    var besluiten = obj(opties.besluiten) ? opties.besluiten : {};
+    var open = items.filter(function(v){ return !besluiten[t(v.id)]; }).length;
+    var d = sectie('voorstellen', 'Voorstellen voor jou', open ? open + ' open' : 'alles beslist'), ol = el('ol', 'k-lijst k-voorstellen');
+    var talKnoop = d.querySelector('.k-tal');
+    function herteld(){ var n = items.filter(function(v){ return !besluiten[t(v.id)]; }).length; if (talKnoop) talKnoop.textContent = n ? n + ' open' : 'alles beslist'; }
+    items.forEach(function(v){
+      var id = t(v.id), li = el('li');
+      voeg(li, [el('span', 'k-titel', t(v.titel)), veld('Waarom', v.waarom), veld('Inzet', v.inzet), veld('Risico', v.risico)]);
+      var keuzes = lijst(v.keuzes).map(t).filter(Boolean); if (!keuzes.length) keuzes = ['Ja', 'Niet', 'Later'];
+      var groep = el('div', 'k-keuzes'); groep.setAttribute('role', 'group'); groep.setAttribute('aria-label', 'Jouw keuze voor voorstel ' + t(v.titel));
+      var regel = el('p', 'k-gekozen'); regel.setAttribute('aria-live', 'polite');
+      var knoppen = keuzes.map(function(k){ var b = el('button', 'k-keuze', k); b.type = 'button'; groep.appendChild(b); return b; });
+      function teken(){
+        var x = besluiten[id], gek = x && t(x.keuze);
+        knoppen.forEach(function(b){ b.setAttribute('aria-pressed', String(b.textContent === gek)); });
+        var dag = x && x.tijd ? new Date(x.tijd) : null;
+        regel.textContent = gek ? 'Gekozen: ' + gek + (dag && !isNaN(dag) ? ' (' + dm(dag) + ')' : '') + '. Tik nog eens om terug te zetten.' : '';
+      }
+      knoppen.forEach(function(b){
+        b.addEventListener('click', function(){
+          var oud = besluiten[id], keuze = oud && t(oud.keuze) === b.textContent ? null : b.textContent;
+          if (keuze) besluiten[id] = { keuze: keuze, tijd: new Date().toISOString() }; else delete besluiten[id];
+          teken(); herteld();
+          if (typeof opties.beslis !== 'function') return;
+          knoppen.forEach(function(k){ k.disabled = true; });
+          var klaar = function(){ knoppen.forEach(function(k){ k.disabled = false; }); };
+          var terug = function(){ if (oud) besluiten[id] = oud; else delete besluiten[id]; teken(); herteld(); klaar(); };
+          try { Promise.resolve(opties.beslis(v, keuze)).then(klaar, terug); } catch (e) { terug(); }
+        });
+      });
+      teken(); li.appendChild(groep); li.appendChild(regel); ol.appendChild(li);
+    });
+    d.appendChild(ol); return d;
+  }
+  function bouwSimpel(sleutel, titel, items, maak){
+    if (!items.length) return null;
+    var d = sectie(sleutel, titel, String(items.length)), ul = el('ul', 'k-lijst');
+    items.forEach(function(x){ ul.appendChild(maak(x)); }); d.appendChild(ul); return d;
+  }
+
+  function legeStaat(doel, opties){
+    var w = el('div', 'koers'), l = el('div', 'k-leeg');
+    l.appendChild(el('strong', null, opties.laden ? 'Koers laden…' : 'Nog geen koers.'));
+    l.appendChild(document.createTextNode(opties.laden ? '' : (t(opties.leeg) || 'Spaan zet hier elke week wat de cijfers en het onderzoek zeggen, de lopende tests en zijn voorstellen.')));
+    w.appendChild(l); doel.appendChild(w);
+  }
+
+  function render(doel, data, opties){
+    if (!doel || typeof doel.appendChild !== 'function') return;
+    opties = obj(opties) ? opties : {};
+    try {
+      leeg(doel);
+      if (!obj(data)) { legeStaat(doel, opties); return; }
+      var vandaag = opties.vandaag instanceof Date && !isNaN(opties.vandaag) ? opties.vandaag : new Date();
+      var delen = [bouwVoorstellen(data, opties), bouwTests(data, vandaag), bouwCijfers(data), bouwOnderzoek(data),
+        bouwSimpel('gaten', 'Nog niet te meten', lijst(data.gaten).map(t).filter(Boolean), function(g){ return el('li', 'k-tekst', g); }),
+        bouwSimpel('afgewerkt', 'Afgewerkt', lijst(data.afgewerkt).filter(function(a){ return obj(a) && t(a.titel); }), function(a){
+          return voeg(el('li'), [el('span', 'k-titel', t(a.titel)), t(a.resultaat) ? el('p', 'k-tekst', t(a.resultaat)) : null]); })].filter(Boolean);
+      if (!t(data.samenvatting) && !delen.length) { legeStaat(doel, opties); return; }
+      var root = el('div', 'koers');
+      if (t(data.samenvatting) || t(data.bijgewerkt)) {
+        var s = el('section', 'k-samen'); s.setAttribute('aria-label', 'Samenvatting');
+        if (t(data.samenvatting)) s.appendChild(el('p', null, t(data.samenvatting)));
+        var bw = isoDag(data.bijgewerkt);
+        if (bw) { var oud = dagenTussen(bw, vandaag);
+          s.appendChild(meta(['Bijgewerkt ' + dm(bw), oud > 8 ? el('span', 'k-oud', 'ouder dan een week') : null])); }
+        root.appendChild(s);
+      }
+      delen.forEach(function(x){ root.appendChild(x); });
+      doel.appendChild(root);
+    } catch (e) {
+      try { leeg(doel); legeStaat(doel, {}); } catch (e2) {}
+    }
+  }
+  window.Koers = { render: render };
+})();
+/* KOERS-JS-EINDE */
+</script>
 <script>
 /* ============================================================
    SIXTO WERKPLAATS 3 — één app voor Status, Builds, Service, Posts en Maken.
@@ -2427,7 +2670,7 @@ function leesRoute(){
   const views = ['nu','bouwen','service','maken','delen'];
   ui.view = views.indexOf(delen[0]) >= 0 ? delen[0] : 'nu';
   ui.id = (ui.view === 'bouwen' || ui.view === 'service') && delen[1] ? decodeURIComponent(delen[1]) : null;
-  ui.deel = ui.view === 'delen' && delen[1] === 'cijfers' ? 'cijfers' : 'posts';
+  ui.deel = ui.view === 'delen' && (delen[1] === 'cijfers' || delen[1] === 'koers') ? delen[1] : 'posts';
   if (ui.view === 'bouwen' && ui.id && !state.builds.some(function(b){ return b.id === ui.id; })) ui.id = null;
   if (ui.view === 'service' && ui.id && !state.jobs.some(function(j){ return j.id === ui.id; })) ui.id = null;
 }
@@ -3339,9 +3582,51 @@ function htmlDelen(){
   const posts = (state.feeds.posts && state.feeds.posts.posts) || [];
   const open = posts.filter(function(p){ return !isAf(p); }).length;
   const chip = function(k, label, n){ return '<button class="chip" data-act="deel" data-k="' + k + '" aria-pressed="' + (ui.deel === k) + '">' + label + (n !== undefined ? ' <span>' + n + '</span>' : '') + '</button>'; };
-  return kopVan('Delen', ui.deel === 'cijfers' ? 'Wat je posts doen, in een paar cijfers.' : 'Wat klaarstaat om te posten, en welk beeld nog nodig is.') +
-    '<div class="toolbar">' + chip('posts', 'Posts', open) + chip('cijfers', 'Cijfers') + '</div>' +
-    (ui.deel === 'cijfers' ? (htmlCijfers() || '<div class="leeg"><strong>Nog geen cijfers.</strong>Spaan zet ze hier na de volgende meting.</div>') : htmlPosts(posts));
+  return kopVan('Delen', ui.deel === 'cijfers' ? 'Wat je posts doen, in een paar cijfers.' : ui.deel === 'koers' ? 'Wat Spaan uit de cijfers leert, en wat jij beslist.' : 'Wat klaarstaat om te posten, en welk beeld nog nodig is.') +
+    '<div class="toolbar">' + chip('posts', 'Posts', open) + chip('cijfers', 'Cijfers') + chip('koers', 'Koers') + '</div>' +
+    (ui.deel === 'koers' ? htmlKoers() : ui.deel === 'cijfers' ? (htmlCijfers() || '<div class="leeg"><strong>Nog geen cijfers.</strong>Spaan zet ze hier na de volgende meting.</div>') : htmlPosts(posts));
+}
+/* Koers (Delen > Koers, 11/12/2026). Enkel geladen als Tom dit opent; koers.json is optioneel (ontbreekt of faalt: lege staat).
+   Keuzes bij een voorstel gaan naar sixto-private/requests/koers.json, met hetzelfde pasBestandAan als de vinkjes. */
+const koers = { data: null, besluiten: {}, at: 0, bezig: false, hoogte: 0 };
+async function haalKoers(){
+  if (koers.bezig || !heeftToken() || state.voorbeeld) return;
+  koers.bezig = true;
+  try {
+    const r = await gh('sixto-private/contents/koers.json?ref=main', { raw: true });
+    let d = null; if (r.ok) { try { d = JSON.parse(await r.text()); } catch (e) {} }
+    koers.data = d;
+    const b = await gh('sixto-private/contents/requests/koers.json?ref=main', { raw: true });
+    if (b.ok) { try { const j = JSON.parse(await b.text()); koers.besluiten = (j && j.besluiten && typeof j.besluiten === 'object') ? j.besluiten : {}; } catch (e) {} }
+  } catch (e) {}
+  koers.at = nu(); koers.bezig = false;
+  if (ui.view === 'delen' && ui.deel === 'koers') koersVul();
+}
+function koersVul(){
+  const plek = document.getElementById('koers-plek'); if (!plek || !window.Koers) return;
+  try {
+    window.Koers.render(plek, koers.data, { besluiten: koers.besluiten, beslis: koersBeslis, vandaag: new Date(nu()), laden: koers.bezig && !koers.data,
+      leeg: state.voorbeeld || !heeftToken() ? 'In de voorbeelddata staat geen koers. Met je echte data verschijnt hier wat Spaan elke week zet.' : '' });
+  } catch (e) {}
+  plek.style.minHeight = ''; koers.hoogte = plek.offsetHeight;
+}
+function htmlKoers(){
+  if ((!koers.at || nu() - koers.at > 10 * 60000) && heeftToken() && !state.voorbeeld) haalKoers();
+  Promise.resolve().then(koersVul);
+  return '<div id="koers-plek"' + (koers.hoogte ? ' style="min-height:' + koers.hoogte + 'px"' : '') + '></div>';
+}
+async function koersBeslis(v, keuze){
+  if (state.voorbeeld || !heeftToken()) { toonToast('In de voorbeelddata wordt niets verstuurd.'); throw new Error('voorbeeld'); }
+  const id = String(v.id), nieuw = keuze ? { keuze: keuze, titel: String(v.titel || ''), week: String(v.week || ''), tijd: iso(nu()) } : null;
+  try {
+    await pasBestandAan('sixto-private/contents/requests/koers.json', keuze ? 'Tom kiest in Koers' : 'Tom zet een keuze in Koers terug', function(d){
+      if (!d.besluiten || typeof d.besluiten !== 'object') d.besluiten = {};
+      if (nieuw) d.besluiten[id] = nieuw; else delete d.besluiten[id];
+      return d;
+    }, { besluiten: {} });
+    if (nieuw) koers.besluiten[id] = nieuw; else delete koers.besluiten[id];
+    toonToast(nieuw ? 'Genoteerd: ' + keuze + '. Spaan leest het bij de volgende analyse.' : 'Teruggezet.');
+  } catch (e) { toonToast('Keuze niet bewaard. Offline?', {fout:true}); throw e; }
 }
 /* Beeld nodig: wat Spaan gefilmd wil zien. Op Nu staat het bij de werkbankstap zelf; hier het hele lijstje. */
 function htmlBeeldNodig(){
@@ -4205,7 +4490,7 @@ document.addEventListener('click', function(e){
     case 'gepost': markeerGepost(id, k.dataset.k); break;
     case 'fotos-bewaar': bewaarFotos(id, k.dataset.k); break;
     case 'maat': ui.maat = k.dataset.k; render(); break;
-    case 'deel': history.replaceState(null, '', '#delen' + (k.dataset.k === 'cijfers' ? '/cijfers' : '')); render(); window.scrollTo(0, 0); break;
+    case 'deel': history.replaceState(null, '', '#delen' + (k.dataset.k === 'cijfers' || k.dataset.k === 'koers' ? '/' + k.dataset.k : '')); render(); window.scrollTo(0, 0); break;
     case 'kopieer': { const tekst = k.closest('.kopie').querySelector('.kopie-tekst').textContent;
       (navigator.clipboard ? navigator.clipboard.writeText(tekst) : Promise.reject()).then(function(){ toonToast('Gekopieerd.'); }, function(){
         const ta = document.createElement('textarea'); ta.value = tekst; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toonToast('Gekopieerd.'); } catch (er) {} ta.remove(); });
