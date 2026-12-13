@@ -1428,10 +1428,31 @@ body.op-nu .top{display:none}
 .koers .k-leeg strong{display:block;font-family:var(--serif,Georgia,serif);font-size:22px;font-weight:560;color:var(--k-ink);margin-bottom:6px}
 /* KOERS-CSS-EINDE */
 /* BAND-BEGIN */
-body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);z-index:60;pointer-events:none;background:var(--bg)}
-@media (display-mode:standalone){.app{padding-top:max(calc(8px + env(safe-area-inset-top,0px) * 1.35),58px)}}
+/* 13/12: iOS vervaagt zelf een strook die verder reikt dan de statusbalk. Onze effen strook is daarom 1,6x zo hoog:
+   iOS vervaagt dan enkel effen achtergrond, en de kop staat eronder. Zonder notch (pc) is alles 0. */
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) * 1.6);z-index:60;pointer-events:none;background:var(--bg)}
+.app{padding-top:calc(10px + env(safe-area-inset-top,0px) * 1.6)}
+@media (display-mode:standalone){.app{padding-top:max(calc(10px + env(safe-area-inset-top,0px) * 1.6),72px)}}
 /* BAND-EINDE */
 
+
+/* feedback 13/12/2026 */
+@media (prefers-reduced-motion:reduce){.toast .zegel{animation:none}}
+.toast .zegel{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;font-style:normal;font-weight:800;font-size:14px;margin-right:10px;animation:zegel .55s cubic-bezier(.2,1.4,.4,1)}
+.toast.groot .zegel{width:30px;height:30px;background:var(--kam-ink);color:var(--kam)}
+@keyframes zegel{0%{transform:scale(1.8) rotate(-12deg);opacity:0}60%{transform:scale(.92) rotate(-4deg);opacity:1}100%{transform:none}}
+.toast{display:flex;align-items:center}
+.eb-gedaan{margin:10px 2px 2px;font-size:13.5px;color:var(--dim);display:flex;align-items:center;gap:8px}
+.eb-gedaan b{color:var(--ink);font-weight:650}
+.eb-gedaan .zegel-k{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--brass);color:var(--brass);font-size:10px;font-weight:800}
+.eb-groot{position:relative;margin:12px 0 6px;padding:16px 16px 14px;border-radius:14px;border:1px solid var(--line-2);border-left:4px solid var(--b);background:var(--bg-2)}
+.eb-groot .sig{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:0 0 4px}
+.eb-groot h2{font-family:var(--serif);font-size:24px;margin:0;color:var(--ink)}
+.eb-groot h2 em{color:var(--b)}
+.eb-groot .sub{margin:6px 0 0;color:var(--dim);font-size:14.5px}
+.eb-groot-f{display:flex;gap:8px;margin-top:12px}
+.eb-groot-f img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+.eb-groot .weg{position:absolute;top:4px;right:4px;width:44px;height:44px;color:var(--faint);font-size:20px}
 </style>
 </head>
 <body>
@@ -2635,7 +2656,8 @@ function toonToast(tekst, opt){
   const el = $('#toast'); if (!el) return;
   clearTimeout(toastTimer);
   el.classList.toggle('fout', !!opt.fout);
-  el.innerHTML = '<span>' + esc(tekst) + '</span>' + (opt.actie ? '<button data-act="' + opt.actie + '"' + (opt.id ? ' data-id="' + esc(opt.id) + '"' : '') + '>' + esc(opt.label || 'Ongedaan') + '</button>' : '');
+  el.classList.toggle('groot', opt.zegel === 'groot');
+  el.innerHTML = (opt.zegel ? '<i class="zegel" aria-hidden="true">✓</i>' : '') + '<span>' + esc(tekst) + '</span>' + (opt.actie ? '<button data-act="' + opt.actie + '"' + (opt.id ? ' data-id="' + esc(opt.id) + '"' : '') + '>' + esc(opt.label || 'Ongedaan') + '</button>' : '');
   el.hidden = false;
   toastTimer = setTimeout(function(){ el.hidden = true; }, opt.duur || 4800);
 }
@@ -2871,7 +2893,7 @@ function vinkAlle(ids){
   ui.laatstActie = { meer: vorig };
   if (vorig.some(function(m){ return idx[m.id].s.mal; })) bewaar(false, 'werkplaats');
   bewaar(false, 'builds'); sluitSheet(); render();
-  toonToast(vorig.length + ' stappen klaar.', {actie:'undo', label:'Ongedaan', duur:6200});
+  toonToast(vorig.length + ' stappen klaar. ' + kiesZin(SPAAN.stap), {actie:'undo', label:'Ongedaan', duur:6200, zegel:'stap'});
 }
 /* Werk samengezet: dezelfde stap bij meerdere gitaren = één regel; de gitaren zijn het label. */
 function ebGroepen(plan){
@@ -2940,19 +2962,21 @@ function ebPost(c, stand){
 function ebWeekblik(){
   try { if (sessionStorage.getItem('eb-weekweg') === dagStr()) return ''; } catch (e) {}
   const wk = startVanWeek(nu()), vw = wk - 7 * DAG;
-  const vorige = afgevinkt().filter(function(x){ return x.ms >= vw && x.ms < wk; }).length;
+  const vorigeLijst = afgevinkt().filter(function(x){ return x.ms >= vw && x.ms < wk; }), vorige = vorigeLijst.length;
+  const vorigeMin = vorigeLijst.reduce(function(m, x){ return m + stapInfo(x.s).duur; }, 0);
   const posts = (state.feeds.posts && state.feeds.posts.posts) || [];
   const gepost = posts.filter(function(p){ const s = postStempels(p)[0]; return s && Date.parse(s) >= vw && Date.parse(s) < wk; }).length;
   const regels = regelsVan(vindDeel(spaanDelen(), /^Deze week/));
   const vr = regels.find(function(x){ return /^vorige week/i.test(x.kop || x.body); });
   const vorigTekst = vr ? kernVan(vr.kop && /^vorige week/i.test(vr.kop) ? vr.body : vr.body.replace(/^vorige week:\s*/i, ''))
     : aantalTekst(vorige, 'stap', 'stappen') + ' afgevinkt, ' + gepost + ' van ' + POSTS_PER_WEEK + ' gepost';
+  const vorigUren = vorigeMin >= 60 ? ' · ± ' + duurTekst(vorigeMin) + ' werk' : '';
   /* Deze week: wat er echt gepland staat (posts en termijnen tot zondag). */
   const zondag = dagStr(new Date(wk + 6 * DAG + 12 * UUR));
   const pw = posts.filter(function(p){ return p.date && p.date >= dagStr() && p.date <= zondag && !postStempels(p).length; }).length;
   const tw = (state.feeds.nv || []).filter(function(x){ return !x.gedaan && x.datum <= zondag; }).map(function(x){ const r = nvRegel(x); return (r.kopKort || kernVan(r.body)) + ' (' + dagKort(x.datum) + ')'; });
   const deze = [pw ? aantalTekst(pw, 'post', 'posts') + ' gepland' : ''].concat(tw.slice(0, 2)).filter(Boolean).join(' · ');
-  return '<section class="eb-week' + (ui.weekOpen ? ' open' : '') + '"><button class="eb-week-in" data-act="week-open" aria-expanded="' + !!ui.weekOpen + '"><span class="sig">Weekblik van Spaan</span><p><span>Vorige week:</span> ' + esc(vorigTekst) + '</p>' +
+  return '<section class="eb-week' + (ui.weekOpen ? ' open' : '') + '"><button class="eb-week-in" data-act="week-open" aria-expanded="' + !!ui.weekOpen + '"><span class="sig">Weekblik van Spaan</span><p><span>Vorige week:</span> ' + esc(vorigTekst + vorigUren) + '</p>' +
     '<p><span>Deze week:</span> ' + esc(deze || 'niets met een datum.') + '</p></button>' +
     '<button class="weg" data-act="week-weg" aria-label="Weekblik wegtikken">×</button></section>';
 }
@@ -2987,14 +3011,14 @@ function ebAvond(ctx, t){
       (f && !a ? ' <span class="m">· ook gefilmd?</span>' : '') + '</span><span class="t">' + esc(doeKort(r.s.text)) + '</span></span></button>';
   }).join('');
   const morgen = maakPlan(volgendWerkmoment());
-  return '<section class="eb-avond"><h2>Hoe was <em>je dag?</em></h2><p class="sub">Tik aan wat lukte. Het staat meteen in je checklist.</p>' +
+  return '<section class="eb-avond"><h2>Hoe was <em>je dag?</em></h2><p class="sub">' + (function(){ const n = vandaagAf(), z = n ? SPAAN.avond(n, minutenVandaag()) + ' ' : ''; return esc(z) + 'Tik aan wat lukte. Het staat meteen in je checklist.'; })() + '</p>' +
     (lijst || '<p class="niets">Vandaag stond er niets klaar.</p>') +
     (morgen.hoofd ? '<p class="eb-morgen"><small>' + eerstLabel() + '</small>' + stip(morgen.hoofd.o) + ' ' + esc(doeKort(morgen.hoofd.s.text)) + '</p>' : '') + '</section>';
 }
 function htmlNu(){
   const plan = maakPlan(), ctx = plan.ctx, t = nu(), stand = nuStand();
   const c = contentStand(), v = voorJou();
-  let h = '<div class="nu-blad eb-nu" data-stand="' + stand + '">' + ebKop(ctx, stand);
+  let h = '<div class="nu-blad eb-nu" data-stand="' + stand + '">' + ebKop(ctx, stand) + (ebGroot() || ebMijlpaal());
   if (stand === 'maandag') h += ebWeekblik();
   h += '<div class="eb-fret"></div>';
   if (stand === 'nacht') {
@@ -3010,7 +3034,7 @@ function htmlNu(){
     if (plan.hoofd) h += ebEerst(plan.hoofd, hg, ctx, t);
     else h += '<div class="leeg eb-leeg"><strong>' + (plan.kandidaten.length ? 'Nu past er niets meer in.' : plan.wachten.length ? 'Alles wacht even.' : 'De bank is leeg.') + '</strong>' +
       (plan.kandidaten.length ? 'Wat klaarstaat, duurt langer dan de tijd die er nog is. Dat is goed zo.' : plan.wachten.length ? 'De wachttijden geven straks weer ruimte.' : 'Start een build of een klus.') + '</div>';
-    h += '<div class="eb-fret"></div>' + ebPost(c, stand);
+    h += ebGedaan(stand) + '<div class="eb-fret"></div>' + ebPost(c, stand);
     const weekblik = h.indexOf('eb-week') >= 0;
     if (weekblik) h += ebKlussen(v);
     const rest = g.filter(function(x){ return x !== hg; }), toon = rest.slice(0, 2);
@@ -4244,6 +4268,149 @@ async function voegFotosToe(files){
    11. ACTIES
    ============================================================ */
 function deelVan(x){ return x.s.mal ? 'werkplaats' : x.k === 'b' ? 'builds' : 'service'; }
+/* ============================================================
+   FEEDBACK (Tom 13/12/2026): een menselijke nudge bij afvinken, in verhouding.
+   Stap = korte zin · fase af of iets vrijgekomen = wat er nu kan · build af = kaart op Nu.
+   Zinnen beweren nooit iets wat de app niet weet (geen "strak", "precies"). Toon per toestel.
+   ============================================================ */
+/* Eén stem: Spaan. Tom 13/12: geen tonen kiezen, niets cheesy of overdreven, niets verzonnen;
+   een kleine schouderklop waar die op zijn plaats is. Gewone stap: meestal gewoon "Klaar." */
+const SPAAN = {
+  stap: ['Mooi.', 'Weer een stap verder.', 'Die staat.', 'Goed gedaan.', 'Eén minder.', 'Stap voor stap.'],
+  fase: 'Mooi werk.',
+  af: 'Proficiat.',
+  avond: function(n, min){ return 'Vandaag ' + aantalTekst(n, 'stap', 'stappen') + (min >= 60 ? ', ± ' + duurTekst(min) + ' werk' : '') + '.' + (n >= 3 || min >= 180 ? ' Goed gewerkt.' : ''); }
+};
+let laatsteZin = '';
+function kiesZin(lijst){
+  const keus = lijst.filter(function(z){ return z !== laatsteZin; });
+  const z = keus[Math.floor(Math.random() * keus.length)] || lijst[0];
+  laatsteZin = z; return z;
+}
+/* Gewone stap: eerste van de dag, een rond aantal (5, 10…) of af en toe (1 op 3) een korte zin. */
+function stapZin(){
+  const n = vandaagAf();
+  if (n === 1) return 'Eerste van vandaag. Goed begonnen.';
+  if (n >= 5 && n % 5 === 0) return 'Al ' + n + ' vandaag.';
+  return Math.random() < 0.34 ? kiesZin(SPAAN.stap) : 'Klaar.';
+}
+/* Klussen en klanten (Niet vergeten, Spaan wacht op Tom): korte reactie bij afvinken, nooit bij terugzetten. */
+const LIJST_ZIN = ['Weer iets van je lijst.', 'Geregeld.', 'Eén zorg minder.', 'Mooi, dat is geregeld.'];
+function lijstZin(teLaat){
+  const dringt = (state.feeds.nv || []).filter(function(y){ return !y.gedaan && y.datum && y.datum <= dagStr(); }).length;
+  if (teLaat) return 'Die stond al even. Goed dat ze weg is.' + (dringt ? '' : ' Niets meer dat dringt.');
+  return kiesZin(LIJST_ZIN) + (dringt ? '' : ' Niets meer dat dringt.');
+}
+/* Mijlpaalstappen uit de standaard checklist. Enkel de eerste keer per build (bv. hals- of bodyblank: wie eerst komt). */
+const MIJLPAAL_STAP = [
+  [/^(Halsblank|Bodyblank\(s\)) uitgezaagd/, 'Het hout is aangesneden.'],
+  [/^Body vorm uitgezaagd/, 'De vorm staat.'],
+  [/^Frets geplaatst/, 'De frets zitten erin.'],
+  [/^Neck vastgezet/, 'Hals en body zijn één.'],
+  [/^Eerste besnaring/, 'Eerste snaren erop.'],
+  [/^Geluidsdemo opgenomen/, 'Ze is te horen.'],
+  [/^Te koop gezet/, 'Ze staat te koop.'],
+  [/^Overdracht aan de klant/, 'Ze is bij haar speler.'],
+  [/^Verkocht/, 'Verkocht.']
+];
+function mijlpaalStap(b, s){
+  const m = MIJLPAAL_STAP.find(function(x){ return x[0].test(s.text || ''); }); if (!m) return '';
+  const al = b.checklist.some(function(p){ return p.steps.some(function(y){ return y !== s && y.checked && m[0].test(y.text || ''); }); });
+  return al ? '' : m[1];
+}
+/* Geschatte werkduur van wat vandaag afging (zelfde schatting als Nu). */
+function minutenVandaag(){
+  const v = dagStr(); let min = 0;
+  state.builds.forEach(function(b){ b.checklist.forEach(function(p){ p.steps.forEach(function(s){ if (s.checked && s.date === v) min += stapInfo(s).duur; }); }); });
+  state.jobs.forEach(function(j){ j.checklist.forEach(function(s){ if (s.checked && s.date === v) min += stapInfo(s).duur; }); });
+  (state.mallen || []).forEach(function(m){ if (m.stand !== 'te_printen' && m.geprintDatum === v) min += 15; });
+  return min;
+}
+/* Cijfermijlpalen: een rond getal gehaald (uit cijfers.csv of de eigen vinkjes). Drie dagen zichtbaar op Nu. */
+const DREMPELS = {
+  insta_volgers: { d:[100,150,200,250,300,400,500,750,1000,1500,2000,3000,5000,10000], naam:'volgers op Instagram' },
+  yt_abonnees: { d:[10,25,50,100,250,500,1000,2500,5000], naam:'abonnees op YouTube' },
+  aanvragen_social_totaal: { d:[1,5,10,25,50,100], naam:'aanvragen via je socials' }
+};
+function cijferMijlpalen(){
+  const uit = [], rijen = leesCijfers();
+  Object.keys(DREMPELS).forEach(function(k){
+    const r = reeks(rijen, k);
+    for (let i = 1; i < r.length; i++) DREMPELS[k].d.forEach(function(d){
+      if (r[i - 1].v < d && r[i].v >= d) uit.push({ id: k + d, dag: r[i].d, kop: d + ' ' + DREMPELS[k].naam + '.',
+        sub: (d === 1 ? 'De eerste.' : 'Van ' + r[0].v + ' op ' + fmtDatum(r[0].d) + ' naar ' + r[i].v + ' nu.') });
+    });
+  });
+  const alle = afgevinkt().sort(function(a, b){ return a.ms - b.ms; });
+  [100,250,500,750,1000,1500,2000,3000].forEach(function(d){
+    if (alle.length >= d) uit.push({ id: 'stappen' + d, dag: dagStr(new Date(alle[d - 1].ms)), kop: d + ' stappen afgevinkt.', sub: 'In de Werkplaats, sinds ' + fmtDatum(dagStr(new Date(alle[0].ms))) + '.' });
+  });
+  const vandaag = Date.parse(dagStr() + 'T12:00:00');
+  return uit.filter(function(x){ const n = Math.round((vandaag - Date.parse(x.dag + 'T12:00:00')) / DAG); return n >= 0 && n <= 3; })
+    .sort(function(a, b){ return b.dag.localeCompare(a.dag); });
+}
+/* Wat een vinkje vrijmaakt in een andere fase (bv. hals vast → pickupholtes; fase af → volgende fase). */
+function vrijgekomen(b, voor, ph){
+  try {
+    return lijnenVan(b, nu()).filter(function(l){ return voor.indexOf(l.s.id) < 0 && l.ph && ph && l.ph.phase !== ph.phase; })
+      .map(function(l){ return doeKort(l.s.text); });
+  } catch (e) { return []; }
+}
+function faseAf(ph){
+  if (!ph || !ph.steps || !ph.steps.length) return false;
+  return ph.steps.filter(function(s){ return !/indien/i.test(s.text); }).every(function(s){ return s.checked; });
+}
+function vandaagAf(){
+  const v = dagStr(); let n = 0;
+  state.builds.forEach(function(b){ b.checklist.forEach(function(p){ p.steps.forEach(function(s){ if (s.checked && s.date === v) n++; }); }); });
+  state.jobs.forEach(function(j){ j.checklist.forEach(function(s){ if (s.checked && s.date === v) n++; }); });
+  return n;
+}
+/* Eén zachte regel onder het eerste werk: vandaag, deze week, gepost. Enkel als er iets is. */
+function ebGedaan(stand){
+  const v = dagStr(), wk = startVanWeek(nu());
+  const vandaag = vandaagAf();
+  const week = afgevinkt().filter(function(x){ return x.ms >= wk; }).length;
+  const posts = (state.feeds.posts && state.feeds.posts.posts) || [];
+  const gepost = posts.filter(function(p){ const s = postStempels(p)[0]; return s && Date.parse(s) >= wk; }).length;
+  const delen = [];
+  const min = minutenVandaag();
+  if (vandaag) delen.push('<b>Vandaag ' + aantalTekst(vandaag, 'stap', 'stappen') + ' af</b>' + (min >= 30 ? ', ± ' + duurTekst(min) + ' werk' : ''));
+  if (stand !== 'maandag' && week > vandaag) delen.push((delen.length ? 'deze week ' : 'Deze week ') + week);
+  if (stand !== 'maandag' && gepost) delen.push(aantalTekst(gepost, 'post', 'posts') + ' gepost');
+  if (!delen.length) return '';
+  return '<p class="eb-gedaan"><span class="zegel-k" aria-hidden="true">✓</span><span>' + delen.join(' · ') + '</span></p>';
+}
+/* Groot: een build of klus die vandaag af kwam, krijgt de rest van de dag een kaart bovenaan Nu. */
+function ebMijlpaal(){
+  let weg = {}; try { weg = JSON.parse(sessionStorage.getItem('gr-weg') || '{}'); } catch (e) {}
+  let m = null; try { m = cijferMijlpalen().find(function(x){ return !weg[x.id]; }); } catch (e) {}
+  if (!m) return '';
+  return '<section class="eb-groot" style="--b:var(--brass)"><button class="weg" data-act="groot-weg" data-id="' + esc(m.id) + '" aria-label="Wegtikken">×</button>' +
+    '<p class="sig">Mijlpaal · ' + esc(fmtDatum(m.dag)) + '</p><h2>' + esc(m.kop) + '</h2><p class="sub">' + esc(m.sub) + ' Proficiat.</p></section>';
+}
+function ebGroot(){
+  const v = dagStr(), uit = [];
+  let weg = {}; try { weg = JSON.parse(sessionStorage.getItem('gr-weg') || '{}'); } catch (e) {}
+  state.builds.forEach(function(b){
+    const vg = bouwVoortgang(b);
+    const af = (b.status === 'completed' && b.completedDate === v) || (b.status === 'in_progress' && vg.total && vg.done === vg.total && dagStr(new Date(laatstGewerkt(b))) === v);
+    if (af && !weg[b.id + v]) uit.push({ o: b, n: vg.total, sinds: b.startDate });
+  });
+  state.jobs.forEach(function(j){
+    const lw = laatstGewerkt(j);
+    if ((j.status === 'klaar' || j.status === 'opgehaald') && lw && dagStr(new Date(lw)) === v && !weg[j.id + v]) uit.push({ o: j, n: j.checklist.length, sinds: null });
+  });
+  return uit.slice(0, 1).map(function(x){
+    const f = x.o.photos || [], eerste = f[0], laatste = f[f.length - 1];
+    const fotos = (eerste ? '<img alt="" src="' + esc(fotoUrl(eerste)) + '">' : '') + (laatste && laatste !== eerste ? '<img alt="" src="' + esc(fotoUrl(laatste)) + '">' : '');
+    const regel = SPAAN.af;
+    return '<section class="eb-groot" style="--b:' + beitsVan(x.o) + '"><button class="weg" data-act="groot-weg" data-id="' + esc(x.o.id + v) + '" aria-label="Wegtikken">×</button>' +
+      '<p class="sig">Afgewerkt</p><h2>' + esc(naamVan(x.o)) + ' is <em>af.</em></h2>' +
+      '<p class="sub">' + x.n + ' stappen' + (x.sinds ? ' sinds ' + esc(fmtDatum(x.sinds)) : '') + '.' + (regel ? ' ' + esc(regel) : '') + '</p>' +
+      (fotos ? '<div class="eb-groot-f">' + fotos + '</div>' : '') + '</section>';
+  }).join('');
+}
 function vink(id, viaNu){
   const x = maakIndex().stappen[id]; if (!x) return;
   const s = x.s;
@@ -4254,18 +4421,29 @@ function vink(id, viaNu){
     toonToast('Vinkje weg. De stap staat weer open.', {actie:'undo', label:'Ongedaan'});
     return;
   }
+  const minVoor = minutenVandaag();
+  const voor = x.k === 'b' ? lijnenVan(x.o, nu()).map(function(l){ return l.s.id; }) : null;
   s.checked = true; s.at = iso(nu()); s.date = dagStr(); raak(s);
   if (x.k === 'j' && x.o.status === 'ontvangen') { x.o.status = 'bezig'; raak(x.o); }
   bewaar(false, deelVan(x));
   const info = stapInfo(s);
-  let tekst = 'Klaar.';
-  if (info.rust) tekst += ' ' + capital(info.rustWoord) + ' rust nu ' + duurTekst(info.rust * 60) + ', tot ' + tijdOfDag(vinkMoment(s) + info.rust * UUR) + '.';
   const v = x.k === 'b' ? bouwVoortgang(x.o) : jobVoortgang(x.o);
-  if (v.done === v.total) tekst += x.k === 'b' ? ' Alle stappen van ' + naamVan(x.o) + ' zijn af.' : ' Klus af: zet hem op Klaar.';
+  const vrij = voor ? vrijgekomen(x.o, voor, x.ph) : [];
+  let tekst, groot = false;
+  if (v.done === v.total) { groot = true; tekst = x.k === 'b' ? 'Alle stappen van ' + naamVan(x.o) + ' zijn af.' + ' ' + SPAAN.af : 'Klus af: zet hem op Klaar.'; }
+  else if (s.mal) { tekst = s.mal.naam + ' is geprint.' + (vrij.length ? ' Nu kan: ' + vrij[0] + '.' : ' Klaar voor de werkbank.'); groot = !!vrij.length; }
+  else if (x.k === 'b' && mijlpaalStap(x.o, s)) { groot = true; tekst = 'Mijlpaal voor ' + kortNaam(x.o) + '. ' + mijlpaalStap(x.o, s) + (faseAf(x.ph) ? ' ' + x.ph.phase + ' is af.' : '') + (vrij.length ? ' Nu kan: ' + vrij[0] + '.' : ''); }
+  else if (x.k === 'b' && faseAf(x.ph)) { groot = true; tekst = x.ph.phase + ' is af. ' + SPAAN.fase + (vrij.length ? ' Nu kan: ' + vrij[0] + '.' : ''); }
+  else if (vrij.length) { groot = true; tekst = 'Nu kan ook: ' + vrij[0] + '.'; }
+  else {
+    const minNa = minutenVandaag(), grens = [240, 360].find(function(g){ return minVoor < g && minNa >= g; });
+    tekst = grens ? 'Al ± ' + duurTekst(minNa) + ' werk vandaag. Goed gewerkt.' : info.duur >= 90 ? 'Flink stuk werk. Mooi.' : stapZin();
+  }
+  if (info.rust) tekst += ' ' + capital(info.rustWoord) + ' rust nu ' + duurTekst(info.rust * 60) + ', tot ' + tijdOfDag(vinkMoment(s) + info.rust * UUR) + '.';
   sluitSheet();
   render();
-  if (s.photoPrompt && x.k === 'b') toonToast(tekst + ' Deze stap vraagt een foto.', {actie:'foto-na', id: id, label:'Foto', duur:8000});
-  else toonToast(tekst, {actie:'undo', label:'Ongedaan', duur:6200});
+  if (s.photoPrompt && x.k === 'b') toonToast(tekst + ' Deze stap vraagt een foto.', {actie:'foto-na', id: id, label:'Foto', duur:8000, zegel: groot ? 'groot' : 'stap'});
+  else toonToast(tekst, {actie:'undo', label:'Ongedaan', duur: groot ? 8000 : 6200, zegel: groot ? 'groot' : 'stap'});
   if (viaNu) setTimeout(function(){ const el = $('.stamp'); if (el) el.classList.add('do'); }, 70);
 }
 function ongedaan(){
@@ -4302,6 +4480,7 @@ async function spaanVink(k){
     if (aan) f.done.push({ text: k, at: iso(nu()) });
   };
   zet(!af); render(); if (ui.wb) renderWerkbank();
+  if (!af) toonToast(lijstZin(false), {zegel:'stap'});
   /* Met {stap:build/stap}: ook in de build afvinken. */
   const m = k.match(MERK);
   if (m && !af) {
@@ -4322,6 +4501,7 @@ async function nvVink(id){
   const x = state.feeds.nv.find(function(y){ return y.id === id; }); if (!x) return;
   const was = x.gedaan || null;
   x.gedaan = was ? null : dagStr(); render();
+  if (!was) toonToast(lijstZin(x.datum && x.datum < dagStr()), {zegel:'stap'});
   if (state.voorbeeld || !heeftToken()) { bewaar(true); return; }
   try {
     await pasBestandAan('sixto-private/contents/niet-vergeten.json', was ? 'Tom zet vinkje terug' : 'Tom vinkt af', function(d){
@@ -4450,6 +4630,7 @@ document.addEventListener('click', function(e){
     case 'undo': ongedaan(); break;
     case 'later': legLater(id); break;
     case 'later-terug': if (ui.laatstLater) ui.laatstLater.split(';').forEach(function(x){ delete state.instellingen.uitgesteld[x]; }); ui.laatstLater = null; bewaar(true); verbergToast(); render(); break;
+    case 'groot-weg': { let w = {}; try { w = JSON.parse(sessionStorage.getItem('gr-weg') || '{}'); } catch (e) {} w[id] = 1; try { sessionStorage.setItem('gr-weg', JSON.stringify(w)); } catch (e) {} render(); break; }
     case 'clear-snooze': state.instellingen.uitgesteld = {}; bewaar(true); render(); toonToast('Alle voorstellen staan weer open.'); break;
     case 'werkbank': openWerkbank(id); break;
     case 'spring': { const doel = document.getElementById(k.dataset.doel); if (doel) doel.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
@@ -4501,7 +4682,7 @@ document.addEventListener('click', function(e){
     case 'mat-volgende': { const m = state.materiaal.find(function(y){ return y.id === id; }); const v = { droogt:'klaar', te_bestellen:'besteld', besteld:'binnen' }[m.status]; if (!v) return;
       m.status = v; m.sinds = iso(nu()); raak(m); bewaar(false, 'werkplaats'); render(); break; }
     case 'mat-weg': { const m = state.materiaal.find(function(y){ return y.id === id; }); if (!window.confirm(m.naam + ' verwijderen?')) return; verwijderMerk(id); state.materiaal = state.materiaal.filter(function(y){ return y !== m; }); bewaar(false, 'werkplaats'); render(); break; }
-    case 'mal-geprint': { const m = state.mallen.find(function(y){ return y.id === id; }); if (m.buildId && getBuild(m.buildId)) { vink(id); break; } m.stand = 'klaar'; raak(m); bewaar(false, 'werkplaats'); render(); toonToast(m.naam + ' is geprint.'); break; }
+    case 'mal-geprint': { const m = state.mallen.find(function(y){ return y.id === id; }); if (m.buildId && getBuild(m.buildId)) { vink(id); break; } m.stand = 'klaar'; m.geprintDatum = dagStr(); raak(m); bewaar(false, 'werkplaats'); render(); toonToast(m.naam + ' is geprint. Klaar voor de werkbank.', {zegel:'stap'}); break; }
     case 'mal-weg': { const m = state.mallen.find(function(y){ return y.id === id; }); if (!window.confirm(m.naam + ' verwijderen?')) return; verwijderMerk(id); state.mallen = state.mallen.filter(function(y){ return y !== m; }); bewaar(false, 'werkplaats'); render(); break; }
     case 'tpl-weg': {
       if (k.dataset.k === 'b') { state.template[+k.dataset.pi].steps.splice(+k.dataset.si, 1); state.templateGewijzigd = iso(nu()); bewaar(false, 'builds'); }
