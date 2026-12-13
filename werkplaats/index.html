@@ -1445,6 +1445,21 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-
 .eb-gedaan{margin:10px 2px 2px;font-size:13.5px;color:var(--dim);display:flex;align-items:center;gap:8px}
 .eb-gedaan b{color:var(--ink);font-weight:650}
 .eb-gedaan .zegel-k{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--brass);color:var(--brass);font-size:10px;font-weight:800}
+/* Feedback van Spaan (14/12/2026) */
+.fb-kaart{position:relative;margin:8px 0;padding:12px 14px 10px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);border-left:3px solid var(--fb)}
+.fb-kaart[data-soort="pluim"]{--fb:#93D9B0}.fb-kaart[data-soort="eerlijk"]{--fb:var(--brass)}.fb-kaart[data-soort="idee"]{--fb:#9DB8E8}.fb-kaart[data-soort="vraag"]{--fb:#D9C7F2}
+.fb-kop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fb)}
+.fb-kop small{letter-spacing:.02em;text-transform:none;color:var(--faint);font-size:12px}
+.fb-tekst{margin:0;font-family:var(--serif);font-size:17px;line-height:1.35;color:var(--ink)}
+.fb-kaart details{margin-top:6px}.fb-kaart details summary{font-size:13px;color:var(--faint);min-height:32px;display:flex;align-items:center;cursor:pointer}
+.fb-kaart details p{margin:2px 0 4px;font-size:14px;color:var(--dim);line-height:1.45}
+.fb-knoppen{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fb-knoppen{flex-wrap:nowrap;align-items:center}.fb-knoppen .btn-mini{min-height:40px;padding:0 11px;font-size:14px;white-space:nowrap}.fb-knoppen .fb-meer{margin-left:auto;font-size:14px;color:var(--faint);min-height:40px;padding:0 4px;white-space:nowrap}.fb-knoppen .btn-mini.aan{border-color:var(--fb);color:var(--ink)}
+.fb-antw{margin:8px 0 0;font-size:14px;color:var(--dim)}.fb-antw b{color:var(--ink);font-weight:650}
+.fb-veld{display:flex;gap:6px;margin-top:8px}.fb-veld input{flex:1;min-width:0;min-height:42px}
+.fb-niets{margin:6px 2px;font-size:14px;color:var(--faint)}
+.fb-uitleg{font-size:14px;color:var(--dim);margin:4px 0 12px;line-height:1.45}
+.fb-tussen{margin:18px 0 4px;font:650 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .eb-groot{position:relative;margin:12px 0 6px;padding:16px 16px 14px;border-radius:14px;border:1px solid var(--line-2);border-left:4px solid var(--b);background:var(--bg-2)}
 .eb-groot .sig{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:0 0 4px}
 .eb-groot h2{font-family:var(--serif);font-size:24px;margin:0;color:var(--ink)}
@@ -3044,7 +3059,7 @@ function htmlNu(){
       (plan.opzij ? '<p class="opzij">' + aantalTekst(plan.opzij, 'stap staat', 'stappen staan') + ' even opzij. <button data-act="clear-snooze">Toon opnieuw</button></p>' : '');
   }
   if (h.indexOf('id="nu-regelen"') < 0) h += ebKlussen(v);
-  h += htmlStand() + htmlVanSpaan(stand === 'maandag') + ebWegRij() + '</div>';
+  h += ebFeedback() + htmlStand() + htmlVanSpaan(stand === 'maandag') + ebWegRij() + '</div>';
   return h;
 }
 /* Sheets van Nu: een samengezette klus, wat er ook nog kan, en de termijnen voor later. */
@@ -3947,6 +3962,7 @@ function renderSheet(){
   else if (n === 'groep') html = sheetGroep(id);
   else if (n === 'ook') html = sheetOok();
   else if (n === 'later') html = sheetLater();
+  else if (n === 'feedback') html = sheetFeedback(id);
   body.innerHTML = html + '<button class="btn btn-ghost btn-full close-sheet" data-act="close-sheet">Sluit</button>';
 }
 function openSheet(naam, id){
@@ -4273,8 +4289,9 @@ function deelVan(x){ return x.s.mal ? 'werkplaats' : x.k === 'b' ? 'builds' : 's
    Stap = korte zin · fase af of iets vrijgekomen = wat er nu kan · build af = kaart op Nu.
    Zinnen beweren nooit iets wat de app niet weet (geen "strak", "precies"). Toon per toestel.
    ============================================================ */
-/* Eén stem: Spaan. Tom 13/12: geen tonen kiezen, niets cheesy of overdreven, niets verzonnen;
-   een kleine schouderklop waar die op zijn plaats is. Gewone stap: meestal gewoon "Klaar." */
+/* Eén stem: Spaan. Tom 13/12: geen tonen kiezen, niets cheesy of overdreven, niets verzonnen.
+   Tom 14/12: dit heet feedback (geen schouderklopje): de korte reactie bij afvinken is het kleinste deel;
+   Spaans eigen forum staat in FEEDBACK VAN SPAAN hieronder. Gewone stap: meestal gewoon "Klaar." */
 const SPAAN = {
   stap: ['Mooi.', 'Weer een stap verder.', 'Die staat.', 'Goed gedaan.', 'Eén minder.', 'Stap voor stap.'],
   fase: 'Mooi werk.',
@@ -4410,6 +4427,137 @@ function ebGroot(){
       '<p class="sub">' + x.n + ' stappen' + (x.sinds ? ' sinds ' + esc(fmtDatum(x.sinds)) : '') + '.' + (regel ? ' ' + esc(regel) : '') + '</p>' +
       (fotos ? '<div class="eb-groot-f">' + fotos + '</div>' : '') + '</section>';
   }).join('');
+}
+/* ============================================================
+   FEEDBACK VAN SPAAN (Tom 14/12/2026): niet enkel een schouderklop, maar Spaans eigen forum.
+   Twee bronnen: wat Spaan schrijft (sixto-private/feedback.json, via feedback_zet.py) en wat de app
+   zelf ziet in de vinkjes (enkel feiten). Tom reageert (Klopt / Niet mee eens / Later, of een antwoord):
+   sixto-private/requests/feedback.json; Spaan leest dat bij de volgende status.
+   Delen > Koers blijft het forum over de cijfers; dit is het algemene.
+   ============================================================ */
+const FB_SOORT = { pluim: 'Goed bezig', eerlijk: 'Eerlijk gezegd', idee: 'Idee', vraag: 'Vraag' };
+const FB_KEUZE = { klopt: 'Klopt', niet: 'Niet eens', later: 'Later' };
+const fb = { data: null, reacties: {}, at: 0, bezig: false };
+try { fb.reacties = JSON.parse(localStorage.getItem('fb-reacties') || '{}') || {}; } catch (e) {}
+function fbBewaarLokaal(){ try { localStorage.setItem('fb-reacties', JSON.stringify(fb.reacties)); } catch (e) {} }
+async function haalFeedback(){
+  if (fb.bezig || !heeftToken() || state.voorbeeld) return;
+  fb.bezig = true;
+  try {
+    const r = await gh('sixto-private/contents/feedback.json?ref=main', { raw: true });
+    if (r.ok) { try { fb.data = JSON.parse(await r.text()); } catch (e) {} }
+    const b = await gh('sixto-private/contents/requests/feedback.json?ref=main', { raw: true });
+    if (b.ok) { try { const j = JSON.parse(await b.text()); if (j && j.reacties && typeof j.reacties === 'object') { Object.assign(fb.reacties, j.reacties); fbBewaarLokaal(); } } catch (e) {} }
+  } catch (e) {}
+  fb.at = nu(); fb.bezig = false;
+  if (ui.view === 'nu' && !ui.wb) render();
+  if (ui.sheet && ui.sheet.naam === 'feedback') renderSheet();
+}
+/* Wat de app zelf ziet. Enkel feiten uit de vinkjes; een regel met te weinig data zwijgt. */
+function fbAuto(){
+  const uit = [], v = dagStr(), t = nu();
+  try {
+    /* 1. Bijna af, maar stil: wat ver staat en al twee weken niets kreeg. */
+    const stil = state.builds.filter(function(b){ return b.status === 'in_progress'; }).map(function(b){
+      const vg = bouwVoortgang(b), lw = laatstGewerkt(b);
+      return { b: b, vg: vg, lw: lw, dagen: lw ? Math.floor((t - lw) / DAG) : 0 };
+    }).filter(function(x){ return x.vg.total && x.vg.done / x.vg.total >= 0.7 && x.vg.done < x.vg.total && x.lw && x.dagen >= 14; })
+      .sort(function(a, b){ return (b.vg.done / b.vg.total) - (a.vg.done / a.vg.total); });
+    if (stil.length) {
+      const x = stil[0], rest = stil.slice(1);
+      uit.push({ id: 'auto:stil:' + x.b.id + ':' + dagStr(new Date(x.lw)), soort: 'eerlijk', zekerheid: 'feit', datum: v, auto: true,
+        tekst: kortNaam(x.b) + ' staat op ' + x.vg.done + ' van ' + x.vg.total + ' stappen en kreeg sinds ' + dagKort(dagStr(new Date(x.lw))) + ' geen vinkje meer.',
+        waarom: 'Wat bijna af is, vraagt het minst om af te maken en komt het eerst bij een speler.' +
+          (rest.length ? ' Ook zo: ' + rest.map(function(y){ return kortNaam(y.b) + ' (' + y.vg.done + '/' + y.vg.total + ', ' + y.dagen + ' dagen)'; }).join(', ') + '.' : '') });
+    }
+    /* 2. Fasen die deze week rond kwamen. */
+    const wk = startVanWeek(t), fasen = [];
+    state.builds.forEach(function(b){ b.checklist.forEach(function(ph){
+      if (!faseAf(ph)) return;
+      const laatst = Math.max.apply(null, ph.steps.filter(function(s){ return s.checked; }).map(vinkMoment).concat([0]));
+      if (laatst >= wk) fasen.push(kortNaam(b) + ' · ' + ph.phase);
+    }); });
+    if (fasen.length >= 2) uit.push({ id: 'auto:fasen:' + dagStr(new Date(wk)) + ':' + fasen.length, soort: 'pluim', zekerheid: 'feit', datum: v, auto: true,
+      tekst: 'Deze week ' + fasen.length + ' fasen helemaal rond.', waarom: fasen.join(' · ') + '.' });
+    /* 3. Deze week duidelijk meer dan gewoonlijk (mediaan van de vier vorige weken met werk). */
+    const per = {};
+    afgevinkt().forEach(function(x){ const w = startVanWeek(x.ms); per[w] = (per[w] || 0) + 1; });
+    const vorige = [1, 2, 3, 4].map(function(i){ return per[wk - i * 7 * DAG] || 0; }).filter(function(n){ return n > 0; }).sort(function(a, b){ return a - b; });
+    const deze = per[wk] || 0;
+    if (vorige.length >= 3) {
+      const med = vorige[Math.floor(vorige.length / 2)];
+      if (deze >= 5 && deze >= med * 1.3 && !fasen.length) uit.push({ id: 'auto:week:' + dagStr(new Date(wk)), soort: 'pluim', zekerheid: 'feit', datum: v, auto: true,
+        tekst: 'Deze week al ' + deze + ' stappen, meer dan in een gewone week (± ' + med + ').', waarom: 'Vergeleken met de vier weken ervoor waarin je werkte.' });
+    }
+    /* 4. Laat op de avond nog afgevinkt (enkel met een echt tijdstip). */
+    const laat = {};
+    afgevinkt().forEach(function(x){ if (!x.s.at || t - x.ms > 7 * DAG) return; const u = new Date(x.ms).getHours(); if (u >= 23 || u < 5) laat[dagStr(new Date(x.ms - 5 * UUR))] = 1; });
+    const nl = Object.keys(laat).length;
+    if (nl >= 2) uit.push({ id: 'auto:laat:' + Object.keys(laat).sort().pop(), soort: 'eerlijk', zekerheid: 'feit', datum: v, auto: true,
+      tekst: 'De voorbije week vinkte je op ' + nl + ' avonden na elf uur nog iets af.',
+      waarom: 'Misschien enkel inhalen. Werkte je toen nog: zacht plannen mag ook ’s avonds, de wachttijden lopen gewoon door.' });
+  } catch (e) {}
+  return uit;
+}
+function fbAlle(){
+  const eigen = ((fb.data && fb.data.notities) || []).filter(function(n){ return n && n.id && n.tekst && FB_SOORT[n.soort]; })
+    .slice().sort(function(a, b){ return String(b.datum).localeCompare(String(a.datum)) || String(a.id).localeCompare(String(b.id)); });
+  return eigen.concat(fbAuto());
+}
+function fbNieuw(){ return fbAlle().filter(function(n){ return !fb.reacties[n.id]; }); }
+function fbKaart(n, volledig){
+  const r = fb.reacties[n.id], id = esc(n.id);
+  const knop = function(k){ return '<button class="btn-mini' + (r && r.keuze === k ? ' aan' : '') + '" data-act="fb-reageer" data-id="' + id + '" data-k="' + k + '">' + FB_KEUZE[k] + '</button>'; };
+  return '<article class="fb-kaart" data-soort="' + esc(n.soort) + '"><p class="fb-kop">' + esc(FB_SOORT[n.soort]) +
+    '<small>' + (n.auto ? 'de app ziet' : esc(dagKort(n.datum))) + (n.zekerheid && n.zekerheid !== 'feit' ? ' · ' + esc(n.zekerheid) : '') + '</small></p>' +
+    '<p class="fb-tekst">' + esc(n.tekst) + '</p>' +
+    (n.waarom ? '<details data-onthoud="fb:' + id + '"' + (ui.open['fb:' + n.id] ? ' open' : '') + '><summary>Waarom</summary><p>' + esc(n.waarom) + '</p></details>' : '') +
+    (r && r.tekst ? '<p class="fb-antw"><b>Jij:</b> ' + esc(r.tekst) + '</p>' : '') +
+    '<div class="fb-knoppen">' + knop('klopt') + knop('niet') + knop('later') +
+    (volledig ? '' : '<button class="fb-meer" data-act="open-sheet" data-sheet="feedback" data-id="' + id + '">Antwoord ›</button>') + '</div>' +
+    (volledig ? '<div class="fb-veld"><input id="fb-in-' + id + '" maxlength="300" placeholder="' + (n.soort === 'vraag' ? 'Je antwoord' : 'Iets terugzeggen (mag kort)') + '" aria-label="Antwoord aan Spaan"><button class="btn-mini" data-act="fb-antwoord" data-id="' + id + '">Stuur</button></div>' : '') +
+    '</article>';
+}
+/* Op Nu: hoogstens twee (eerst wat Spaan schreef, dan wat de app ziet). Na een reactie verhuist het naar Eerder. */
+function ebFeedback(){
+  if ((!fb.at || nu() - fb.at > 10 * 60000) && heeftToken() && !state.voorbeeld) haalFeedback();
+  const alle = fbAlle(), nieuw = alle.filter(function(n){ return !fb.reacties[n.id]; });
+  const toon = nieuw.filter(function(n){ return !n.auto; }).slice(0, 1).concat(nieuw.filter(function(n){ return n.auto; }).slice(0, 1));
+  const extra = alle.length ? '<button class="extra" data-act="open-sheet" data-sheet="feedback">' + (nieuw.length > toon.length ? 'nog <b>' + (nieuw.length - toon.length) + '</b>' : 'alles') + ' ›</button>' : '';
+  return ebSectie('Feedback van Spaan', extra, 'nu-feedback') +
+    (toon.length ? toon.map(function(n){ return fbKaart(n, false); }).join('') : '<p class="fb-niets">Niets nieuws van mij.' + (alle.length ? ' Eerdere feedback zit achter ‘alles’.' : '') + '</p>');
+}
+function sheetFeedback(focus){
+  if ((!fb.at || nu() - fb.at > 10 * 60000) && heeftToken() && !state.voorbeeld) haalFeedback();
+  const alle = fbAlle(), nieuw = alle.filter(function(n){ return !fb.reacties[n.id]; }), eerder = alle.filter(function(n){ return fb.reacties[n.id]; });
+  if (focus) { const i = nieuw.findIndex(function(n){ return n.id === focus; }); if (i > 0) nieuw.unshift(nieuw.splice(i, 1)[0]); }
+  return '<p class="eyebrow">Werkplaats</p><h2 id="sheet-title">Feedback van Spaan</h2>' +
+    '<p class="fb-uitleg">Mijn plek om te zeggen wat ik zie: wat goed gaat, wat eerlijk gezegd beter kan, ideeën en vragen. Jij reageert, ik lees het bij de volgende status. Over de cijfers van je posts praat ik in Delen › Koers.</p>' +
+    (nieuw.length ? nieuw.map(function(n){ return fbKaart(n, true); }).join('') : '<p class="fb-niets">Alles gelezen. Ik schrijf hier als ik iets zie dat de moeite is.</p>') +
+    (eerder.length ? '<p class="fb-tussen">Eerder</p>' + eerder.sort(function(a, b){ return String((fb.reacties[b.id] || {}).tijd).localeCompare(String((fb.reacties[a.id] || {}).tijd)); }).slice(0, 20).map(function(n){ return fbKaart(n, true); }).join('') : '');
+}
+async function fbReageer(id, keuze, tekst){
+  const oud = fb.reacties[id] || null;
+  const zelfde = oud && oud.keuze === keuze && tekst === undefined;
+  const n = fbAlle().find(function(x){ return x.id === id; });
+  const nieuw = zelfde ? null : { keuze: keuze || (oud && oud.keuze) || 'antwoord', tekst: tekst !== undefined ? tekst : (oud && oud.tekst) || '', tijd: iso(nu()),
+    soort: n ? n.soort : '', samenvatting: n ? String(n.tekst).slice(0, 140) : '' };
+  if (nieuw) fb.reacties[id] = nieuw; else delete fb.reacties[id];
+  fbBewaarLokaal(); render(); if (ui.sheet && ui.sheet.naam === 'feedback') renderSheet();
+  const melding = !nieuw ? 'Teruggezet.' : tekst ? 'Doorgegeven. Spaan leest het bij de volgende status.' : keuze === 'niet' ? 'Genoteerd. Zeg gerust waarom, dan leer ik bij.' : keuze === 'later' ? 'Genoteerd: later.' : 'Genoteerd.';
+  if (state.voorbeeld || !heeftToken()) { toonToast(melding + (state.voorbeeld ? ' (voorbeelddata: niets verstuurd)' : '')); return; }
+  try {
+    await pasBestandAan('sixto-private/contents/requests/feedback.json', nieuw ? 'Tom reageert op feedback' : 'Tom zet een reactie terug', function(d){
+      if (!d.reacties || typeof d.reacties !== 'object') d.reacties = {};
+      if (nieuw) d.reacties[id] = nieuw; else delete d.reacties[id];
+      return d;
+    }, { reacties: {} });
+    toonToast(melding);
+  } catch (e) {
+    if (oud) fb.reacties[id] = oud; else delete fb.reacties[id];
+    fbBewaarLokaal(); render(); if (ui.sheet && ui.sheet.naam === 'feedback') renderSheet();
+    toonToast('Reactie niet bewaard. Offline?', {fout:true});
+  }
 }
 function vink(id, viaNu){
   const x = maakIndex().stappen[id]; if (!x) return;
@@ -4679,6 +4827,8 @@ document.addEventListener('click', function(e){
     case 'spaan-vink': spaanVink(k.dataset.k); break;
     case 'nv-vink': nvVink(id); break;
     case 'vraag-update': vraagUpdate(); break;
+    case 'fb-reageer': fbReageer(id, k.dataset.k); break;
+    case 'fb-antwoord': { const inp = document.getElementById('fb-in-' + id); const tk = inp ? inp.value.trim() : ''; if (!tk) { if (inp) inp.focus(); break; } fbReageer(id, null, tk); break; }
     case 'mat-volgende': { const m = state.materiaal.find(function(y){ return y.id === id; }); const v = { droogt:'klaar', te_bestellen:'besteld', besteld:'binnen' }[m.status]; if (!v) return;
       m.status = v; m.sinds = iso(nu()); raak(m); bewaar(false, 'werkplaats'); render(); break; }
     case 'mat-weg': { const m = state.materiaal.find(function(y){ return y.id === id; }); if (!window.confirm(m.naam + ' verwijderen?')) return; verwijderMerk(id); state.materiaal = state.materiaal.filter(function(y){ return y !== m; }); bewaar(false, 'werkplaats'); render(); break; }
