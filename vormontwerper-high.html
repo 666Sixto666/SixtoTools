@@ -150,6 +150,7 @@ details section{border-bottom:0;padding-top:4px}
   body.sheet #qdots{bottom:52px}
   #pillW{display:flex;gap:6px;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));white-space:nowrap}
   body.sheet #pillW{bottom:6px}
+  body.sheet #pill{display:none} /* Klaar in de kop van de onderlade sluit al; geen tweede knop over de tekening */
   #pill{position:relative;min-height:40px;min-width:56px;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.94);color:var(--muted);box-shadow:0 1px 6px rgba(0,0,0,.12)}
   #pillUse{min-height:40px;border-radius:20px;padding:0 14px}
   #pill.warn{color:var(--warn)}
@@ -319,6 +320,83 @@ button:active:not(:disabled){transform:scale(.97)}
 /* rechts- of linkshandig (14/11) */
 .handsec{padding-top:8px;padding-bottom:8px}.hand{display:flex;gap:6px}.hand.inst{margin-top:6px}.hand button{flex:1;min-height:40px;border-radius:20px}.hand button.on{background:var(--sel,#efe4f0);border-color:var(--accent2,#5e3f57);color:var(--accent2,#5e3f57);font-weight:600}
 #welcome .wacts button.on{background:var(--sel,#efe4f0);border-color:var(--accent2,#5e3f57);color:var(--accent2,#5e3f57);font-weight:600}
+
+/* ================= UX-ronde 13/12/2026: rustiger kijken, zekerder werken ================= */
+/* de pagina zelf scrolt of zoomt niet meer terwijl je aan de vorm werkt */
+html,body{overscroll-behavior:none}
+#cv{cursor:crosshair}
+body.dragging #cv{cursor:grabbing}
+/* snelle eigen tooltip op de werkbalk (enkel met een muis; op een vinger heb je die niet nodig) */
+@media (hover:hover) and (pointer:fine){
+  #tools .grp{overflow:visible}
+  #tools button[data-tip]{position:relative}
+  #tools button[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%) translateY(-2px);background:var(--ink);color:#f6eddf;font:500 12px/1.25 var(--sans);white-space:nowrap;padding:5px 9px;border-radius:7px;box-shadow:0 4px 14px rgba(30,20,10,.22);opacity:0;pointer-events:none;transition:opacity .12s ease .25s,transform .12s ease .25s;z-index:7}
+  #tools button[data-tip]:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+  #tools button[data-tip]:disabled::after{content:none}
+}
+/* met het toetsenbord zie je altijd waar je staat */
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,.opt:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+/* de onderlade op de telefoon: vaste kop met greep en Klaar, zodat je nooit vast zit */
+#sheetBar{display:none}
+@media (max-width:900px),(max-height:520px){
+  aside{flex-basis:50%!important}
+  body.sheet aside{flex-basis:50%!important}
+  #sheetBar{display:flex;position:sticky;top:0;z-index:6;align-items:center;gap:8px;padding:10px 12px 7px;background:rgba(255,253,249,.97);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(8px)}
+  #sheetBar b{flex:1;font-size:14px;letter-spacing:.02em}
+  #sheetBar button{min-height:36px;padding:0 12px;border-radius:18px;font-size:13px}
+  #sheetBar::before{content:"";position:absolute;top:3px;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:2px;background:#dbcebb}
+  #panel #stepNav{top:54px}
+  body.sheet #stageWarn{bottom:8px}
+  /* met een vinger zijn de invulvelden in de tabellen wat ruimer */
+  .tbl input,.tbl select{min-height:34px}
+}
+@media (pointer:coarse){.tbl input,.tbl select{min-height:38px}}
+/* het startscherm: drie grote, duidelijke eerste stappen */
+#welcome .wquick{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+#welcome .wquick button{min-height:52px;padding:0 18px;border-radius:26px;font-size:15.5px;flex:1 1 auto}
+#welcome .wquick button.primary{min-height:56px}
+@media (max-width:620px){#welcome .wquick{display:grid;grid-template-columns:1fr;gap:8px}#welcome .wquick button{width:100%}}
+/* helpvenster met de sneltoetsen */
+.helpgrid{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:13.5px;margin:8px 0 4px;align-items:baseline}
+.helpgrid kbd{font:600 12px/1.5 var(--sans);background:#f1e9dc;border:1px solid #dccfbd;border-bottom-width:2px;border-radius:6px;padding:0 6px;white-space:nowrap;color:var(--ink)}
+@media (max-width:640px){.helpgrid{grid-template-columns:auto 1fr;gap:8px 10px;font-size:13px}.helpgrid kbd{padding:0 4px}.helpgrid span:last-child{padding-bottom:2px}}
+/* de keuzelijst op de telefoon: een greep bovenaan, zodat je ziet dat je ze naar beneden kunt schuiven */
+#sheet.low .list{padding-top:8px;border-radius:18px 18px 12px 12px}
+#sheet.low .list::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:#ded2c0;margin:0 auto 8px}
+/* de zijkant scrolt met een dunne, warme balk in plaats van de standaardbalk van de browser */
+@media (hover:hover) and (pointer:fine){
+  aside{scrollbar-width:thin;scrollbar-color:#cdbfa9 transparent}
+  aside::-webkit-scrollbar{width:10px}
+  aside::-webkit-scrollbar-thumb{background:#d8cbb8;border-radius:6px;border:3px solid var(--panel)}
+  aside::-webkit-scrollbar-track{background:transparent}
+}
+/* ================= ronde 2 (13/12/2026): vaste groepen, tabs op de telefoon ================= */
+/* Elke groep is een kaart met een duidelijke kop. De volgorde en de namen staan in de JS
+   (GRP_ORDER, GRP_NAME); hier alleen hoe ze eruitzien. */
+aside>details.grp{overflow:hidden}
+@media (min-width:901px) and (max-width:1440px){#designSel,#designSel+.pick,.pick[data-for=designSel]{max-width:180px!important}} /* lange modelnamen duwen de werkbalk niet meer uit elkaar */
+aside>details.grp>summary{display:flex;align-items:baseline;gap:8px;padding:12px 14px;font-size:14.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+aside>details.grp>summary b{display:flex;align-items:center;font-weight:600;flex:none;white-space:nowrap}
+aside>details.grp>summary .gsub{flex:1 1 auto;min-width:0;margin-left:auto;text-align:right;font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside>details.grp[open]>summary{border-bottom:1px solid #f1e9dc}
+aside>details.grp>section{border-bottom:0;border-top:1px solid #f3ece1;padding:11px 14px}
+aside>details.grp>section:first-of-type{border-top:0}
+aside>details.grp>section h2{font-size:11.5px;letter-spacing:.07em;margin-bottom:6px}
+aside>details.grp>details{margin:0;border-top:1px solid #f3ece1;border-bottom:0;background:transparent}
+aside>details.grp>details>summary{padding:11px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8a7766}
+aside>details.grp>details#qBox{background:#fbf8f2}
+.gnote{display:none;margin:0;padding:9px 14px 0;font-size:12.5px;color:var(--muted)}
+#stepNav [data-grp-all]{margin-left:auto;flex:none;font-size:12px;color:var(--muted);border-style:dashed}
+@media (min-width:901px) and (min-height:521px){#stepNav{flex-wrap:wrap;overflow:visible}#stepNav button[data-gtab]{padding:5px 8px;font-size:12.5px;min-height:30px}#stepNav [data-grp-all]{flex:1 1 100%;margin-left:0;min-height:20px;padding:2px 2px 0;border:0;background:transparent;color:var(--muted);font-size:12px;text-align:left;text-decoration:underline;text-underline-offset:2px}}
+@media (max-width:900px),(max-height:520px){
+  aside>details.grp{display:none;margin:8px 8px 0}
+  aside>details.grp.tabon{display:block}
+  aside>details.grp>summary{display:none}
+  aside>details.grp>.gnote{display:block}
+  aside>details.grp>section{padding:10px 12px}
+  #stepNav [data-grp-all]{display:none}
+  #stepNav{flex-wrap:nowrap}
+}
 </style>
 </head>
 <body>
@@ -330,9 +408,9 @@ button:active:not(:disabled){transform:scale(.97)}
   <button data-act="sendNow" data-lv="l" class="primary" id="sendNowBtn">✉ Stuur naar Sixto</button>
   <button data-act="new" data-lv="n">Nieuw</button>
   <button data-act="dup">Dupliceer</button>
-  <select id="more" title="Meer"><option value="">Meer…</option><option value="rename">Hernoemen</option><option value="del">Verwijderen</option><option value="saveFile">Back-up bewaren ↓</option><option value="openFile">Back-up inladen ↑</option></select>
+  <select id="more" title="Meer"><option value="">Meer…</option><option value="rename">Hernoemen</option><option value="del">Verwijderen</option><option value="saveFile">Back-up bewaren ↓</option><option value="openFile">Back-up inladen ↑</option><option value="fit">Hele vorm in beeld</option><option value="zoomIn">Inzoomen</option><option value="zoomOut">Uitzoomen</option><option value="help">Sneltoetsen en tips</option></select>
   <div class="spacer"></div>
-  <button data-act="render" title="Een beeld van de hele gitaar, met de gekoppelde kop">🎨 Render</button>
+  <button data-act="render" title="Een beeld van de hele gitaar, met de gekoppelde kop (R)">🎨 Render</button>
   <button data-act="print3d" data-lv="n" title="Mallen als STL, in stukken voor je printerbed">🖨 3D-print</button>
   <button class="primary" data-act="exportSvg" data-lv="n" title="Alles op ware grootte (mm), elke laag apart: omtrek, frezingen, gaten, pickguard">SVG 1:1</button>
   <input type="file" id="fileIn" accept=".json" hidden>
@@ -347,19 +425,19 @@ button:active:not(:disabled){transform:scale(.97)}
         <button id="histN" data-act="histList" title="Alle stappen zien en terugspringen" aria-label="Alle stappen">0</button>
         <button id="redoB" data-act="redo" title="Opnieuw (Ctrl+Y)" aria-label="Opnieuw">↷</button>
       </div>
-      <div class="grp keep" id="tabGrp"><button data-act="welcome" data-lv="l" aria-label="Begin" title="Opnieuw beginnen">🏠</button><button data-tab="body">Body</button><button data-tab="headstock">Kop</button><button data-act="insp" aria-label="Inspirator" title="Inspirator">✨</button></div>
+      <div class="grp keep" id="tabGrp"><button data-act="welcome" data-lv="l" aria-label="Begin" title="Opnieuw beginnen">🏠</button><button data-tab="body" title="De body van de gitaar">Body</button><button data-tab="headstock" title="De kop van de gitaar">Kop</button><button data-act="insp" aria-label="Inspirator" title="Willekeurige vormen en variaties (I)">✨</button></div>
       <div class="grp" id="modeGrp">
         <button data-mode="edit" title="Punten en onderdelen slepen">✋ Bewerken</button>
         <button data-mode="measure" data-lv="n" title="Sleep om een afstand te meten">📏 Meten</button>
         <button data-mode="bg" data-lv="n" title="Sleep de achtergrondafbeelding">🖼 Achtergrond</button>
       </div>
       <div class="grp">
-        <button data-act="zoomOut" title="Uitzoomen">−</button>
-        <button data-act="fit" title="Hele vorm tonen">Passend</button>
-        <button data-act="zoomIn" title="Inzoomen">+</button>
+        <button data-act="zoomOut" title="Uitzoomen (−)">−</button>
+        <button data-act="fit" title="Hele vorm tonen (F)">Passend</button>
+        <button data-act="zoomIn" title="Inzoomen (+)">+</button>
       </div>
       <div class="grp">
-        <button data-act="insp" title="Willekeurige vormen en variaties">✨ Inspirator</button>
+        <button data-act="insp" title="Willekeurige vormen en variaties (I)">✨ Inspirator</button>
         <button data-act="mash" data-lv="n" title="Combineer tot 4 vormen, één per hoek">🧩 Hoeken mengen</button>
       </div>
       <div class="grp off" id="tgtGrp">
@@ -367,7 +445,7 @@ button:active:not(:disabled){transform:scale(.97)}
         <button data-act="tgtBody">Body</button>
         <button data-act="tgtPG">Pickguard</button>
       </div>
-      <div class="grp keep" id="moreGrp"><button data-act="menu" aria-label="Menu">⋯</button></div>
+      <div class="grp keep" id="moreGrp"><button data-act="menu" aria-label="Menu" title="Meer: geschiedenis, niveau, sneltoetsen">⋯</button></div>
     </div>
     <div id="qdots" aria-hidden="true"></div><div id="stageWarn" role="status"></div><div id="pillW"><button id="pillUse" class="primary" data-act="dup">Gebruik als startpunt</button><button id="pill" data-act="pill"></button></div>
     <div id="status"><span id="cursor">—</span><span id="modeHint"></span><span id="help"></span></div>
@@ -394,7 +472,7 @@ if (LIGHT){ let s=''; try { s=localStorage.getItem('sixto-forma-lang')||''; } ca
 const EN=LANG==='en';
 const PUB_SITE=()=>EN?'https://sixtocustomguitars.github.io/':'https://sixtocustomguitars.github.io/nl/';
 // 27/11 (Tom): Bird of Prey, Blackmachine B6 en Strandberg Boden uit Forma (hoorn 20-23 mm, te kwetsbaar in vuren/grenen); omtrekken blijven in BODY_PTS3
-const NEUTRAL={cg:['Groot en rond, één cutaway','Large and round, single cutaway'],ml:['Wijd uitlopende vleugels','Wide flaring wings'],viking:['Halfhol met ronde hoorns','Semi-hollow, round horns'],fly:['Lange bovenhoorn','Long upper horn'],violin:['Vioolvorm','Violin shape'],longhorn:['Lange hoorns','Long horns'],rd:['Gebogen asymmetrisch','Curved asymmetric'],starcaster:['Offset semi','Offset semi'],teardrop:['Druppel','Teardrop'],phantom:['Vijfhoek','Pentagon'],bison:['Gekrulde hoorns','Curled horns'],firebirdnr:['Non-reverse','Non-reverse'],tbird:['Schuine bas-vorm','Slanted bass shape'],'h-starcaster':['Grote kop (6 op rij)','Large head (6 in line)'],'h-teardrop':['Druppelkop (6 op rij)','Teardrop head (6 in line)'],'h-bison':['Rechte kop met krul (3+3)','Straight scroll head (3+3)'],'h-firebirdnr':['Gebogen kop (6 op rij)','Curved head (6 in line)'],'h-tbird':['Schuine baskop (4 op rij)','Slanted bass head (4 in line)'],stratotone:['Kleine single cut','Small single cut'],cs356:['Compacte semi','Compact semi'],'h-stratotone':['Rechte kop (3+3)','Straight head (3+3)'],coronet:['Scheve dubbele cutaway','Offset double cut'],duojet:['Ronde single cut','Round single cut'],billybo:['Raketvorm','Rocket shape'],mockingbird:['Lange gebogen hoorn','Long curved horn'],rick4003:['Golvende hoorns','Wave horns'],strat:['S-stijl','S-style'],tele:['T-stijl','T-style'],lp:['Enkele cutaway','Single cut'],lpjdc:['Junior dubbele cutaway','Junior double cut'],sg:['Dubbele hoorn','Double horn'],es:['Dunne semi','Thinline semi'],offset:'Offset',mustang:['Korte offset','Short offset'],mm:['Slanke cutaway','Slim cut'],prs:['Moderne dubbele cutaway','Modern double cut'],super:'Super S',js:['Ronde shred','Round shred'],axis:['Compacte cutaway','Compact cut'],albertlee:['Asymmetrisch','Asymmetric'],n4:['Gebeeldhouwde shred','Sculpted shred'],toronado:'Retro offset',mosrite:['Omgekeerde surf','Surf reverse'],redspecial:['Open haard','Fireside'],explorer:['Hoekig','Angular'],v:['Pijl','Arrow'],moderne:'Modernist',turner:['Compacte boutique','Boutique compact'],asher:'Offset T',firebird:['Omgekeerd','Reverse'],iceman:['Haak','Hook'],revstar:'Café racer',l5:'Jazz archtop',i5t:['Enkele cutaway T','Single cut T'],dano59:['Retro dubbele cutaway','Retro double cut'],astrojet:['Ruimtevaart','Space age'],birdprey:['Roofvogel','Raptor'],lpjsc:['Junior enkele cutaway','Junior single cut'],b6:['Scherpe shred','Sharp shred'],supersonic:['Omgekeerde offset','Reverse offset'],rick360:['Halvemaan semi','Crescent semi'],boden:'Headless ergo',jaguar:'Offset deluxe',stingray:['Grote hoorn','Big horn'],pbass:['P-stijl bas','P-style bass'],jbass:['J-stijl bas','J-style bass'],
+const NEUTRAL={cg:['Groot en rond, één cutaway','Large and round, single cutaway'],ml:['Wijd uitlopende vleugels','Wide flaring wings'],viking:['Halfhol met ronde hoorns','Semi-hollow, round horns'],fly:['Lange bovenhoorn','Long upper horn'],es135:['Halfholle single cut','Semi-hollow single cut'],yamsg:['Dubbele cutaway, rond','Rounded double cut'],airline:['Hoekige kamers-body','Angular chambered body'],stvincent:['Schuine zandloper','Slanted hourglass'],bodiddley:['Rechthoek','Rectangle'],'h-gretsch':['Brede kop (3+3)','Wide head (3+3)'],'h-rick360':['Schuine kop (3+3)','Slanted head (3+3)'],'h-mm42':['Kop 4+2','Head 4+2'],'h-hofner':['Vioolbaskop (2+2)','Violin bass head (2+2)'],'h-stingray':['Baskop 3+1','Bass head 3+1'],violin:['Vioolvorm','Violin shape'],longhorn:['Lange hoorns','Long horns'],rd:['Gebogen asymmetrisch','Curved asymmetric'],starcaster:['Offset semi','Offset semi'],teardrop:['Druppel','Teardrop'],phantom:['Vijfhoek','Pentagon'],bison:['Gekrulde hoorns','Curled horns'],firebirdnr:['Non-reverse','Non-reverse'],tbird:['Schuine bas-vorm','Slanted bass shape'],'h-starcaster':['Grote kop (6 op rij)','Large head (6 in line)'],'h-teardrop':['Druppelkop (6 op rij)','Teardrop head (6 in line)'],'h-bison':['Rechte kop met krul (3+3)','Straight scroll head (3+3)'],'h-firebirdnr':['Gebogen kop (6 op rij)','Curved head (6 in line)'],'h-tbird':['Schuine baskop (4 op rij)','Slanted bass head (4 in line)'],stratotone:['Kleine single cut','Small single cut'],cs356:['Compacte semi','Compact semi'],'h-stratotone':['Rechte kop (3+3)','Straight head (3+3)'],coronet:['Scheve dubbele cutaway','Offset double cut'],duojet:['Ronde single cut','Round single cut'],billybo:['Raketvorm','Rocket shape'],mockingbird:['Lange gebogen hoorn','Long curved horn'],rick4003:['Golvende hoorns','Wave horns'],strat:['S-stijl','S-style'],tele:['T-stijl','T-style'],lp:['Enkele cutaway','Single cut'],lpjdc:['Junior dubbele cutaway','Junior double cut'],sg:['Dubbele hoorn','Double horn'],es:['Dunne semi','Thinline semi'],offset:'Offset',mustang:['Korte offset','Short offset'],mm:['Slanke cutaway','Slim cut'],prs:['Moderne dubbele cutaway','Modern double cut'],super:'Super S',js:['Ronde shred','Round shred'],axis:['Compacte cutaway','Compact cut'],albertlee:['Asymmetrisch','Asymmetric'],n4:['Gebeeldhouwde shred','Sculpted shred'],toronado:'Retro offset',mosrite:['Omgekeerde surf','Surf reverse'],redspecial:['Open haard','Fireside'],explorer:['Hoekig','Angular'],v:['Pijl','Arrow'],moderne:'Modernist',turner:['Compacte boutique','Boutique compact'],asher:'Offset T',firebird:['Omgekeerd','Reverse'],iceman:['Haak','Hook'],revstar:'Café racer',l5:'Jazz archtop',i5t:['Enkele cutaway T','Single cut T'],dano59:['Retro dubbele cutaway','Retro double cut'],astrojet:['Ruimtevaart','Space age'],birdprey:['Roofvogel','Raptor'],lpjsc:['Junior enkele cutaway','Junior single cut'],b6:['Scherpe shred','Sharp shred'],supersonic:['Omgekeerde offset','Reverse offset'],rick360:['Halvemaan semi','Crescent semi'],boden:'Headless ergo',jaguar:'Offset deluxe',stingray:['Grote hoorn','Big horn'],pbass:['P-stijl bas','P-style bass'],jbass:['J-stijl bas','J-style bass'],
   'h-strat':['S-stijl kop (50s/60s)','S-style head (50s/60s)'],'h-turner':['Boutique kop','Boutique head'],'h-strat70':['S-stijl kop (70s, groot)','S-style head (70s, large)'],'h-tele':['T-stijl kop','T-style head'],'h-lp':['Open book kop (3+3)','Open book head (3+3)'],'h-prs':['Moderne kop (3+3)','Modern head (3+3)'],'h-dbz':['Puntige kop (3+3)','Pointed head (3+3)'],'h-mosrite':['Surf kop (3+3)','Surf head (3+3)'],'h-dano':['Retro kop (3+3)','Retro head (3+3)'],'h-moderne':['Modernistische kop (3+3)','Modernist head (3+3)'],'h-explorer':['Hockeystick kop','Hockey stick head'],'h-rhoads':['Puntige kop (6 op rij)','Pointed head (6 in line)'],'h-c5150':['Super S kop','Super S head'],'h-firebird':['Omgekeerde kop','Reverse head'],'h-n4':['Shred kop (omgekeerd)','Shred head (reversed)'],'h-v58':['V-kop, rond (3+3)','V head, round (3+3)'],'h-v83':['V-kop, puntig (3+3)','V head, pointed (3+3)'],'h-tiger':['Gesneden kop (3+3)','Carved head (3+3)'],'h-martin':[null,'Straight 3+3 (acoustic style, approx.)'],'h-bass':[null,'Bass head (4 in line, approx.)'],'h-rick4003':['Golvende baskop (2+2)','Wave bass head (2+2)'],
   'n-peer':[null,'Pear (nature)'],'n-blad':[null,'Leaf (nature)'],'sf-single1':[null,'Forma shape 1'],'sf-single2':[null,'Forma shape 2'],'sf-single3':[null,'Sparrow'],'sf-single4':[null,'Thrush'],'sf-single5':[null,'Forma shape 5'],'sf-double1':[null,'Swallow'],'sf-double2':[null,'Forma shape 7'],'sf-double3':[null,'Owl'],'sf-double4':[null,'Forma shape 9'],'sf-double5':[null,'Heron'],'sf-double6':[null,'Forma shape 11'],'sf-offset1':[null,'Albatross'],'sf-offset2':[null,'Forma shape 13'],'sf-offset3':[null,'Forma shape 14'],'sf-offset4':[null,'Pelican'],'sf-offset5':[null,'Forma shape 16'],'sf-modern1':[null,'Falcon'],'sf-modern4':[null,'Swift'],'sf-modern2':[null,'Forma shape 18'],'sf-modern3':[null,'Forma shape 19'],'sf-semi1':[null,'Forma shape 20'],'sf-semi2':[null,'Dove'],'sf-semi3':[null,'Forma shape 22'],'sf-semi4':[null,'Woodpecker'],'sf-semi5':[null,'Blackbird'],'sf-retro1':[null,'Magpie'],'sf-retro2':[null,'Crow'],'sf-retro3':[null,'Forma shape 27'],'sf-retro4':[null,'Forma shape 28'],'n-vleugel':[null,'Wing (nature)'],'n-schelp':[null,'Shell (nature)'],'n-kiezel':[null,'Pebble (nature)'],'n-zandloper':[null,'Hourglass (nature)'],'n-golf':[null,'Wave (nature)'],'n-gotisch':[null,'Gothic arch (architecture)'],'n-romaans':[null,'Romanesque arch (architecture)'],'n-deco':[null,'Art deco (architecture)'],
   'h-n-gotisch':[null,'Gothic arch head (architecture, 3+3)'],'h-n-tulp':[null,'Tulip head (nature, 3+3)'],'h-n-deco':[null,'Art deco head (architecture, 3+3)'],'h-n-waaier':[null,'Fan head (nature, 3+3)'],'h-n-ui':[null,'Onion dome head (architecture, 3+3)'],'h-n-blad':[null,'Leaf head (nature, 3+3)'],'h-n-vlam':[null,'Flame head (nature, 3+3)'],'h-n-schelp':[null,'Shell head (nature, 3+3)'],'h-n-zeis':[null,'Scythe head (nature, 3+3)'],'h-n-veer':[null,'Feather head (nature, 6 in line)'],'h-n-golfkam':[null,'Wave crest head (nature, 6 in line)'],'h-n-zwaan':[null,'Swan head (nature, 6 in line)'],'h-n-spits':[null,'Spire head (architecture, 6 in line)']};
@@ -749,7 +827,7 @@ function designSummary(b){ const o=rndOpt(), s=b.set, h=partnerHead(b), sh=s.sh&
   { const P=ringPus(b), r=P.map(k=>ringCol(o,k)).filter(x=>x!=='zwart'); if(r.length) L.push(['Pickupring',[...new Set(r)].map(x=>tr(RINGC[x][0])).join(', ')]); }
   return L.map(([k,v])=>tr(k)+': '+tr(v)).join('\n'); }
 async function sendToSixto(stl){ const L=await designLink(); if(!L) return; const sum=designSummary(L.b);
-  const subj=stl?(EN?`3D print files for my design: ${tr(L.b.name)}`:`3D-printbestanden van mijn ontwerp: ${L.b.name}`):EN?`My guitar design: ${tr(L.b.name)}`:`Mijn gitaarontwerp: ${L.b.name}`;
+  const subj=stl?(EN?`3D print files for my design: ${tr(L.b.name)}`:`3D-printbestanden van mijn ontwerp: ${L.b.name}`):EN?`My ${isBass(L.b)?'bass':'guitar'} design: ${tr(L.b.name)}`:`Mijn ${isBass(L.b)?'bas':'gitaar'}ontwerp: ${L.b.name}`;
   const body=stl?LG(`Dag Tom,\n\nIk wil de 3D-printbestanden (STL) van mijn ontwerp kopen (€ 25, voor eigen gebruik):\n\n${sum}\n\nStuur me de betaalgegevens. Ik print de mallen zelf met de digitale bestanden.\n\n—\nMijn ontwerp openen in Forma:\n${L.url}`,`Hi Tom,\n\nI would like to buy the 3D print files (STL) of my design (€25, for my own use):\n\n${sum}\n\nPlease send me the payment details. I will print the templates myself from the digital files.\n\n—\nOpen my design in Forma:\n${L.url}`):EN?`Hi Tom,\n\nThis is the guitar I designed with ${PUB_NAME}:\n\n${sum}\n\nA bit about me and what I'd like (style, wood, sound, budget…):\n\n\n—\nOpen my design in Forma:\n${L.url}\n\nBy sending this, I agree that Sixto may look at my design for inspiration. It is never published without my permission.`
     :`Dag Tom,\n\nDit is de gitaar die ik ontwierp met ${PUB_NAME}:\n\n${sum}\n\nIets over mezelf en wat ik zou willen (stijl, hout, klank, budget…):\n\n\n—\nMijn ontwerp openen in Forma:\n${L.url}\n\nMet dit bericht ga ik akkoord dat Sixto mijn ontwerp bekijkt als inspiratie. Het wordt nooit zonder mijn toestemming gepubliceerd.`;
   // 16/11 (Tom): niet meer rechtstreeks naar mailto. Zonder ingestelde mail-app (laptop: Thunderbird zonder account) opende er een leeg venster of een inlogscherm.
@@ -759,7 +837,7 @@ async function sendToSixto(stl){ const L=await designLink(); if(!L) return; cons
     gmail:'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(PUB_MAIL)+'&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body),
     text:(EN?'To: ':'Aan: ')+PUB_MAIL+'\n'+(EN?'Subject: ':'Onderwerp: ')+subj+'\n\n'+body};
   const box=MB.querySelector(stl?'.stlBox':'.sendBox'); if(!box) return; MB.querySelectorAll('.sendBox,.stlBox').forEach(x=>x.innerHTML='');
-  box.innerHTML=`<p class="hint">Kies hoe je het verstuurt. Het bericht staat al klaar, vul gerust aan.</p><div class="pubBtns"><button class="primary" data-r="sendmail">✉ Mail-app</button><button class="primary" data-r="sendwa">💬 WhatsApp</button><button data-r="sendgmail">Gmail</button><button data-r="sendcopy">📋 Kopieer bericht</button></div><p class="hint">${LG('Via WhatsApp: kies Sixto in je contacten. Nog geen contact? Gebruik de mail.','Via WhatsApp: pick Sixto in your contacts. Not a contact yet? Use email.')}</p><p class="hint"><span>Geen mail-app? Kopieer het bericht en stuur het naar</span> <b>${PUB_MAIL}</b></p><textarea class="sendTxt" readonly rows="6" style="width:100%;box-sizing:border-box;font-size:12px">${esc(SEND.text)}</textarea>`;
+  box.innerHTML=`<p class="hint">Kies hoe je het verstuurt. Het bericht staat al klaar, vul gerust aan.</p><div class="pubBtns"><button class="primary" data-r="sendmail">✉ Mail-app</button><button class="primary" data-r="sendig">💬 Instagram</button><button data-r="sendgmail">Gmail</button><button data-r="sendcopy">📋 Kopieer bericht</button></div><p class="hint">${LG('Via Instagram: het bericht wordt gekopieerd, plak het in het gesprek met Sixto.','Via Instagram: the message is copied, paste it in the chat with Sixto.')}</p><p class="hint"><span>Geen mail-app? Kopieer het bericht en stuur het naar</span> <b>${PUB_MAIL}</b></p><textarea class="sendTxt" readonly rows="6" style="width:100%;box-sizing:border-box;font-size:12px">${esc(SEND.text)}</textarea>`;
   box.scrollIntoView({block:'nearest',behavior:'smooth'}); }
 let SEND=null;
 async function copySend(){ if(!SEND) return; try { await navigator.clipboard.writeText(SEND.text); toast(tr('Bericht gekopieerd')); } catch(e){ const t=MB.querySelector('.sendTxt'); if(t){ t.focus(); t.select(); try{ document.execCommand('copy'); toast(tr('Bericht gekopieerd')); }catch(e2){} } } }
@@ -961,6 +1039,12 @@ const BODY_PTS2={ // 10/11/2026: Firebird uit een 1:1-plan (Electric Herald), de
   stingray:[[-0.9,203.3],[6.9,203.3],[14.2,202.0],[19.4,197.7],[22.0,191.4],[24.3,185.4],[28.2,180.0],[33.6,175.3],[39.6,171.6],[45.9,169.3],[52.8,168.2],[60.1,168.4],[67.0,170.1],[73.0,173.6],[78.2,178.5],[82.3,184.3],[85.3,190.4],[88.3,196.4],[92.4,202.2],[97.8,206.5],[104.0,207.4],[110.2,204.6],[115.6,199.6],[119.7,193.8],[122.7,187.6],[124.7,180.9],[125.5,173.8],[125.8,166.2],[125.5,158.7],[124.9,151.6],[123.8,144.7],[122.1,137.8],[119.7,130.9],[117.1,124.0],[114.6,117.1],[112.0,110.2],[109.4,103.4],[107.0,96.5],[104.9,89.8],[102.7,83.3],[100.6,76.7],[98.8,69.6],[98.2,62.0],[98.6,54.5],[100.1,47.6],[102.5,41.3],[105.3,35.3],[108.5,29.3],[112.0,23.3],[115.4,17.2],[119.1,11.2],[123.0,5.2],[126.6,-0.9],[129.8,-6.9],[132.9,-12.9],[136.1,-18.9],[139.5,-25.0],[142.8,-31.0],[145.6,-37.0],[148.1,-43.3],[150.5,-50.0],[152.5,-56.8],[154.0,-63.7],[155.3,-70.6],[156.3,-77.7],[156.5,-85.1],[155.9,-92.2],[155.0,-99.1],[154.0,-105.9],[152.5,-112.8],[150.9,-119.5],[149.4,-125.8],[146.6,-131.6],[141.9,-137.0],[136.1,-141.9],[130.3,-146.6],[124.7,-151.2],[118.9,-155.3],[112.8,-158.9],[106.8,-162.1],[100.8,-164.9],[94.7,-167.3],[88.7,-169.7],[82.5,-172.3],[76.0,-174.8],[69.6,-177.2],[62.9,-178.9],[56.0,-180.0],[48.9,-180.7],[41.6,-181.1],[34.2,-181.5],[26.7,-181.7],[18.9,-181.7],[11.2,-181.7],[3.7,-181.5],[-3.4,-181.3],[-10.3,-181.5],[-17.0,-181.1],[-23.3,-179.2],[-29.3,-176.6],[-35.3,-174.2],[-41.3,-171.6],[-47.6,-168.6],[-54.3,-166.2],[-60.9,-164.3],[-67.4,-162.1],[-73.9,-160.0],[-80.1,-157.6],[-86.1,-155.0],[-92.2,-152.5],[-98.2,-149.9],[-104.2,-147.1],[-110.2,-143.8],[-116.3,-140.2],[-122.3,-136.1],[-128.3,-131.8],[-134.4,-127.3],[-140.4,-122.3],[-146.0,-116.9],[-150.9,-111.1],[-155.7,-105.1],[-160.2,-99.1],[-164.3,-93.0],[-168.0,-87.0],[-171.2,-81.0],[-174.0,-74.9],[-176.6,-68.7],[-178.9,-62.0],[-180.9,-55.1],[-182.4,-48.4],[-183.5,-42.0],[-184.5,-35.3],[-185.6,-28.2],[-186.0,-21.5],[-185.6,-15.7],[-184.5,-9.5],[-183.0,-2.8],[-180.9,3.4],[-178.1,9.5],[-174.6,15.5],[-171.0,21.5],[-167.7,27.6],[-164.5,33.6],[-160.9,39.6],[-157.0,45.7],[-153.5,51.7],[-150.5,57.7],[-146.9,63.5],[-142.5,69.1],[-139.1,74.9],[-136.5,81.0],[-133.3,87.0],[-129.6,93.2],[-126.2,99.7],[-123.4,106.2],[-122.1,112.8],[-121.7,119.9],[-121.4,127.5],[-121.9,135.0],[-123.2,142.1],[-124.9,149.0],[-126.6,155.9],[-128.3,162.8],[-130.1,169.7],[-131.8,176.6],[-133.5,183.5],[-135.2,190.4],[-137.0,197.2],[-138.5,204.1],[-139.8,211.0],[-140.6,218.1],[-140.6,225.7],[-140.2,233.2],[-139.3,240.3],[-137.4,246.8],[-136.1,252.6],[-135.9,258.4],[-133.9,264.4],[-130.9,270.5],[-127.7,276.5],[-123.0,282.1],[-117.1,286.6],[-111.3,290.9],[-104.4,291.1],[-97.1,283.6],[-93.2,274.8],[-92.2,267.9],[-91.5,261.0],[-91.1,254.1],[-90.4,247.2],[-89.1,240.5],[-86.8,234.3],[-82.9,228.5],[-77.5,223.7],[-71.3,220.7],[-64.4,219.4],[-57.1,220.1],[-50.2,222.7],[-44.1,227.0],[-38.8,231.9],[-33.8,233.6],[-30.4,229.5],[-29.3,222.2],[-29.3,214.5],[-28.0,207.8],[-23.5,204.1],[-16.4,203.3],[-8.6,203.3]],
 };
 const HEAD_PTS={ // echte kopomtrekken, overgetekend uit gratis 1:1-plannen; posts in snaarvolgorde (laag E eerst)
+  // 13/12/2026: vijf koppen van foto's (Wikimedia Commons), x op de nutbreedte, y langs de hals
+  gretsch:{nut:43,pts:[[0,173],[8,172],[17,168.5],[26.5,163],[41,158.5],[40,133],[39.5,108.5],[41,80],[43,51],[32,37.5],[26,27],[22.5,15],[21.5,0,1],[-21.5,0,1],[-22.5,15],[-26,27],[-32,37.5],[-43,51],[-41,80],[-39.5,108.5],[-40,133],[-41,158.5],[-26.5,163],[-17,168.5],[-8,172]],posts:[[-27.5,71.5],[-27.5,102.5],[-27.5,134],[27.5,134],[27.5,102.5],[27.5,71.5]]},
+  rick360:{nut:41.5,pts:[[12,119.5],[22,119],[26,115.5],[27,103],[27.5,80],[27,60],[30.5,45],[33,32],[29.5,20],[24.5,10],[21,0,1],[-21,0,1],[-27,8],[-33,17],[-35.5,28],[-36,45],[-35,60],[-35,80],[-35.5,100],[-34.5,103],[-25,109],[-12,115.5],[0,118.5]],posts:[[-26,37],[-23.5,61],[-24.5,87],[17,98],[16.5,73],[19.5,47]]},
+  mm42:{nut:43,pts:[[2,155],[10,158],[21.5,157],[30,152.5],[33.5,148],[39,134.5],[38.5,130],[28.5,118.5],[26,103.5],[28,89.5],[34.5,73],[41,48.5],[42.5,40.5],[41.5,34.5],[35,32.5],[30,23.5],[30.5,20],[21.5,0,1],[-21.5,0,1],[-32,13],[-36.5,20.5],[-36.5,33],[-23.5,85],[-11,137],[-2.5,151.5]],posts:[[-22.5,38],[-14.5,68.5],[-8,99],[-3,129.5],[16.5,80.5],[23,50.5]]},
+  hofner:{nut:41.3,pts:[[7,147],[16,153],[25,155.5],[31,155],[34,152],[33.5,135],[30.5,120],[28.5,105],[29.5,90],[29.5,60],[31.5,45],[31.5,37],[27,29],[23.5,22],[21,14],[20.5,0,1],[-20.5,0,1],[-21,14],[-23.5,22],[-27,29],[-31.5,37],[-31.5,45],[-29.5,60],[-29.5,90],[-28.5,105],[-30.5,120],[-33.5,135],[-33.5,136.5],[-29.5,138],[-20.5,138.5],[-11.5,140],[-2.5,142.5]],posts:[[-18.8,59],[-16.7,103],[16.7,103],[18.8,59]]},
+  stingray:{nut:38.1,pts:[[16,205],[22,203],[34.5,192.5],[42,179],[42,176],[33.5,166.5],[29.5,158],[28,140],[29.5,121],[37,89.5],[44,64],[44.5,52],[41,43.5],[26.5,33],[22.5,26.5],[19.5,14],[19,0,1],[-19,0,1],[-22,16.5],[-38.5,29],[-43.5,35],[-44.5,48],[-42,60],[-38.5,73],[-34.5,96.5],[-30,119.5],[-24.5,146],[-21.5,160],[-13.5,195],[-4,205],[7,205]],posts:[[-21.5,47.5],[-12,92],[-2.5,140],[22.5,66.5]]},
   stratotone:{nut:45,pts:[[0.5,168.5],[7,167],[22.5,160],[38,155.5],[37.5,123.5],[36.5,92.5],[35.5,61.5],[35,29.5],[26.5,14.5],[22.5,0.5,1],[-22.5,0,1],[-27,15],[-35,29],[-35.5,61],[-36.5,92],[-37.5,124],[-38,156],[-20,160.5],[-5.5,167.5]],posts:[[-24,47.5],[-24,82.5],[-24,117.5],[24,117.5],[24,82.5],[24,47.5]]},
   // 26/11/2026: koppen van foto's (zie BODY_PTS6), x geschaald op de nutbreedte, y langs de hals; Gibson-koppen 4 % langer (schuine kop)
   starcaster:{nut:41.3,pts:[[17.0,190.5],[28.5,188.5],[40.5,179.5],[47.5,168.5],[53.0,153.0],[54.0,118.0],[51.0,91.5],[51.0,72.0],[53.0,58.0],[53.0,40.0],[44,34],[34.0,30.0],[24.5,22.5],[20.5,12.0],[20.65,0,1],[-20.65,0,1],[-23.5,12.5],[-31,23],[-33,36],[-27,58],[-19.5,85],[-12,113],[-4.5,140],[0.5,162],[2,178],[6,186.5]],posts:[[-20.0,36.5],[-13.0,58.5],[-5.5,81.5],[0.5,103.0],[6.0,125.0],[12.5,146.5]]},
@@ -1026,14 +1110,26 @@ const BODY_PTS6={ // 26/11/2026: overgetekend van foto's recht van voren (RetroF
   rd:[[0.0,216.0],[28.0,216.0,1],[33.5,214.0],[37.0,212.0],[47.5,200.5],[52.5,197.5],[62.5,195.0],[74.5,196.0],[85.5,201.0],[93.5,208.0],[99.5,216.0],[109.0,233.0],[115.5,239.5],[122.5,240.0],[126.5,239.0],[132.5,235.5],[138.5,230.0],[147.5,214.0],[151.5,196.0],[151.5,178.0],[147.5,158.0],[144.0,149.0],[124.5,112.0],[115.5,91.0],[111.5,75.0],[107.5,48.0],[111.0,24.0],[119.5,0.0],[130.5,-21.0],[163.5,-73.0],[171.0,-94.0],[173.5,-108.0],[173.0,-131.0],[165.5,-151.0],[158.5,-163.0],[140.5,-182.0],[124.5,-193.0],[100.5,-205.5],[81.5,-212.5],[58.5,-219.5],[13.5,-227.5],[4.5,-231.0],[-11.5,-231.0],[-44.5,-234.0],[-109.5,-232.0],[-141.5,-227.5],[-164.5,-220.0],[-176.5,-214.0],[-184.5,-207.0],[-189.5,-198.0],[-190.5,-189.0],[-187.5,-177.0],[-182.5,-166.0],[-167.5,-139.0],[-135.5,-90.0],[-105.0,-37.0],[-95.5,-12.0],[-90.5,10.0],[-89.5,34.0],[-93.5,58.0],[-102.0,77.0],[-116.0,102.0],[-121.0,114.0],[-124.5,127.0],[-125.5,145.0],[-120.5,161.0],[-115.5,171.0],[-106.5,182.0],[-94.5,190.5],[-86.5,193.5],[-66.5,195.5],[-55.5,198.0],[-46.5,201.5],[-37.0,212.0],[-32.5,214.0],[-28.0,216.0,1]],
   starcaster:[[0.0,233.5],[28.0,233.5,1],[31.0,206.0],[34.5,194.5],[42.0,187.0],[50.5,183.5],[62.5,183.5],[72.0,188.5],[82.0,200.0],[96.0,228.5],[107.5,236.5],[125.5,236.5],[135.5,230.0],[141.0,223.5],[147.0,206.5],[147.5,183.0],[142.0,152.0],[136.5,136.5],[129.0,121.0],[124.5,104.5],[125.0,95.5],[129.5,76.0],[159.0,32.0],[175.5,2.5],[191.0,-32.0],[193.5,-34.5],[195.0,-44.5],[199.0,-53.0],[202.0,-74.0],[202.0,-95.0],[200.0,-109.0],[196.5,-123.0],[191.0,-137.5],[177.0,-156.5],[167.5,-165.5],[155.0,-175.0],[124.5,-189.0],[97.0,-196.0],[78,-198],[40,-199],[0,-197.5],[-25,-194.5],[-40.5,-191.0],[-75.5,-180.5],[-112.5,-164.0],[-128.5,-154.5],[-146.5,-141.0],[-164.5,-124.0],[-178.5,-106.0],[-188.0,-86.5],[-193.5,-65.0],[-195.5,-50.5],[-195.5,-26.0],[-193.5,-11.0],[-189.0,10.0],[-178.0,37.0],[-165.0,62.0],[-136.0,107.0],[-127.5,126.5],[-125.5,140.5],[-127.0,153.0],[-132.0,169.5],[-146.0,205.5],[-149.5,225.5],[-149.5,241.5],[-147.0,256.5],[-140.0,272.0],[-132.0,280.5],[-122.5,285.0],[-106.0,284.5],[-104.5,281.5],[-93.0,270.0],[-75.5,242.5],[-69.0,237.0],[-59.5,232.5],[-28.0,233.5,1]],
   teardrop:[[0.0,231.0],[28.0,231.0,1],[35.5,230.0],[38.0,228.5],[68.0,180.5],[93.0,132.5],[104.0,107.0],[116.5,72.0],[128.0,23.5],[134.0,-15.0],[135.5,-59.5],[133.5,-82.5],[125.5,-107.0],[116.5,-121.5],[109.5,-130.5],[92.0,-146.5],[68.0,-159.5],[43.5,-166.5],[-1.0,-169.0],[-26.5,-166.5],[-49.0,-162.0],[-72.0,-153.0],[-94.0,-139.0],[-102.5,-131.0],[-110.5,-120.5],[-123.0,-98.0],[-130.0,-72.0],[-131.5,-61.5],[-131.0,-32.5],[-127.5,4.5],[-120.0,44.0],[-109.0,82.5],[-97.5,113.0],[-81.0,151.0],[-63.5,183.0],[-33.5,230.0],[-28.0,231.0,1]],
-  phantom:[[0.0,263.5],[28.0,263.5,1],[37.0,261.0],[148.5,113.0],[160.0,92.0],[154.0,20.5],[142.0,-33.5],[130.5,-70.0],[105.0,-142.5],[91.5,-167.0],[81.5,-192.0],[67.5,-205.0],[57.5,-206.5],[40,-206],[10,-203.5],[-4,-201.5],[-12,-197.5],[-34.5,-178],[-51.5,-166],[-65.5,-155.5],[-77.0,-142.5],[-87.0,-119.0],[-100.0,-70.0],[-109.5,-14.0],[-116.5,57.0],[-117.0,157.0],[-113.5,169.0],[-102.0,187.5],[-54.0,240.0],[-42.0,256.0],[-35.0,261.5],[-28.0,263.5,1]],
+  phantom:[[0,263.5],[28,263.5,1],[37,261],[72,210],[93,182],[114,153],[127,133],[134,108],[138.4,82,1],[137,40],[133.5,10],[128,-25],[122.4,-57],[111,-85],[97.6,-110],[84,-132],[69,-150],[56,-165],[44,-178],[30,-191],[14,-201],[0,-204.5],[-14,-201],[-30,-191],[-44,-178],[-56,-165],[-69,-150],[-84,-132],[-97.6,-110],[-111,-85],[-122.4,-57],[-128,-25],[-133.5,10],[-137,40],[-138.4,82,1],[-134,108],[-127,133],[-114,153],[-93,182],[-72,210],[-37,261],[-28,263.5,1]],
   bison:[[0.0,249.0],[28.0,249.0,1],[38.0,247.5],[40.0,241.0],[40.0,215.0],[44.5,201.5],[50.0,194.5],[58.5,188.5],[65.0,185.0],[76.0,183.0],[86.5,185.0],[96.5,189.5],[104.5,196.5],[110.0,207.0],[113.0,221.5],[110.0,238.0],[104.5,251.0],[105.0,268.0],[124.0,268.0],[140.0,261.0],[154.0,248.5],[163.5,233.5],[168.5,214.5],[168.5,197.0],[166.0,179.5],[160.5,159.0],[136.5,98.0],[133.5,81.5],[137.5,64.0],[162.0,15.0],[170.5,-6.5],[177.0,-38.5],[176.5,-68.0],[169.5,-95.5],[164.0,-108.0],[155.0,-121.0],[144.0,-133.0],[135.0,-140.0],[108.5,-156.0],[86.0,-159.5],[31.5,-159.5],[28.0,-153.5],[-69.5,-145.5],[-88.5,-141.5],[-114.0,-131.5],[-134.0,-118.0],[-151.5,-100.0],[-163.0,-80.5],[-169.0,-64.0],[-172.0,-46.5],[-172.0,-30.0],[-169.5,-15.5],[-159.0,13.0],[-133.5,63.0],[-126.0,91.5],[-126.5,106.0],[-130.5,120.5],[-160.0,196.0],[-163.5,214.0],[-162.5,243.5],[-155.5,263.5],[-141.5,281.5],[-123.0,295.0],[-103.0,302.0],[-85.0,302.0],[-84.5,285.5],[-96.0,268.0],[-103.0,252.5],[-105.0,241.5],[-103.5,227.0],[-98.5,216.0],[-91.0,207.5],[-82.5,201.5],[-73.5,198.5],[-64.0,197.5],[-52.0,200.0],[-44.5,204.0],[-39.0,208.5],[-35.0,218.0],[-34.5,244.0],[-28.0,249.0,1]],
   firebirdnr:[[0.0,211.0],[28.0,211.0,1],[29.5,198.5],[33.0,189.5],[38.5,183.5],[46.5,177.5],[59.5,174.5],[85.5,177.5],[108.0,176.5],[116.5,173.5],[125.0,168.5],[133.0,159.0],[138.0,148.5],[140.5,138.5],[140.5,112.5],[137.0,98.0],[112.0,33.5],[107.0,11.5],[106.5,-3.0],[109.5,-24.0],[117.0,-44.0],[161.5,-122.5],[168.5,-139.0],[174.5,-159.0],[174.5,-175.5],[170.5,-191.0],[165.0,-200.0],[150.5,-213.5],[131.5,-223.0],[107.5,-229.5],[80.5,-233.0],[55.5,-234.5],[25,-236],[-8.0,-236.5],[-9.0,-226.5],[-62.0,-214.5],[-100.0,-200.5],[-126.0,-185.5],[-143.5,-167.0],[-151.5,-147.5],[-152.5,-122.5],[-147.0,-100.0],[-130.5,-54.0],[-123.5,-31.5],[-120.5,-10.5],[-120.0,2.0],[-122.0,22.0],[-128.5,48.5],[-162.0,141.0],[-166.0,161.5],[-166.0,181.0],[-162.0,195.5],[-154.0,208.5],[-153.0,216.0],[-136.5,218.0],[-120.5,218.5],[-113.5,217.0],[-100.5,213.0],[-78.5,203.5],[-68.5,201.5],[-54.5,203.5],[-40.5,210.0],[-28.0,211.0,1]],
   tbird:[[0,365.5],[28,365.5,1],[32.5,364.0],[40.0,353.0],[49.0,346.5],[58.5,343.5],[71.5,345.0],[84.0,351.5],[115.0,386.5],[125.0,392.5],[132.0,395.5],[147.5,395.5],[157.5,389.5],[166.0,376.5],[168.5,362.5],[168.5,351.5],[165.5,330.5],[154.0,292.5],[130.5,224.0],[125.5,200.5],[122.0,171.5],[125.0,148.0],[130.5,128.0],[144.0,96.0],[159.5,63.5],[163.0,52.5],[164.0,35.0],[160.5,25.5],[153.5,17.5],[138.0,6.0],[112.0,-8.0],[69.0,-27.0],[59.5,-38.5],[41.5,-48.0],[34.0,-49.5],[27.0,-52.5],[-19.0,-65.0],[-62.0,-66.5],[-99.0,-71.0],[-131.0,-71.0],[-154.0,-67.0],[-162.0,-48.5],[-165.5,-40.0],[-166.0,-27.0],[-163.0,-11.5],[-152.0,17.5],[-127.0,67.0],[-111.5,101.5],[-104.0,124.5],[-99.0,153.0],[-99.0,171.0],[-103.0,194.5],[-111.0,217.0],[-125.0,249.0],[-132.5,273.0],[-132.0,299.0],[-127.5,309.5],[-115.0,324.5],[-104.0,332.0],[-94.5,335.5],[-91.5,339.5],[-80.0,340.0],[-51.0,345.0],[-41.5,350.5],[-28,365.5,1]]
 };
+const BODY_PTS8={ // 13/12/2026: yamsg, airline, stvincent en bodiddley overgetekend uit foto's (Wikimedia Commons), geschaald op de mensuur of de pickups
+  yamsg:[[0,183],[28,183,1],[33,182.5],[39,179],[56.5,178.5],[69,182],[95,201.5],[105.5,189.5],[110,188],[110.5,174],[114.5,172],[115.5,167.5],[113.5,161.5],[115.5,144.5],[110.5,122],[99.5,93.5],[99,78.5],[103.5,67],[108,60],[113.5,57.5],[127,33.5],[141,-2],[146,-24.5],[147.5,-51],[142.5,-82.5],[132,-107],[112.5,-131],[85,-151],[67,-158.5],[32,-167],[-6.5,-168.5],[-38,-166],[-67,-159],[-96.5,-144],[-115.5,-128.5],[-134.5,-104],[-144.5,-76.5],[-147.5,-55],[-147,-29],[-140.5,-0.5],[-130,28],[-113.5,57],[-108,60],[-103.5,67],[-99,78.5],[-99.5,93.5],[-114.5,138.5],[-113.5,161.5],[-115.5,167.5],[-114.5,172],[-110.5,174],[-110,188],[-105.5,189.5],[-96,201],[-84.5,195],[-83,191],[-69,182],[-54,178.5],[-39,179],[-33,182.5],[-28,183,1]],
+  airline:[[0,244.5],[28,244.5,1],[32,242],[33,228],[35.5,217.5],[41,203],[47,196.5],[101,198],[110.5,194],[113.5,190.5],[115,186.5],[114,173],[105.5,143.5],[100,119],[99,95],[104.5,72],[147.5,-39],[149.5,-57],[148,-66.5],[135.5,-86.5],[112.5,-110],[97.5,-123],[88.5,-127],[67.5,-129],[50,-131.5],[-61.5,-132.5],[-74,-126],[-85,-124],[-91.5,-121.5],[-98.5,-112],[-117,-86],[-135,-56.5],[-152.5,-17.5],[-156,-6],[-155.5,1.5],[-154.5,7],[-149,18],[-139.5,32],[-95.5,87.5],[-90,99.5],[-88.5,110],[-90.5,123.5],[-94,135.5],[-125,212.5],[-131.5,234.5],[-131.5,239.5],[-128.5,246.5],[-119.5,252],[-106,251],[-85.5,242],[-35.5,244],[-28,244.5,1]],
+  stvincent:[[0,214],[28,214,1],[35.5,214.5],[44.5,212],[88,207.5],[125.5,201],[136.5,197],[140,190],[138,177.5],[132.5,169],[122.5,146.5],[101,87.5],[97.5,62],[97.5,51],[99.5,36],[103.5,22],[151,-101],[152.5,-108],[152,-117],[144,-126],[132.5,-133],[123,-135],[103.5,-143.5],[84,-150],[66,-158],[2.5,-184],[-12,-183],[-54,-176.5],[-122.5,-164.5],[-142.5,-157.5],[-145.5,-153.5],[-148,-145],[-147.5,-137.5],[-136.5,-107.5],[-91.5,11],[-83,47],[-83,72],[-87.5,94],[-124,211],[-126,224],[-120,228],[-100,226],[-60,220],[-28,214,1]],
+  bodiddley:[[0,243],[28,243,1],[100,243],[103,242],[105,240],[106,237],[106,-184],[105,-187],[103,-189],[100,-190],[-112,-190],[-115,-189],[-117,-187],[-118,-184],[-118,237],[-117,240],[-115,242],[-112,243],[-28,243,1]],
+  es135:[[-5,238.2],[23,238.2,1],[34,225],[37,176],[50,166.5],[62.8,161.0],[81.5,162.6],[100.1,166.3],[116.2,174.2],[129.2,186.2],[134.5,202.2,1],[141.2,185.3],[143.7,164.0],[140.2,141.0],[133.8,117.1],[128.1,94.7],[124.5,73.8],[127.8,52.5],[143.8,29.6],[171.6,-2.7],[193.6,-41.0],[203.6,-79.9],[203.9,-119.2],[193.7,-158.9],[172.9,-197.8],[136.8,-229.4],[85.2,-250.3],[25.6,-260.2],[-23.2,-260.3],[-76.1,-253.4],[-129.5,-234.4],[-166.7,-207.5],[-188.2,-165.6],[-196.1,-123.0],[-193.6,-80.0],[-185.1,-35.3],[-166.4,-0.2],[-145.1,25.8],[-131.2,51.4],[-122.6,76.8],[-131.2,101.5],[-139.9,126.1],[-142.3,147.4],[-138.6,179.8],[-123.4,209.0],[-90.3,224.8],[-49.5,235.3],[-33,238.2,1]]
+};
 function REFS(){ const B=BODY_PTS; return [
   mkBody('strat','Strat-type',B.strat,false,{...FEN,pocket:76}),
   mkBody('tele','Tele-type',B.tele,false,{...FEN,bridge:'tele',pu1:PU('SC',35,-8),pu2:NOPU,pu3:PU('SC',160),ctrl:ctrlDef(2,'plate','blade3','side'),pg:pgDef('full',76)}),
+  mkBody('thinline','Thinline-type (Tele, halfhol, \'69)',B.tele,false,{...FEN,bridge:'tele',inside:'semi',pu1:PU('SC',35,-8),pu2:NOPU,pu3:PU('SC',160),ctrl:ctrlDef(2,'plate','blade3','side'),pg:pgDef('full',76),sh:{type:'f',size:110,ang:6,side:'bass',dx:0,dy:0,text:'SCG',pos:'upper'}}),
+  mkBody('yamsg','Yamaha SG-type (SG1000/2000)',BODY_PTS8.yamsg,false,{...GIB,wood:'vuren',scale:628,frets:22,pocket:60,pu1:PU('HB',40),pu2:NOPU,pu3:PU('HB',143),ctrl:ctrlDef(4,'square','toggle3','side'),pg:pgDef('small')}),
+  mkBody('airline','Airline \'59-type (Res-O-Glas, in hout)',BODY_PTS8.airline,false,{...GIB,join:'plaat',wood:'vuren',scale:628,frets:22,pocket:60,pu1:PU('HB',42),pu2:NOPU,pu3:PU('HB',135),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('small')}),
+  mkBody('stvincent','St. Vincent-type (Music Man)',BODY_PTS8.stvincent,false,{...FEN,scale:648,frets:22,pocket:60,pu1:PU('MINI',40),pu2:PU('MINI',80),pu3:PU('MINI',118),ctrl:ctrlDef(2,'row','blade5','side'),pg:pgDef('none')}),
+  mkBody('bodiddley','Bo Diddley-type (Gretsch, rechthoek)',BODY_PTS8.bodiddley,false,{...GIB,head:'ref-h-gretsch',wood:'vuren',scale:625,frets:22,pocket:60,pu1:PU('HB',41),pu2:NOPU,pu3:PU('HB',143),ctrl:ctrlDef(3,'row','toggle3','side'),pg:pgDef('none')}),
   mkBody('lp','Les Paul-type',B.lp,false,{...GIB,thick:50,pocket:60,pg:{...pgDef('small'),color:'creme',edited:true,pts:[{x:112.5,y:34.5},{x:80.5,y:112},{x:70,y:142},{x:61,y:169},{x:56.5,y:174},{x:40,y:184.5},{x:32,y:193},{x:32.5,y:166},{x:46,y:166},{x:48,y:165},{x:48.5,y:163},{x:48.5,y:123},{x:46,y:121.5},{x:33,y:121},{x:33.5,y:64},{x:46,y:64},{x:48,y:62},{x:48.5,y:19},{x:73.5,y:17},{x:98.5,y:13},{x:106.5,y:13.5},{x:110.5,y:16},{x:113,y:21.5},{x:113.5,y:26.5}]}}),
   mkBody('lpjdc','LP Junior DC-type',B.lpjdc,false,{...GIB,pocket:30,bridge:'wrap',pu1:PU('P90',38),pu2:NOPU,pu3:NOPU,ctrl:ctrlDef(2,'row','none','side'),pg:pgDef('small')}),
   mkBody('sg','SG-type',B.sg,false,{...GIB,thick:35,pocket:10,pg:pgDef('full',10)}),
@@ -1045,7 +1141,7 @@ function REFS(){ const B=BODY_PTS; return [
   mkBody('super','Superstrat-type (5150)',B.c5150,false,{...FEN,frets:22,pu1:PU('HB',40),pu2:NOPU,pu3:NOPU,ctrl:ctrlDef(1,'row','none','side'),pg:pgDef('none')}),
   mkBody('js','Ibanez JS-type',B.js,false,{...FEN,frets:24,pocket:62,pu1:PU('HB',40),pu2:PU('SC',90),pu3:PU('HB',136),ctrl:ctrlDef(2,'diag','blade5','side'),pg:pgDef('none')}),
   mkBody('axis','Axis-type (Music Man)',B.axis,false,{...FEN,frets:22,pu1:PU('HB',40),pu2:NOPU,pu3:PU('HB',145),ctrl:ctrlDef(2,'diag','toggle3','side'),pg:pgDef('none')}),
-  mkBody('albertlee','Albert Lee-type (Music Man)',B.albertlee,false,{...FEN,frets:22,ctrl:ctrlDef(2,'row','blade5','side'),pg:pgDef('full',22)}),
+  mkBody('albertlee','Albert Lee-type (Music Man)',B.albertlee,false,{...FEN,head:'ref-h-mm42',frets:22,ctrl:ctrlDef(2,'row','blade5','side'),pg:pgDef('full',22)}),
   mkBody('n4','N4-type (Washburn)',B.n4,false,{...FEN,frets:22,pocket:70,pu1:PU('HB',40),pu2:NOPU,pu3:PU('SC',146),ctrl:ctrlDef(1,'row','toggle3','side'),pg:pgDef('none')}),
   mkBody('toronado','Toronado-type',B.toronado,false,{...FEN,bridge:'tom',pu1:PU('HB',40),pu2:NOPU,pu3:PU('HB',150),ctrl:ctrlDef(4,'square','toggle3','side'),pg:pgDef('full',22)}),
   mkBody('mosrite','Mosrite-type',B.mosrite,false,{...FEN,pu1:PU('SC',40,-6),pu2:NOPU,pu3:PU('SC',150),ctrl:ctrlDef(2,'row','toggle3','top'),pg:pgDef('full',22)}),
@@ -1061,17 +1157,18 @@ function REFS(){ const B=BODY_PTS; return [
   mkBody('l5','L-5 CES-type (Gibson, archtop)',BODY_PTS2.l5,false,{...GIB,scale:628.6,frets:20,pocket:40,inside:'semi',pu1:PU('HB',40),pu2:NOPU,pu3:PU('HB',145),pg:pgDef('small'),sh:{type:'f',size:150,ang:6,side:'both',dx:0,dy:0,text:'SCG',pos:'auto'}}),
   mkBody('i5t','Larry Carlton I5T-type (Sire, single cut T)',BODY_PTS2.i5t,false,{...FEN,scale:648,frets:22,bridge:'tele',pocket:45,pu1:PU('SC',44,-8),pu2:NOPU,pu3:PU('P90',157),ctrl:ctrlDef(2,'row','toggle3','side'),pg:{...pgDef('full',76),color:'zwart'}}),
   mkBody('dano59','Danelectro \'59-type (DC)',BODY_PTS3.dano59,false,{...FEN,scale:635,frets:21,pocket:50,bridge:'wrap',pu1:PU('SC',30,-4),pu2:NOPU,pu3:PU('SC',112,-4),ctrl:ctrlDef(2,'row','toggle3','side'),pg:pgDef('none')}),
-  mkBody('astrojet','Astro Jet-type (Gretsch)',BODY_PTS3.astrojet,false,{...GIB,scale:625,frets:22,pocket:45,pu1:PU('HB',42),pu2:NOPU,pu3:PU('HB',125),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('small')}),
+  mkBody('astrojet','Astro Jet-type (Gretsch)',BODY_PTS3.astrojet,false,{...GIB,head:'ref-h-gretsch',scale:625,frets:22,pocket:45,pu1:PU('HB',42),pu2:NOPU,pu3:PU('HB',125),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('small')}),
   mkBody('lpjsc','LP Junior-type (single cut)',BODY_PTS3.lpjsc,false,{...GIB,scale:628,frets:22,pocket:45,bridge:'wrap',pu1:PU('P90',38),pu2:NOPU,pu3:NOPU,ctrl:ctrlDef(2,'row','none','side'),pg:pgDef('small')}),
   mkBody('supersonic','Supersonic-type (Squier)',BODY_PTS3.supersonic,false,{...FEN,scale:610,frets:22,pocket:60,pu1:PU('HB',45),pu2:NOPU,pu3:PU('HB',135),ctrl:ctrlDef(2,'row','toggle3','top'),pg:pgDef('full',22,true)}),
-  mkBody('rick360','Rickenbacker 360-type (semi-hollow)',BODY_PTS3.rick360,false,{...GIB,scale:628,frets:24,pocket:45,inside:'semi',pu1:PU('SC',42),pu2:NOPU,pu3:PU('SC',128),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('small')}),
+  mkBody('rick360','Rickenbacker 360-type (semi-hollow)',BODY_PTS3.rick360,false,{...GIB,head:'ref-h-rick360',nutW:41.5,scale:628,frets:24,pocket:45,inside:'semi',pu1:PU('SC',42),pu2:NOPU,pu3:PU('SC',128),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('small')}),
   mkBody('coronet','Coronet-type (Epiphone, \'66)',BODY_PTS4.coronet,false,{...GIB,scale:628.6,frets:22,pocket:50,bridge:'wrap',pu1:PU('P90',47),pu2:NOPU,pu3:NOPU,ctrl:ctrlDef(2,'row','none','side'),pg:pgDef('small')}),
-  mkBody('duojet','Duo Jet-type (Gretsch)',BODY_PTS4.duojet,false,{...GIB,scale:625,frets:22,pocket:60,pu1:PU('HB',55),pu2:NOPU,pu3:PU('HB',146),ctrl:ctrlDef(3,'row','toggle3','side'),pg:pgDef('small')}),
-  mkBody('billybo','Jupiter Thunderbird-type (Gretsch Billy-Bo)',BODY_PTS4.billybo,false,{...GIB,scale:625,frets:22,heelW:49,pocket:60,pu1:PU('HB',55),pu2:NOPU,pu3:PU('HB',142),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('none')}),
+  mkBody('duojet','Duo Jet-type (Gretsch)',BODY_PTS4.duojet,false,{...GIB,head:'ref-h-gretsch',scale:625,frets:22,pocket:60,pu1:PU('HB',55),pu2:NOPU,pu3:PU('HB',146),ctrl:ctrlDef(3,'row','toggle3','side'),pg:pgDef('small')}),
+  mkBody('billybo','Jupiter Thunderbird-type (Gretsch Billy-Bo)',BODY_PTS4.billybo,false,{...GIB,head:'ref-h-gretsch',scale:625,frets:22,heelW:49,pocket:60,pu1:PU('HB',55),pu2:NOPU,pu3:PU('HB',142),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('none')}),
   mkBody('mockingbird','Mockingbird-type (B.C. Rich, bolt-on)',BODY_PTS4.mockingbird,false,{...GIB,scale:628.6,frets:24,pocket:66,pu1:PU('HB',38),pu2:NOPU,pu3:PU('HB',118),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('none')}),
   Object.assign(mkBody('rick4003','4003-type als gitaar (Rickenbacker-basvorm)',BODY_PTS4.rick4003,false,{...GIB,scale:628,frets:24,pocket:45,pu1:PU('SC',42),pu2:NOPU,pu3:PU('SC',128),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('small')}),{bassK:1/0.94}),   // als bas: terug op ware grootte
   mkBody('stratotone','Stratotone-type (Harmony, \'57)',BODY_PTS5.stratotone,false,{...GIB,head:'ref-h-stratotone',scale:638,nutW:45,frets:20,pocket:40,pu1:NOPU,pu2:NOPU,pu3:PU('SC',151),ctrl:ctrlDef(2,'row','none','side'),pg:{...pgDef('full',22),color:'zwart',edited:true,pts:[{x:-60,y:172.5},{x:-61,y:148.5},{x:-61,y:123.5},{x:-57.5,y:112.5},{x:-54,y:109},{x:-48.5,y:106.5},{x:-30,y:102.5},{x:-11.5,y:98},{x:-4,y:93.5},{x:3,y:87.5},{x:10.5,y:75},{x:18.5,y:46},{x:25.5,y:31.5},{x:35.5,y:22},{x:58.5,y:12},{x:66,y:4},{x:68.5,y:-5.5},{x:68.5,y:-28.5},{x:71,y:-35},{x:75,y:-40.5},{x:82,y:-44.5},{x:90.5,y:-45.5},{x:98.5,y:-43.5},{x:105.5,y:-38},{x:110.5,y:-32},{x:114,y:-22.5},{x:117.5,y:4},{x:114.5,y:34},{x:107.5,y:62},{x:98,y:84},{x:88.5,y:100.5},{x:79,y:116.5},{x:75,y:129},{x:75,y:139},{x:76.5,y:148},{x:84.5,y:164},{x:91.5,y:180.5},{x:91.5,y:189.5},{x:88,y:196.5},{x:81.5,y:199.5},{x:76,y:200},{x:61.5,y:193},{x:47.5,y:187},{x:30,y:183},{x:2,y:182.5},{x:-26,y:182},{x:-54,y:182.5},{x:-59,y:179.5}]}}),
   mkBody('cs356','CS-356-type (Gibson, semi)',BODY_PTS5.cs356,false,{...GIB,scale:628.7,frets:22,pocket:40,inside:'semi',head:'ref-h-lp',pu1:PU('HB',38),pu2:NOPU,pu3:PU('HB',143),pg:{...pgDef('small'),color:'schildpad'},sh:{type:'f',size:120,ang:6,side:'both',dx:0,dy:0,text:'SCG',pos:'auto'}}),
+  mkBody('es135','ES-135-type (Gibson, halfhol)',BODY_PTS8.es135,false,{...GIB,scale:628,frets:20,pocket:40,inside:'semi',head:'ref-h-lp',pu1:PU('HB',40),pu2:NOPU,pu3:PU('HB',132),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('none'),sh:{type:'f',size:150,ang:6,side:'both',dx:0,dy:0,text:'SCG',pos:'auto'}}),
   mkBody('longhorn','Longhorn-type (Danelectro, halfhol)',BODY_PTS6.longhorn,false,{...FEN,head:'ref-h-dano',join:'lijm',scale:635,nutW:44,frets:31,pocket:25,inside:'semi',bridge:'wrap',pu1:PU('SC',29),pu2:NOPU,pu3:PU('SC',79),ctrl:ctrlDef(2,'row','none','side'),pg:pgDef('none')}),
   mkBody('rd','RD-type (Gibson, 1978)',BODY_PTS6.rd,false,{...GIB,head:'ref-h-lp',scale:628.6,frets:22,pocket:40,pu1:PU('HB',39),pu2:NOPU,pu3:PU('HB',145),ctrl:ctrlDef(4,'square','toggle3','side'),pg:{...pgDef('full',20),color:'zwart'}}),
   mkBody('starcaster','Starcaster-type (Fender, halfhol)',BODY_PTS6.starcaster,false,{...FEN,head:'ref-h-starcaster',scale:648,nutW:42,frets:22,pocket:60,inside:'semi',bridge:'hard',pu1:PU('HB',46),pu2:NOPU,pu3:PU('HB',141),ctrl:ctrlDef(5,'square','toggle3','side'),pg:{...pgDef('small'),color:'zwart'},sh:{type:'f',size:140,ang:6,side:'both',dx:0,dy:0,text:'SCG',pos:'auto'}}),
@@ -1080,8 +1177,8 @@ function REFS(){ const B=BODY_PTS; return [
   mkBody('bison','Bison-type (Burns, 1965)',BODY_PTS6.bison,false,{...FEN,head:'ref-h-bison',scale:622,nutW:43,frets:22,pocket:76,pu1:PU('SC',42),pu2:PU('SC',98),pu3:PU('SC',154),ctrl:ctrlDef(3,'row','toggle3','side'),pg:{...pgDef('full',22),color:'parel'}}),
   mkBody('firebirdnr','Firebird non-reverse-type (Gibson)',BODY_PTS6.firebirdnr,false,{...GIB,head:'ref-h-firebirdnr',scale:628.7,nutW:41,frets:22,pocket:40,bridge:'trem',pu1:PU('P90',52),pu2:PU('P90',97),pu3:PU('P90',141),ctrl:ctrlDef(4,'square','toggle3','side'),pg:pgDef('full',22)}),
   mkBody('jaguar','Jaguar-type (zelfde body als de Jazzmaster)',B.jm,false,{...FEN,scale:610,frets:22,pu1:PU('SC',40,-6),pu2:NOPU,pu3:PU('SC',145),ctrl:ctrlDef(4,'row','blade3','top'),pg:pgDef('full',22,true)}),
-  mkBody('stingray','StingRay-type gitaar (Music Man)',BODY_PTS2.stingray,false,{...FEN,scale:648,frets:22,pocket:40,pu1:PU('HB',40),pu2:NOPU,pu3:PU('HB',140),pg:pgDef('full',22,true)}),
-  Object.assign(mkBody('violin','Vioolbas-type (Höfner 500/1)',BODY_PTS7.violin,false,{...BASS,head:'ref-h-lp',join:'lijm',wood:'vuren',scale:762,frets:22,nutW:42,heelW:56,spNut:31,spBridge:54,pocket:40,inside:'semi',pu1:PU('MINI',43),pu2:NOPU,pu3:PU('MINI',183),ctrl:{...ctrlDef(2,'row','none','side'),edited:true,items:[{t:'knob',x:106,y:-55},{t:'knob',x:66,y:-103}]},pg:{...pgDef('full',20),color:'parel',edited:true,pts:[{x:30.0,y:251.5},{x:45.0,y:233.5},{x:71.5,y:217.5},{x:93.0,y:187.5},{x:97.5,y:161.5},{x:93.0,y:132.0},{x:72.0,y:109.0},{x:67.0,y:82.5},{x:71.5,y:57.0},{x:81.0,y:39.5},{x:64.5,y:29.5},{x:52.5,y:13.0},{x:39.5,y:13.0},{x:39.5,y:161.5},{x:30.0,y:203.5}]}}),{noPgG:1}),
+  mkBody('stingray','StingRay-type gitaar (Music Man)',BODY_PTS2.stingray,false,{...FEN,head:'ref-h-mm42',scale:648,frets:22,pocket:40,pu1:PU('HB',40),pu2:NOPU,pu3:PU('HB',140),pg:pgDef('full',22,true)}),
+  Object.assign(mkBody('violin','Vioolbas-type (Höfner 500/1)',BODY_PTS7.violin,false,{...BASS,head:'ref-h-hofner',join:'lijm',wood:'vuren',scale:762,frets:22,nutW:42,heelW:56,spNut:31,spBridge:54,pocket:40,inside:'semi',pu1:PU('MINI',43),pu2:NOPU,pu3:PU('MINI',183),ctrl:{...ctrlDef(2,'row','none','side'),edited:true,items:[{t:'knob',x:106,y:-55},{t:'knob',x:66,y:-103}]},pg:{...pgDef('full',20),color:'parel',edited:true,pts:[{x:30.0,y:251.5},{x:45.0,y:233.5},{x:71.5,y:217.5},{x:93.0,y:187.5},{x:97.5,y:161.5},{x:93.0,y:132.0},{x:72.0,y:109.0},{x:67.0,y:82.5},{x:71.5,y:57.0},{x:81.0,y:39.5},{x:64.5,y:29.5},{x:52.5,y:13.0},{x:39.5,y:13.0},{x:39.5,y:161.5},{x:30.0,y:203.5}]}}),{noPgG:1}),
   mkBody('fly','Fly-type (Parker)',BODY_PTS7.fly,false,{...FEN,head:'ref-h-n-spits',join:'lijm',wood:'vuren',scale:647.7,frets:24,nutW:42,heelW:56,pocket:59,spNut:35,spBridge:54,bridge:'hard',pu1:PU('HB',41),pu2:PU('SC',97),pu3:PU('SC',143),ctrl:ctrlDef(4,'row','toggle3','side'),pg:pgDef('none')}),
   mkBody('ml','ML-type (Dean)',BODY_PTS7.ml,false,{...GIB,head:'ref-h-v83',scale:629,frets:22,nutW:43,heelW:56,pocket:60,pu1:PU('HB',39),pu2:NOPU,pu3:PU('HB',148),ctrl:ctrlDef(3,'row','toggle3','side'),pg:pgDef('none')}),
   mkBody('viking','Viking-type (Hagström, halfhol)',BODY_PTS7.viking,false,{...GIB,head:'ref-h-lp',scale:629,frets:22,nutW:43,heelW:56,pocket:55,inside:'semi',pu1:PU('HB',45),pu2:NOPU,pu3:PU('HB',134),ctrl:ctrlDef(4,'square','toggle3','side'),pg:pgDef('small'),sh:{type:'f',size:130,ang:6,side:'both',dx:0,dy:0,text:'SCG',pos:'auto'}}),
@@ -1113,6 +1210,11 @@ mkHeadR('rick4003','4003-type baskop (Rickenbacker, 2+2)','bass',{strings:4}),
   mkHeadR('tiger','Tiger-type kop (Doug Irwin, 3+3)','grover'),
   mkHeadR('v58','Flying V-type kop (\'58, 3+3)','kluson'),
   mkHeadR('v83','Flying V-type kop (\'83, puntig, 3+3)','grover'),
+  mkHeadR('gretsch','Gretsch-type kop (3+3)','grover'),
+  mkHeadR('rick360','Rickenbacker-type kop (360, 3+3)','kluson'),
+  mkHeadR('mm42','Music Man-type kop (4+2)','grover'),
+  mkHeadR('hofner','Höfner-type vioolbaskop (2+2)','kluson',{strings:4}),
+  mkHeadR('stingray','StingRay-type baskop (3+1)','bass',{strings:4}),
   mkHead('h-martin','Recht 3+3 (akoestisch-type, benadering)',[[0,190],[34,190],[38,182],[35,40],[24,6],[21.5,0,1],[0,0,1]],true,{tuner:'grover',nutW:43,layout:'split',first:45,spacing:45,xoff:22}),
   mkHead('h-bass','Bas-kop (4 op rij, benadering)',[[-20.5,0,1],[20.5,0,1],[28,25],[52,60],[48,100],[40,140],[48,190],[50,220],[35,240],[0,238],[-30,230],[-45,210],[-47,140],[-45,60],[-35,25]],false,{tuner:'bass',strings:4,nutW:41,spNut:30,layout:'inline',first:60,spacing:42,xoff:-14,slant:2}),
   mkBody('n-blad','Blad (natuur)',natB([[30,250,1],[52,240,0],[76,222,0],[96,200,0],[110,176,0],[116,148,0],[122,112,0],[140,66,0],[154,18,0],[154,-36,0],[138,-86,0],[108,-130,0],[68,-168,0],[30,-196,0]],[[30,250,1],[60,248,0],[92,236,0],[112,210,0],[118,172,0],[112,132,0],[120,92,0],[142,48,0],[160,2,0],[163,-48,0],[150,-96,0],[124,-138,0],[84,-172,0],[44,-196,0]],[[-6,-214,1]][0]),false,{...GIB,wood:'vuren',pg:pgDef('none')}),
@@ -1158,7 +1260,7 @@ const CMP=matchMedia('(max-width:900px),(max-height:520px)');
 if (CMP.matches && matchMedia('(pointer:coarse)').matches && !lib.view.cmpInit){ lib.view.cmpInit=true; lib.view.grid=false; lib.view.dims=false; lib.view.wline=false; }
 function setMenu(on){ const b=document.body; if(b.classList.contains('menu')===!!on) return; b.classList.toggle('menu',!!on); resize(); render(); }
 function setSheet(on){ document.body.classList.toggle('sheet',!!on); pillUI(); fit(); if(lib.view.sheet!==!!on){ lib.view.sheet=!!on; save(); } }
-function pillUI(){ const on=document.body.classList.contains('sheet'), p=$('#pill'); if(!p) return; p.textContent=on?'▾':'▴ Instellingen'; const pu=$('#pillUse'); pu.style.display=((D().ref||D().lock)&&!on)?'':'none'; pu.textContent=D().ref?tr('Gebruik als startpunt'):'🔒 Bewerk een kopie'; }
+function pillUI(){ const on=document.body.classList.contains('sheet'), p=$('#pill'); if(!p) return; p.textContent=on?'▾ Sluiten':'▴ Instellingen'; const pu=$('#pillUse'); pu.style.display=((D().ref||D().lock)&&!on)?'':'none'; pu.textContent=D().ref?tr('Gebruik als startpunt'):'🔒 Bewerk een kopie'; }
 let saveT = null;
 function save(){
   clearTimeout(saveT);
@@ -2179,7 +2281,7 @@ let view = {s:1.2,cx:0,cy:0}, W=800, H=600;
 function isLeft(d){ if(!d) return false; if(d.ref||!d.set||d.set.lefty==null) return !!(typeof lib!=='undefined'&&lib.view&&lib.view.lefty); return !!d.set.lefty; }
 let LEFT=false;
 const MIRG=(w)=>`<g transform="matrix(-1 0 0 1 ${(+w).toFixed(2)} 0)">`;
-let sel=-1, mode='edit', hover=null, measure=null, calib=null, drag=null, blockMsg='';
+let sel=-1, mode='edit', hover=null, measure=null, calib=null, drag=null, blockMsg='', dragTip=null, tapStart=null, lastBlock='';
 const toS = (x,y) => [W/2+(LEFT?-1:1)*(x-view.cx)*view.s, H/2-(y-view.cy)*view.s];
 const toW = (sx,sy) => ({x:view.cx+(LEFT?-1:1)*(sx-W/2)/view.s, y:view.cy-(sy-H/2)/view.s});
 function resize(){ const r=svg.getBoundingClientRect(); W=r.width; H=r.height; }
@@ -2221,7 +2323,7 @@ function render(){
   }
   if (d.bg && d.bg.show!==false){ const b=d.bg, p=toS(b.x,b.y), k=b.scale*s; o+=`<image href="${b.src}" width="${b.w}" height="${b.h}" opacity="${b.op}" transform="translate(${p[0]} ${p[1]}) scale(${k}) rotate(${b.rot} ${b.w/2} ${b.h/2})"/>`; }
   o+=`<line x1="${toS(0,0)[0]}" y1="0" x2="${toS(0,0)[0]}" y2="${H}" stroke="#c9a68c" stroke-dasharray="8 5" stroke-width="1"/>`;
-  if (v.ghost){ const gd=lib.designs.find(x=>x.id===v.ghost); if(gd){ o+=`<path d="${pathD(geom(gd).segs)}" fill="none" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="6 4"/>`; } }
+  if (v.ghost){ const gd=lib.designs.find(x=>x.id===v.ghost); if(gd){ o+=`<path d="${pathD(geom(gd).segs)}" fill="none" stroke="#5e3f57" stroke-opacity=".8" stroke-width="1.8" stroke-dasharray="7 4"/>`; } }
   o+=`<path d="${pathD(g.segs)}" fill="#f3e6d6" fill-opacity="${d.bg&&d.bg.show!==false?0.35:0.9}" stroke="none"/>`;
   o += d.type==='body' ? bodyOverlay(d,g) : headOverlay(d,g);
   o+=`<path d="${pathD(g.segs)}" fill="none" stroke="#1f1c18" stroke-width="2"/>`;
@@ -2249,7 +2351,16 @@ function render(){
   }
   if (measure){ const {a,b}=measure; o+=L_(a.x,a.y,b.x,b.y,'stroke="#2f6f8f" stroke-width="2"'); const m=toS((a.x+b.x)/2,(a.y+b.y)/2); o+=label(m[0],m[1]-16,`${fmt(Math.hypot(b.x-a.x,b.y-a.y))} mm  (↔ ${fmt(Math.abs(b.x-a.x))} · ↕ ${fmt(Math.abs(b.y-a.y))})`); }
   if (calib && calib.length===1){ const p=toS(calib[0].x,calib[0].y); o+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="none" stroke="#c0392b" stroke-width="2"/>`; }
+  // tijdens het slepen: je ziet welk punt je vasthebt en waar je vinger staat, ook als je vinger het punt bedekt
+  if (drag && drag.kind==='pt' && sel>=0 && tgt.pts[sel]){ const q=toS(tgt.pts[sel].x,tgt.pts[sel].y); o+=`<circle cx="${q[0]}" cy="${q[1]}" r="13" fill="none" stroke="#b5541c" stroke-width="2" stroke-dasharray="3 3" opacity=".9"/>`; }
+  if (dragTip && drag && drag.kind!=='pan' && drag.kind!=='measure'){
+    const sx=dragTip.sx, sy=dragTip.sy, x1=Math.max(2,sx-16), x2=Math.min(W-2,sx+16), y1=Math.max(2,sy-16), y2=Math.min(H-2,sy+16);
+    o+=`<g pointer-events="none" opacity=".85"><line x1="${x1}" y1="${sy}" x2="${x2}" y2="${sy}" stroke="#b5541c" stroke-width="1" stroke-dasharray="3 3"/><line x1="${sx}" y1="${y1}" x2="${sx}" y2="${y2}" stroke="#b5541c" stroke-width="1" stroke-dasharray="3 3"/><circle cx="${sx}" cy="${sy}" r="12" fill="none" stroke="#b5541c" stroke-width="1.2"/></g>`;
+    const pw=toW(sx,sy), txt=(drag.kind==='pt'&&sel>=0?`Punt ${sel+1} · `:'')+`${fmt(pw.x)} · ${fmt(pw.y)} mm`, right=sx>W-190;
+    o+=label(right?sx-18:sx+18, sy+30, txt, '#b5541c', right?'end':'start');
+  }
   svg.innerHTML=o;
+  if (blockMsg && blockMsg!==lastBlock){ lastBlock=blockMsg; buzz(24); } else if(!blockMsg) lastBlock='';
   $('#cursor').innerHTML = hover ? `x <b>${fmt(hover.x)}</b> · y <b>${fmt(hover.y)}</b> mm` : '—';
   document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
   $('#modeGrp').classList.toggle('keep',mode!=='edit'); $('#tgtGrp').classList.toggle('keep',!!tgt.isPG);
@@ -2412,7 +2523,7 @@ const PRESETS={
   sbas:['Eén bas-soapbar, 2 knoppen (strak)',{bridge:'bass',pu1:PU('BASS',75),pu2:NOPU,pu3:NOPU,ctrl:ctrlDef(2,'row','none','side')},1],
   nbas:['Alleen de vorm (bas, geen hardware)',{bridge:'none',pu1:NOPU,pu2:NOPU,pu3:NOPU,ctrl:ctrlDef(0,'row','none','side')},1]
 };
-const REF_FOTO=['cg','ml','viking','fly','violin','longhorn','rd','starcaster','teardrop','phantom','bison','firebirdnr','h-starcaster','h-teardrop','h-bison','h-firebirdnr','h-tbird','i5t','asher','turner','h-tiger','h-turner','iceman','revstar','l5','stingray'];
+const REF_FOTO=['cg','ml','viking','fly','es135','violin','longhorn','rd','starcaster','teardrop','phantom','bison','firebirdnr','h-starcaster','h-teardrop','h-bison','h-firebirdnr','h-tbird','i5t','asher','turner','h-tiger','h-turner','iceman','revstar','l5','stingray','yamsg','airline','stvincent','bodiddley','h-gretsch','h-rick360','h-mm42','h-hofner','h-stingray'];
 const REF_WHY={turner:'Rick Turner tekende de Model 1 klein en rond, met één humbucker in een ronde opening. De hals gaat vroeg in de body (rond fret 16), zodat je hoog bij de frets kunt. '};
 // 19/11: het kaartje "Referentievorm" ook in het Engels (stond in de Engelse Forma nog in het Nederlands)
 const LG=(nl,en)=>EN?en:nl;
@@ -2575,10 +2686,10 @@ function shPic(k){ if(k==='none') return '<svg viewBox="0 0 40 50"><path d="M8 8
 function pgHTML(){ return `<section><h2>Pickguard</h2>
       <div class="ideas bouw">${Object.entries(PG_STYLES).map(([k,v])=>`<button class="idea" data-act="pgStyle" data-k="${k}" title="${v[1]}">${pgPic(k)}${v[0]}</button>`).join('')}</div>
       <div id="pgOpts"><div class="row" id="pgInRow"></div>${num('set.pg.margin','Afstand tot de rand','mm',0.5,'data-after="pg"')}${num('set.pg.bottom','Onderkant (boven het zadel)','mm',1,'data-after="pg"')}${chk('set.pg.knobs','Knoppen op de pickguard','data-after="pg"')}${chk('set.pg.toFb','Tot tegen de toets (zoals een SG, gelijmde hals)','data-after="pg"')}${chk('set.pg.facet','Hoekig (rechte lijnen)','data-after="pg"')}${num('set.pg.tilt','Onderkant schuin (+ baskant hoger)','mm',1,'data-after="pg"')}${num('set.pg.curve','Onderkant hol (+) of bol (−)','mm',1,'data-after="pg"')}${num('set.pg.inset','Breder (+) of smaller','mm',1,'data-after="pg"')}${chk('set.pg.screws','Schroefgaten')}<div id="pgHoney">${chk('set.pg.honey','Honingraatvenster')}<div id="pgHoneyC">${num('set.pg.honeyC','Celgrootte','mm',1)}</div><p class="hint" id="pgHoneyState"></p></div>
-      <div class="btns"><button data-act="pgNew">✨ Nieuwe pickguard</button><button data-act="pgVary">🎲 Variatie</button><button data-act="tgtPG">Vorm aanpassen</button><button data-act="pgRegen">Opnieuw genereren</button><button data-act="pgSvg">Pickguard SVG</button></div>
-      <p class="hint" id="pgState"></p></div></section>`; }
+      <div class="btns"><button data-act="pgNew">✨ Nieuwe pickguard</button><button data-act="pgVary">🎲 Variatie</button><button data-act="tgtPG" data-lv="h">Vorm aanpassen</button><button data-act="pgRegen">Opnieuw genereren</button><button data-act="pgSvg" data-lv="h">Pickguard SVG</button></div>
+      <p class="hint" id="pgState" data-lv="n"></p></div></section>`; }
 function holesHTML(){ return `<section><h2>Klankgaten</h2><div class="ideas bouw sh">${['none',...Object.keys(SH_TYPES)].map(k=>`<button class="idea" data-act="shType" data-k="${k}">${shPic(k)}${k==='none'?'Geen':SH_TYPES[k].n}</button>`).join('')}</div>
-  <div id="shOpts" style="margin-top:8px"><div class="btns" style="margin-bottom:6px"><button data-act="shPlay" title="Een andere maat, breedte en kanteling, altijd binnen wat goed te bouwen is">🎲 Speel ermee</button></div>${num('set.sh.size','Lengte','mm',1)}${num('set.sh.wf','Breedte','×',0.05)}<div id="shGrill">${sel_('set.sh.gs','Vorm van het rooster',GRILL_SHAPES)}</div><div id="shHoney">${num('set.sh.hc','Celgrootte','mm',1)}</div><div id="shMorse"><div id="shMd">${num('set.sh.md','Grootte van de punten','×',0.05)}</div>${num('set.sh.mw','Breedte van de strepen','×',0.05)}${num('set.sh.mg','Ruimte ertussen','×',0.05)}</div><div class="row" id="shTxtRow"><label>Tekst in morse</label><input type="text" data-bind="set.sh.text" maxlength="12" style="width:110px;text-transform:uppercase"></div>${sel_('set.sh.flow','Meegolven met de rand',SH_FLOW)}${num('set.sh.ang','Kanteling','°',1)}${sel_('set.sh.side','Welke kant',{both:'Beide',bass:'Bas',treble:'Diskant'})}${sel_('set.sh.pos','Plaats',SH_POS)}<div id="shNudge">${num('set.sh.dx','Naar buiten (+) of binnen','mm',1)}${num('set.sh.dy','Omhoog (+) of omlaag','mm',1)}</div><div id="shFree">${num('set.sh.fx','Afstand tot de middellijn','mm',1)}${num('set.sh.fy','Hoogte boven het zadel','mm',1)}</div><p class="hint" id="shState"></p></div></section>`; }
+  <div id="shOpts" style="margin-top:8px"><div class="btns" style="margin-bottom:6px"><button data-act="shPlay" title="Een andere maat, breedte en kanteling, altijd binnen wat goed te bouwen is">🎲 Speel ermee</button></div>${num('set.sh.size','Lengte','mm',1)}${num('set.sh.wf','Breedte','×',0.05)}<div id="shGrill">${sel_('set.sh.gs','Vorm van het rooster',GRILL_SHAPES)}</div><div id="shHoney">${num('set.sh.hc','Celgrootte','mm',1)}</div><div id="shMorse"><div id="shMd">${num('set.sh.md','Grootte van de punten','×',0.05)}</div>${num('set.sh.mw','Breedte van de strepen','×',0.05)}${num('set.sh.mg','Ruimte ertussen','×',0.05)}</div><div class="row" id="shTxtRow"><label>Tekst in morse</label><input type="text" data-bind="set.sh.text" maxlength="12" style="width:110px;text-transform:uppercase"></div>${sel_('set.sh.flow','Meegolven met de rand',SH_FLOW)}${num('set.sh.ang','Kanteling','°',1)}${sel_('set.sh.side','Welke kant',{both:'Beide',bass:'Bas',treble:'Diskant'})}${sel_('set.sh.pos','Plaats',SH_POS)}<div id="shNudge">${num('set.sh.dx','Naar buiten (+) of binnen','mm',1)}${num('set.sh.dy','Omhoog (+) of omlaag','mm',1)}</div><div id="shFree">${num('set.sh.fx','Afstand tot de middellijn','mm',1)}${num('set.sh.fy','Hoogte boven het zadel','mm',1)}</div><p class="hint" id="shState" data-lv="n"></p></div></section>`; }
 function shState(d){ const H=holePolys(d); if(!H.length) return ''; const s=d.set, k=Math.min(...H.map(h=>h.k)), out=[];
   if(s.sh.pos==='free'){ const mv=Math.max(...H.map(h=>h.moved||0)); out.push(mv?`Je plek viel buiten de holte: Forma schoof de klankgaten ${mv} mm op tot ze erin passen.`:'Op de plek die je zelf koos: Forma houdt ze in de holte en waarschuwt als iets botst.'); }
   else { out.push(LG('Tip: sleep een klankgat op de tekening naar waar je het wilt.','Tip: drag a sound hole on the drawing to where you want it.')); if(H.some(h=>h.single)) out.push(`Maar één klankgat, aan de ${H[0].side>0?'diskant':'bas'}kant: gespiegeld was er geen vrije plek.`);
@@ -2609,66 +2720,123 @@ const thickNear=t=>THICKS.reduce((b,x)=>Math.abs(x[0]-t)<Math.abs(b[0]-t)?x:b,TH
 // Forma (light): enkel de keuze solid of chambered (Tom, 13/11/2026). Klankgaten vragen een kamer.
 function bodyTypeHTML(){ const ic=k=>`<svg viewBox="0 0 60 50"><path d="M4 12H56V38H4Z" fill="#f4efe7" stroke="#6b6257"/>${k==='semi'?'<path d="M10 16H22V34H10ZM38 16H50V34H38Z" fill="#fff" stroke="#6b6257"/>':k==='light'?'<path d="M12 18H22V32H12ZM38 18H48V32H38Z" fill="#fff" stroke="#6b6257" stroke-dasharray="2 2"/>':''}</svg>`;
   // 21/11 (Tom, Decision 025): drie bodysoorten. Met kamers = de motor 'light' (rand 30 mm, vleugels voor 55 % hol, de top blijft dicht).
-  return `<p class="hint" style="margin:6px 0 4px"><b>Body</b></p><div class="ideas bouw">${[['solid','Solid body','Massief hout, geen kamers'],['light','Met kamers (chambered)','Verborgen kamers onder een dichte top: lichter'],['semi','Chambered (semi-hollow)','Holle vleugels met een massief middenblok: nodig voor echte klankgaten']].map(([k,n,t])=>`<button class="idea" data-act="inside" data-k="${k}" title="${t}">${ic(k)}${n}<small style="display:block;opacity:.85">${k==='semi'?'nodig voor klankgaten':k==='light'?'lichter, de top blijft dicht':'zoals de meeste elektrische'}</small></button>`).join('')}</div><p class="hint" style="margin:8px 0 4px"><b>Dikte</b></p>${thickHTML()}<p class="hint">Dikker is meer hout en gewicht, zoals een Les Paul. Dunner is lichter en ligt dichter tegen je lijf, zoals een SG.</p>`; }
+  return `<div class="ideas bouw">${[['solid','Solid body','Massief hout, geen kamers'],['light','Met kamers (chambered)','Verborgen kamers onder een dichte top: lichter'],['semi','Chambered (semi-hollow)','Holle vleugels met een massief middenblok: nodig voor echte klankgaten']].map(([k,n,t])=>`<button class="idea" data-act="inside" data-k="${k}" title="${t}">${ic(k)}${n}<small style="display:block;opacity:.85">${k==='semi'?'nodig voor klankgaten':k==='light'?'lichter, de top blijft dicht':'zoals de meeste elektrische'}</small></button>`).join('')}</div><p class="hint" style="margin:8px 0 4px"><b>Dikte</b></p>${thickHTML()}<p class="hint">Dikker is meer hout en gewicht, zoals een Les Paul. Dunner is lichter en ligt dichter tegen je lijf, zoals een SG.</p>`; }
 const TOG_IC={g:'<svg viewBox="0 0 24 24"><rect x="10.5" y="1" width="3" height="3" rx="1"/><rect x="11.2" y="3" width="1.6" height="10"/><circle cx="12" cy="14.6" r="3.6"/><circle cx="12" cy="19" r="4.4"/></svg>',
   b:'<svg viewBox="0 0 24 24"><rect x="10.8" y="0.5" width="2.4" height="2.6" rx="1"/><rect x="11.3" y="2.5" width="1.4" height="13"/><circle cx="12" cy="16.8" r="3"/><circle cx="12" cy="20.4" r="3.4"/></svg>',
   r:'<svg viewBox="0 0 24 24"><rect x="1" y="10.5" width="3" height="3" rx="1"/><rect x="3" y="11.2" width="10" height="1.6"/><circle cx="14.6" cy="12" r="3.6"/><circle cx="19" cy="12" r="4.4"/></svg>',
   l:'<svg viewBox="0 0 24 24"><g transform="translate(24 0) scale(-1 1)"><rect x="1" y="10.5" width="3" height="3" rx="1"/><rect x="3" y="11.2" width="10" height="1.6"/><circle cx="14.6" cy="12" r="3.6"/><circle cx="19" cy="12" r="4.4"/></g></svg>'};
 function togHTML(attr,opts,cur){ return `<div class="tog" role="group">${opts.map(([k,n,v])=>`<button type="button" ${attr}="${v}" class="${cur===k?'on':''}" aria-pressed="${cur===k}">${TOG_IC[k]}${n}</button>`).join('')}</div>`; }
 function bouwHTML(){ const ins=k=>`<svg viewBox="0 0 60 50"><path d="M4 12H56V38H4Z" fill="#f4efe7" stroke="#6b6257"/>${k==='semi'?'<path d="M10 16H22V34H10ZM38 16H50V34H38Z" fill="#fff" stroke="#6b6257"/>':k==='light'?'<path d="M10 16H22V34H10ZM38 16H50V34H38Z" fill="#fff" stroke="#6b6257" stroke-dasharray="3 2"/><path d="M4 12H56" stroke="#6b6257" stroke-width="2.5"/>':''}</svg>`;
-  return `<section><h2>Hout en kamers</h2><p class="hint">Voor het gewicht en de balans. De kamers worden getekend en gaan mee in het freesplan.</p><div class="ideas bouw">${Object.entries(INSIDES).map(([k,v])=>`<button class="idea" data-act="inside" data-k="${k}" title="${v[1]}">${ins(k)}${v[0]}</button>`).join('')}</div>
+  return `<section><h2>Kamers, dikte en hout</h2><p class="hint">Voor het gewicht en de balans. De kamers worden getekend en gaan mee in het freesplan.</p><div class="ideas bouw">${Object.entries(INSIDES).map(([k,v])=>`<button class="idea" data-act="inside" data-k="${k}" title="${v[1]}">${ins(k)}${v[0]}</button>`).join('')}</div>
     <p class="hint" style="margin:8px 0 4px"><b>Dikte</b> (ruwe keuze, daaronder fijn bij te stellen)</p>${thickHTML()}<div style="margin-top:8px">${num('set.thick','Dikte')}${sel_('set.wood','Bodyhout',SIXTO_WOOD(WOODS,D().set.wood,['vuren','grenen','mlam','sandwich','ander']))}${num('set.dens','Eigen dichtheid','g/cm³',0.01)}${sel_('set.neckWood','Halshout (voor de lijmnaad)',SIXTO_WOOD(NECK_WOOD,D().set.neckWood,['mlam','same']))}</div></section>`; }
 // 21/11 (blinde test B10, Tom): mensuur kiezen in Forma, in woorden. Zelfde weg als 'Gekende mensuur' in de Werkbank.
 const SCALE_L={g:[['609.6','24″'],['628.65','24,75″'],['635','25″'],['647.7','25,5″']],b:[['762','30″'],['812.8','32″'],['863.6','34″']]};
 function scaleLightHTML(d){ const L=SCALE_L[isBass(d)?'b':'g'], cur=L.reduce((b,x)=>Math.abs(+x[0]-d.set.scale)<Math.abs(+b[0]-d.set.scale)?x:b,L[0])[0];
   return `<div class="row" style="margin-top:8px"><label>Mensuur</label><select id="scaleLight">${L.map(([v,n])=>`<option value="${v}" ${v===cur?'selected':''}>${n}</option>`).join('')}</select></div><p class="hint">De lengte van de snaar die trilt. Korter: soepeler snaren. Langer: strakkere snaren.</p>`; }
+// ---------- ronde 2 (13/12/2026): het paneel in vaste groepen ----------
+// De volgorde volgt hoe een gitarist of bouwer denkt: Vorm -> Hals & kop -> Elektronica ->
+// Hout & afwerking -> Details. Op de browser zijn het inklapbare kaarten, op de telefoon is
+// elke groep een tab in de onderlade. Niets verandert van eigenaar: elk veld houdt zijn
+// data-bind, elke knop zijn data-act en elke lijst zijn id, dus rekenen, keuren, tekenen en
+// bewaren blijven exact hetzelfde werken.
+const GRP_NAME={
+  vorm:{light:'Vorm',normaal:'Vorm',high:'Vorm'},
+  hals:{light:'Hals & kop',normaal:'Hals & kop',high:'Hals & kop'},
+  elek:{light:'Pickups & knoppen',normaal:'Elektronica',high:'Elektronica'},
+  hout:{light:'Hout & klank',normaal:'Hout & afwerking',high:'Hout & afwerking'},
+  kop:{light:'Kop & mechanieken',normaal:'Kop & mechanieken',high:'Kop & mechanieken'},
+  tech:{light:'Details',normaal:'Weergave & back-up',high:'Details & techniek'}};
+const GRP_SUB={
+  vorm:{light:'Zo voelt en past de gitaar',normaal:'Omtrek, comfort en model',high:'Omtrek, verhoudingen en comfort'},
+  hals:{light:'Mensuur en de kop die erop komt',normaal:'Mensuur, frets, halsverbinding en kop',high:'Mensuur, frets, halsverbinding en kopkeuze'},
+  elek:{light:'Brug, pickups, pickguard en knoppen',normaal:'Brug, pickups, pickguard, knoppen en jack',high:'Brug, pickups, pickguard, knoppen, schakelaar en jack'},
+  hout:{light:'Bodysoort, dikte en klankgaten',normaal:'Kamers, dikte, hout en klankgaten',high:'Kamers, dikte, hout, dichtheid en klankgaten'},
+  kop:{light:'Welke mechanieken en hoe schuin',normaal:'Patroon, type en kophoek',high:'Patroon, type, kophoek en posten'},
+  tech:{light:'Details',normaal:'Raster, achtergrond en back-up',high:'Alle maten, raster, achtergrond en back-up'}};
+const GRP_TAB={vorm:'Vorm',hals:'Hals',elek:{light:'Pickups',normaal:'Elektronica',high:'Elektronica'},hout:'Hout',kop:'Kop',tech:'Details'};
+const GRP_ORDER={body:['vorm','hals','elek','hout','tech'],headstock:['vorm','kop','tech']};
+const grpT=k=>GRP_NAME[k][APP_LEVEL]||GRP_NAME[k].high;
+const grpS=k=>GRP_SUB[k][APP_LEVEL]||GRP_SUB[k].high;
+const grpTab=k=>(GRP_TAB[k]&&GRP_TAB[k][APP_LEVEL])||GRP_TAB[k]||grpT(k);
+const grpShown=k=>!(LIGHT&&k==='tech');   // in Forma zijn de technische details verborgen; het blok blijft wel in de pagina staan (postRows en info leven daar)
 function buildPanel(){
-  const d=D(), v=lib.view; let h='';
-  if (d.type==='body') h+=`<nav id="stepNav">${(APP_LEVEL==='light'?[['V','Vorm'],['2','Pickups'],['3','Pickguard'],['5','Klankgaten'],['6','Knoppen'],['7','Kop']]:[['V','Vorm'],['1','1 Hals'],['2','2 Pickups'],['3','3 Pickguard'],['4','4 Hout'],['5','5 Klankgaten'],['6','6 Knoppen'],['7','7 Kop']]).map(([k,n])=>`<button type="button" data-nav-go="${k}">${n}</button>`).join('')}</nav>`;
+  const d=D(), v=lib.view, isBody=d.type==='body', go=v.gopen||{};
+  const N=GRP_ORDER[d.type].filter(grpShown);
+  const grp=(k,inner,extra='')=>{ const open=go[k]==null?true:!!go[k];
+    return `<details class="grp" data-grp="${k}"${extra} ${open?'open':''}><summary><b>${APP_LEVEL!=='light'?`<span class="stepn">${N.indexOf(k)+1}</span>`:''}${grpT(k)}</b><span class="gsub">${grpS(k)}</span></summary><p class="gnote">${grpS(k)}</p>${inner}</details>`; };
+  let h='';
+  // op de telefoon opent het paneel als onderlade: bovenaan altijd een greep, de titel en Klaar
+  h+=`<div id="sheetBar"><b>Instellingen · ${isBody?'body':'kop'}</b><button type="button" data-act="fit" title="Hele vorm weer in beeld">Passend</button><button type="button" class="primary" data-act="pill">Klaar</button></div>`;
+  // de tabbalk: op de telefoon kies je hiermee een groep, op de browser spring je ernaartoe
+  h+=`<nav id="stepNav" role="tablist" aria-label="Groepen van de instellingen">${N.map(k=>`<button type="button" data-gtab="${k}" role="tab">${grpTab(k)}</button>`).join('')}<button type="button" data-grp-all title="Alle groepen in één keer openen of sluiten">Alles open</button></nav>`;
   if (d.ref) h+=`<section style="background:#fff7ef"><b>🔒 ${LG('Referentievorm','Reference shape')}</b><p class="hint">${refNote(d)}${LG('Om mee te vergelijken of als startpunt, niet om te kopiëren voor verkoop.','To compare with or to start from, not to copy for sale.')}</p><div class="btns"><button class="primary" data-act="dup">Gebruik als startpunt</button></div></section>`;
-  h+=`<section><div id="sum" class="sum"></div><div class="checks" id="checks"></div></section><details id="qBox" class="card" ${(v.qbox!=null?v.qbox:!CMP.matches)?'open':''}><summary>De queeste <span id="qSum" class="qsum"></span></summary><section><div id="playBox"></div></section></details>`;
   const tg=(act,opts)=>`<div class="tog" role="group">${opts.map(([k,n])=>`<button type="button" data-act="${act}" data-k="${k}">${TOG_IC[k==='g'||k==='b'?k:k]}${n}</button>`).join('')}</div>`;
-  if(!(LIGHT&&d.type!=='body')) h+=`<section class="handsec"><h2>Instrument</h2><div class="togs">${tg('inst',[['g','Gitaar'],['b','Bas']])}${tg('hand',[['r','Rechtshandig'],['l','Linkshandig']])}</div>${LIGHT&&d.type==='body'?scaleLightHTML(d):''}${d.type==='body'&&!d.ref?`<button type="button" class="swrow${bassSized(d)?' on':''}" data-act="bassSize" title="Optioneel: de body wordt groter en schuift naar de beste balans (ook bij een gitaar, om mee te experimenteren)"><span><b>Grotere body (basmaat)</b><small>${bassSized(d)?'Aan: tik om terug te gaan naar de vorige maat':'Groter en in balans voor een lange basmensuur'}</small></span><i></i></button>`:''}</section>`;
-  h+=`<section><h2 data-nav="V">${LIGHT&&d.type==='body'?'<span class="stepn">1</span>':''}Vorm</h2>
-    <div class="feel">${(d.type==='body'?[['lo','Onderbout'],['wa','Taille'],['up','Bovenbout'],['w','Breedte'],['l','Lengte']]:[['mi','Midden'],['to','Top'],['w','Breedte'],['l','Lengte']]).map(([k,n])=>`<div class="fr"><button data-act="feel" data-k="${k}-" aria-label="${n} kleiner">−</button><span>${n}</span><button data-act="feel" data-k="${k}+" aria-label="${n} groter">+</button></div>`).join('')}</div>
+  /* ---------- 1. Vorm: instrument, omtrek, gevoel, vormcheck ---------- */
+  let vG=`<section data-lv="n"><div id="sum" class="sum"></div><div class="checks" id="checks"></div></section>`;
+  if(!(LIGHT&&!isBody)) vG+=`<section class="handsec"><h2>${LIGHT?'Jouw instrument':'Instrument'}</h2><div class="togs">${tg('inst',[['g','Gitaar'],['b','Bas']])}${tg('hand',[['r','Rechtshandig'],['l','Linkshandig']])}</div>${isBody&&!d.ref?`<button type="button" class="swrow${bassSized(d)?' on':''}" data-act="bassSize" title="Optioneel: de body wordt groter en schuift naar de beste balans (ook bij een gitaar, om mee te experimenteren)"><span><b>Grotere body (basmaat)</b><small>${bassSized(d)?'Aan: tik om terug te gaan naar de vorige maat':'Groter en in balans voor een lange basmensuur'}</small></span><i></i></button>`:''}</section>`;
+  vG+=`<section><h2>Omtrek</h2>
+    <div class="feel">${(isBody?[['lo','Onderbout'],['wa','Taille'],['up','Bovenbout'],['w','Breedte'],['l','Lengte']]:[['mi','Midden'],['to','Top'],['w','Breedte'],['l','Lengte']]).map(([k,n])=>`<div class="fr"><button data-act="feel" data-k="${k}-" aria-label="${n} kleiner">−</button><span>${n}</span><button data-act="feel" data-k="${k}+" aria-label="${n} groter">+</button></div>`).join('')}</div>
     <div class="row"><label>Lijn: strak ↔ rond</label><input type="range" min="0.3" max="1.6" step="0.05" data-bind="tension" style="width:130px"></div>
     <div class="row"><label>Slepen: punt ↔ klei</label><input type="range" min="0" max="120" step="5" data-bind="view.soft" style="width:130px"></div>
     ${chk('sym','Symmetrisch')}
     <div class="btns"><button data-act="fair" title="Haalt bultjes en deukjes uit de lijn">Gladstrijken</button></div>
-    <div id="ptBox"></div>${LIGHT&&d.type==='body'?bodyTypeHTML():''}</section>`;
-  if (d.type==='body'){
-    const step=(n,tit,why)=>`<h2 data-nav="${n}"><span class="stepn">${LIGHT?({2:2,3:3,5:4,6:5,7:6}[n]||n):n}</span>${tit}</h2><p class="hint flow">${why}</p>`;   // Forma: doorlopend genummerd (Vorm is 1)
-    h+=`<p class="hint" style="margin:4px 2px 10px">De hardware kies je in deze volgorde. Elke stap houdt rekening met de stappen erboven; verander je iets bovenaan, dan schuift wat eronder automatisch mee.</p>`;
-    h+=`<section>${step(1,'Hals en mensuur','Legt vast waar de frets en het einde van de toets liggen. Daar mogen geen pickups komen.')}
+    <div id="ptBox" data-lv="n"></div></section>`;
+  vG+=`<details id="qBox" class="card" data-lv="n" ${(v.qbox!=null?v.qbox:!CMP.matches)?'open':''}><summary>Vormcheck <span id="qSum" class="qsum"></span></summary><section><div id="playBox"></div></section></details>`;
+  vG+=bouwersHTML();
+  /* ---------- 2. Hals & kop ---------- */
+  let hG='';
+  if(isBody){
+    hG+=`<section data-lv="n"><h2>Mensuur en frets</h2><p class="hint">Waar de frets en het einde van de toets liggen. Daar mogen geen pickups komen.</p>
       <div class="row"><label>Mensuur</label><input type="number" step="0.5" data-bind="set.scale"><span class="u">mm</span></div>
       <div class="row"><label>Mensuur in inch</label><input type="number" step="0.125" data-bind="scaleIn"><span class="u">inch</span></div>
       <div class="row"><label>Gekende mensuur</label><select id="scalePick"><option value="">eigen maat</option>${Object.entries(SCALES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
       ${num('set.frets','Aantal frets','',1)}
-      <div id="neckBox"></div></section>`;
-    h+=`<section>${step(2,'Brug en pickups','De brug ligt op het zadel (nulpunt). De pickups komen tussen de brug en het einde van de toets.')}
+    </section>`;
+    hG+=`<section data-lv="n"><h2>Halsverbinding</h2><div id="neckBox"></div></section>`;
+    if(LIGHT) hG+=`<section><h2>Mensuur en frets</h2>${scaleLightHTML(d)}</section>`;
+    hG+=`<section><h2>Kop</h2>
+      <div class="row"><label>Kop</label><select id="headSel" data-bind="set.head" style="max-width:210px"><option value="">Laatst geopende kop</option>${lib.designs.filter(x=>x.type==='headstock'&&(!x.ref||headFits(x,d))).sort((a,b)=>(!!a.ref)-(!!b.ref)).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div>
+      <div class="btns"><button data-act="editHead">Bewerk deze kop</button>${LIGHT?'':'<button data-act="render">🎨 Render</button>'}</div>${LIGHT?'<p class="hint">Kleur, hout en hardware kies je in 🎨 Bekijk en deel.</p>':''}</section>`;
+  } else {
+    hG+=`<section><h2>Mechanieken</h2>
+      ${sel_('set.layout','Patroon',{split:'Verdeeld (3 + 3)',mm:'4 + 2 (Music Man)',inline:'Op één rij (bas-kant)',rev:'Op één rij, omgekeerd (diskant-kant)',...(d.set.pat&&d.set.pat.length===d.set.strings?{custom:'Zoals het origineel'}:{})},'data-after="layout"')}
+      ${sel_('set.tuner','Type',TUN,'data-after="tuner"')}
+      ${sel_('set.pitch','Kophoek',{0:'Recht (Fender)',10:'10° (PRS)',14:'14° (Gibson nu)',17:'17° (Gibson vroeger)'})}
+      <div class="btns"><button data-act="resetPosts">Mechanieken opnieuw plaatsen</button></div>
+      <p class="hint" id="postState"></p><p class="hint" id="postWhy"></p></section>`;
+  }
+  /* ---------- 3. Elektronica ---------- */
+  let eG='';
+  if(isBody){
+    eG+=`<section><h2>Brug en pickups</h2><p class="hint" data-lv="n">De brug ligt op het zadel (nulpunt). De pickups komen tussen de brug en het einde van de toets.</p>
       <div class="row"><label>Snel kiezen</label><select id="hwPreset" style="max-width:210px"><option value="">— kies een opbouw —</option>${Object.entries(PRESETS).filter(([k,v])=>!!v[2]===isBass(d)).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('')}</select></div>
       ${sel_('set.bridge','Brug',Object.fromEntries(Object.entries(BRIDGES).filter(([k])=>isBass(d)?k==='bass'||k==='none':k!=='bass')))}
       <table class="tbl putbl"><tr><th></th><th>type</th><th>afstand</th><th>hoek</th></tr>
       ${(LIGHT?['pu3:Halspickup','pu2:Middenpickup','pu1:Brugpickup']:['pu3:Hals','pu2:Midden','pu1:Brug']).map(x=>{ const [k,n]=x.split(':'); return `<tr><td>${n}</td><td><select data-bind="set.${k}.t">${Object.entries(PUS).filter(([a])=>isBass(d)===BASS_PU.includes(a)||a==='none').map(([a,b])=>`<option value="${a}">${b[0]}</option>`).join('')}</select></td><td><input type="number" step="0.5" data-bind="set.${k}.d"></td><td><input type="number" step="1" data-bind="set.${k}.a" style="width:50px"></td></tr>`; }).join('')}</table>
       <p class="hint">${APP_LEVEL==='high'?'Afstand = midden pickup tot zadel (mm). ':''}Pickups sleep je op de tekening.</p></section>`;
-    h+=pgHTML().replace('<section><h2>Pickguard</h2>',`<section>${step(3,'Pickguard','Volgt de pickups en de brug. Kies je knoppen op de pickguard, dan groeit hij mee tot onder de knoppen.')}`);
-    h+=bouwHTML().replace('<section><h2>Hout en kamers</h2><p class="hint">Voor het gewicht en de balans. De kamers worden getekend en gaan mee in het freesplan.</p>',`<section>${step(4,'Hout en kamers','Voor gewicht en balans. De kamers bepalen waar klankgaten echt iets doen.')}`);
-    h+=holesHTML().replace('<section><h2>Klankgaten</h2>',`<section>${step(5,'Klankgaten','Boven de kamer, vrij van pickups, brug en pickguard. Eerst gespiegeld; lukt dat niet, dan één aan de vrije kant.')}${LIGHT?'<p class="hint">Halfhol: alle klankgaten. Met kamers: één klein klankgat. Massief: geen.</p>':''}`);
-    h+=`<section>${step(6,'Knoppen, schakelaar en jack','Komen als laatste: ze zoeken plaats rond pickups, brug, klankgaten en (als je dat kiest) op de pickguard.')}
+    eG+=pgHTML();
+    eG+=`<section><h2>Knoppen, schakelaar en jack</h2><p class="hint" data-lv="n">Komen als laatste: ze zoeken plaats rond pickups, brug, klankgaten en (als je dat kiest) op de pickguard.</p>
       <div class="fr fr1"><button data-act="knobN" data-k="-1" aria-label="Minder knoppen">−</button><span id="knobCount"></span><button data-act="knobN" data-k="1" aria-label="Meer knoppen">+</button></div>
       <div class="ideas" id="ideas"></div>
-      <div class="btns"><button data-act="knobSurprise">✨ Iets nieuws</button><button data-act="autoCtrl" id="knobBack">Terug naar het idee</button></div>
-      <p class="hint" id="ctrlState"></p>
+      <div class="btns"><button data-act="knobSurprise">✨ Iets nieuws</button><button data-act="autoCtrl" id="knobBack" data-lv="h">Terug naar het idee</button></div>
+      <p class="hint" id="ctrlState" data-lv="n"></p>
       ${sel_('set.ctrl.sw','Schakelaar',{none:'Geen',toggle3:'3-weg toggle',blade3:'3-weg schuif',blade5:'5-weg schuif'},'data-after="ctrl"')}
-      ${d.set.ctrl.sw!=='none'?sel_('set.ctrl.swPos','Plaats schakelaar',Object.assign({auto:'Vanzelf (beste plek)',bas:'Bovenste hoorn, baskant',dis:'Bovenste hoorn, diskant',pu:'Naast de pickups',knop:'In lijn met de knoppen'},d.set.ctrl.swPos==='zelf'?{zelf:'Zelf gekozen'}:{}),'data-after="ctrl"')+'<p class="hint" id="swHint">Sleep de schakelaar op de tekening om hem te verplaatsen.</p><p class="hint" id="swState" style="color:#b5541c"></p><div class="hint why" id="swWhy"></div>':''}
-      ${sel_('set.ctrl.jack','Jack',{side:'In de zijkant',top:'Op de top (cup of plaat)'},'data-after="ctrl"')}<div class="hint why" id="jackWhy"></div>
+      ${d.set.ctrl.sw!=='none'?sel_('set.ctrl.swPos','Plaats schakelaar',Object.assign({auto:'Vanzelf (beste plek)',bas:'Bovenste hoorn, baskant',dis:'Bovenste hoorn, diskant',pu:'Naast de pickups',knop:'In lijn met de knoppen'},d.set.ctrl.swPos==='zelf'?{zelf:'Zelf gekozen'}:{}),'data-after="ctrl"')+'<p class="hint" id="swHint">Sleep de schakelaar op de tekening om hem te verplaatsen.</p><p class="hint" id="swState" data-lv="n" style="color:#b5541c"></p><div class="hint why" id="swWhy" data-lv="n"></div>':''}
+      ${sel_('set.ctrl.jack','Jack',{side:'In de zijkant',top:'Op de top (cup of plaat)'},'data-after="ctrl"')}<div class="hint why" id="jackWhy" data-lv="n"></div>
       ${chk('set.ctrl.loose','Elke knop apart slepen')}
-      ${sel_('set.strapMode','Bovenste riemknop',{ideal:'Ideaal',trad:'Traditioneel'})}<p class="hint" id="strapState"></p></section>`;
-    h+=`<section>${step(7,'Kop en render','Welke kop bij deze body hoort, en hoe de hele gitaar eruitziet.')}
-      <div class="row"><label>Kop</label><select id="headSel" data-bind="set.head" style="max-width:210px"><option value="">Laatst geopende kop</option>${lib.designs.filter(x=>x.type==='headstock'&&(!x.ref||headFits(x,d))).sort((a,b)=>(!!a.ref)-(!!b.ref)).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div>
-      <div class="btns"><button data-act="editHead">Bewerk deze kop</button>${LIGHT?'':'<button data-act="render">🎨 Render</button>'}</div>${LIGHT?'<p class="hint">Kleur, hout en hardware kies je in 🎨 Bekijk en deel.</p>':''}</section>`;
-    h+=bouwersHTML();
-    h+=`<details id="techBox" ${v.tech?'open':''}><summary>Technische details</summary>
+      ${sel_('set.strapMode','Bovenste riemknop',{ideal:'Ideaal',trad:'Traditioneel'})}<p class="hint" id="strapState" data-lv="n"></p></section>`;
+  }
+  /* ---------- 4. Hout & afwerking ---------- */
+  let oG='';
+  if(isBody){
+    if(LIGHT) oG+=`<section><h2>Bodysoort en dikte</h2>${bodyTypeHTML()}</section>`;
+    oG+=bouwHTML().replace('<section>','<section data-lv="n">');
+    oG+=holesHTML();
+  }
+  /* ---------- 5. Details & techniek (in Forma verborgen, blijft in de pagina) ---------- */
+  let tG='';
+  if(isBody){
+    tG+=`<details id="techBox" data-lv="h" ${v.tech?'open':''}><summary>Alle maten <span class="qsum">technisch</span></summary>
       <section><h2>Maten</h2><div class="info" id="info"></div><p class="hint">Oranje velden kun je aanpassen: de vorm schaalt of schuift mee.</p></section>
       <section><h2>Hals &amp; snaren</h2>
       ${num('set.strings','Aantal snaren','',1,'min="1" max="12"')}
@@ -2679,15 +2847,9 @@ function buildPanel(){
       ${num('set.ctrl.n','Aantal knoppen','',1,'min="0" max="6" data-after="ctrl"')}
       ${num('set.ctrl.knobD','Knopdiameter','mm',0.5,'data-after="ctrl"')}
       </section>
-</details>`;
+    </details>`;
   } else {
-    h+=`<section><h2>Mechanieken</h2>
-      ${sel_('set.layout','Patroon',{split:'Verdeeld (3 + 3)',mm:'4 + 2 (Music Man)',inline:'Op één rij (bas-kant)',rev:'Op één rij, omgekeerd (diskant-kant)',...(d.set.pat&&d.set.pat.length===d.set.strings?{custom:'Zoals het origineel'}:{})},'data-after="layout"')}
-      ${sel_('set.tuner','Type',TUN,'data-after="tuner"')}
-      ${sel_('set.pitch','Kophoek',{0:'Recht (Fender)',10:'10° (PRS)',14:'14° (Gibson nu)',17:'17° (Gibson vroeger)'})}
-      <div class="btns"><button data-act="resetPosts">Mechanieken opnieuw plaatsen</button></div>
-      <p class="hint" id="postState"></p><p class="hint" id="postWhy"></p></section>
-      <details id="techBox" ${v.tech?'open':''}><summary>Technische details</summary>
+    tG+=`<details id="techBox" data-lv="h" ${v.tech?'open':''}><summary>Alle maten <span class="qsum">technisch</span></summary>
       <section><h2>Maten</h2><div class="info" id="info"></div></section>
       <section><h2>Hals bij de nut</h2>
       ${num('set.strings','Aantal snaren','',1,'min="1" max="12" data-after="layout"')}${num('set.nutW','Halsbreedte bij nut')}${num('set.spNut','Snaarafstand nut (buitenste)')}
@@ -2700,20 +2862,26 @@ function buildPanel(){
       <table class="tbl"><thead><tr><th>#</th><th>x</th><th>y</th><th>snaar langs</th></tr></thead><tbody id="postRows"></tbody></table></section>
       <section><h2>Spanstaaf</h2>${sel_('set.rod','Afstellen langs',{head:'De kop (achter de nut)',heel:'De hiel (body-kant)'},'data-after="layout"')}</section></details>`;
   }
-  h+=`<details id="viewBox" ${v.vw?'open':''}><summary>Weergave, achtergrond &amp; back-up</summary><section>
+  tG+=`<details id="viewBox" ${v.vw?'open':''}><summary>Beeld, foto en bestand <span class="qsum">raster, foto, bestand</span></summary><section>
     ${chk('view.grid','Raster')}${chk('view.dims','Maatlijnen')}${chk('view.hw','Hardware')}${chk('view.routes','Frezingen en kanalen')}
-    ${d.type==='body'?chk('view.pgShow','Pickguard')+chk('view.neck','Hals met frets')+chk('view.whole','Hele gitaar (met kop)','data-after="fit"'):''}
+    ${isBody?chk('view.pgShow','Pickguard')+chk('view.neck','Hals met frets')+chk('view.whole','Hele gitaar (met kop)','data-after="fit"'):''}
     ${chk('view.strings','Snaren')}${chk('view.wline','Breedte meten waar je wijst')}
     ${chk('view.snap','Punten op hele mm vastklikken')}
     <div class="row"><label>Vergelijk met</label><select data-bind="view.ghost" id="ghostSel" style="max-width:190px"></select></div></section>
     <section><h2>Achtergrond (schets of foto)</h2><div id="bgBox"></div></section>
     <section><h2>Back-up</h2><div class="btns"><button data-act="saveFile">Bewaren ↓</button><label for="fileIn" class="btnl">Inladen ↑</label></div>
     <p class="hint">Om ontwerpen van je laptop naar je iPhone te brengen: bewaar hier een back-up en laad die op het andere toestel in.</p></section></details>`;
+  h+=grp('vorm',vG);
+  if(isBody){ h+=grp('hals',hG)+grp('elek',eG)+grp('hout',oG); }
+  else { h+=grp('kop',hG); }
+  h+=grp('tech',tG,LIGHT?' data-lv="n"':'');
   P.innerHTML=h;
   P.querySelectorAll('#techBox,#viewBox').forEach(el=>el.addEventListener('toggle',()=>{ lib.view[el.id==='techBox'?'tech':'vw']=el.open; save(); }));
+  P.querySelectorAll('details.grp').forEach(el=>el.addEventListener('toggle',()=>{ if(CMP.matches) return; const g=lib.view.gopen||(lib.view.gopen={}); if(g[el.dataset.grp]!==el.open){ g[el.dataset.grp]=el.open; save(); }
+    const all=P.querySelector('#stepNav [data-grp-all]'); if(all) all.textContent=[...P.querySelectorAll('details.grp')].some(x=>!x.open)?'Alles openen':'Alles sluiten'; }));
   $('#ghostSel').innerHTML=`<option value="">— niets —</option>`+optionsFor(d.type,d.id);
   if (lib.view.ghost && !lib.designs.some(x=>x.id===lib.view.ghost&&x.type===d.type&&x.id!==d.id)) lib.view.ghost='';
-  panelKey=''; applyLock(); applyLevel();
+  panelKey=''; applyLock(); applyLevel(); applyGrp();
 }
 // korte samenvatting bovenaan: enkel wat je nodig hebt om te voelen of het klopt
 function sumHTML(d,g){
@@ -3197,15 +3365,17 @@ function toggleSym(on){
 
 // ================= interactie op de tekening =================
 const pointers=new Map(); let pinch=null, lastTap=null;
-const TR=matchMedia('(pointer:coarse)').matches?1.8:1; // grotere raakzone voor vingers
+const COARSE=matchMedia('(pointer:coarse)').matches;
+const TR=COARSE?1.8:1; // grotere raakzone voor vingers
+const buzz=ms=>{ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }; // korte tik als je iets vastpakt of iets niet past
 function evW(e){ const r=svg.getBoundingClientRect(); return {sx:e.clientX-r.left, sy:e.clientY-r.top}; }
 function snapV(v){ return lib.view.snap ? Math.round(v) : Math.round(v*2)/2; }
 svg.addEventListener('pointerdown',e=>{
   if (document.body.classList.contains('menu')){ setMenu(false); return; }
-  if (CMP.matches) document.body.classList.add('touching');
+  if (e.pointerType!=='mouse') document.body.classList.add('touching');
   svg.setPointerCapture(e.pointerId); pointers.set(e.pointerId,evW(e));
-  if (pointers.size===2){ const [a,b]=[...pointers.values()]; pinch={d:Math.hypot(a.sx-b.sx,a.sy-b.sy),s:view.s}; drag=null; return; }
-  const {sx,sy}=evW(e), w=toW(sx,sy), d=D(); blockMsg='';
+  if (pointers.size===2){ const [a,b]=[...pointers.values()]; pinch={d:Math.hypot(a.sx-b.sx,a.sy-b.sy),s:view.s,w:toW((a.sx+b.sx)/2,(a.sy+b.sy)/2)}; drag=null; return; }
+  const {sx,sy}=evW(e), w=toW(sx,sy), d=D(); blockMsg=''; dragTip={sx,sy}; tapStart={t:Date.now(),sx,sy};
   if (e.pointerType!=='mouse'){ const now=Date.now(); if (lastTap && now-lastTap.t<350 && Math.hypot(lastTap.sx-sx,lastTap.sy-sy)<25){ lastTap=null; addPtAt(sx,sy); return; } lastTap={t:now,sx,sy}; }
   const near=(x,y,r)=>{ const q=toS(x,y); return Math.hypot(q[0]-sx,q[1]-sy)<r*TR; };
   if (calib){
@@ -3219,45 +3389,46 @@ svg.addEventListener('pointerdown',e=>{
     update(); return;
   }
   if (mode==='measure'){ drag={kind:'measure'}; measure={a:{x:snapV(w.x),y:snapV(w.y)},b:{x:snapV(w.x),y:snapV(w.y)}}; render(); return; }
-  if (mode==='bg' && d.bg){ pushUndo(); drag={kind:'bg',last:w}; return; }
+  if (mode==='bg' && d.bg){ pushUndo(); buzz(8); drag={kind:'bg',last:w}; return; }
   if (mode==='edit'){
     if (d.ref){ if (geom(d).a.some(p=>near(p.x,p.y,11))) lockMsg(); drag={kind:'pan',sx,sy,cx:view.cx,cy:view.cy}; return; }
     const tgt=T(), tg=geom(tgt);
     const h=handlesFor(tgt,tg);
-    if (h){ if (near(h.hOut.x,h.hOut.y,9)){ pushUndo(); drag={kind:'handle',out:true,h}; return; } if (near(h.hIn.x,h.hIn.y,9)){ pushUndo(); drag={kind:'handle',out:false,h}; return; } }
+    if (h){ if (near(h.hOut.x,h.hOut.y,9)){ pushUndo(); buzz(8); drag={kind:'handle',out:true,h}; return; } if (near(h.hIn.x,h.hIn.y,9)){ pushUndo(); buzz(8); drag={kind:'handle',out:false,h}; return; } }
     let best=null, bd=11*TR;
     tg.a.forEach(p=>{ const q=toS(p.x,p.y), dd=Math.hypot(q[0]-sx,q[1]-sy); if(dd<bd||(dd===bd&&!p.mir)){bd=dd;best=p;} });
     // 16/11 (Tom: de schakelaar was niet te pakken): tik je dichter bij een knop, de schakelaar of de jack dan bij een randpunt, dan pak je die
     if (best && d.type==='body' && lib.view.hw && !tgt.isPG){ const its=d.set.ctrl.items||[]; if(its.some(it=>{ const q=toS(it.x,it.y), dd=Math.hypot(q[0]-sx,q[1]-sy); return dd<bd && dd<Math.max(it.t==='sw'?14:9,itemR(it,d.set.ctrl)*view.s)*TR; })) best=null; }
-    if (best){ pushUndo(); sel=best.src; drag={kind:'pt',mir:best.mir,orig:tgt.pts.map(p=>({x:p.x,y:p.y}))}; update(); return; }
+    if (best){ pushUndo(); buzz(8); sel=best.src; drag={kind:'pt',mir:best.mir,orig:tgt.pts.map(p=>({x:p.x,y:p.y}))}; update(); return; }
     if (d.type==='body' && lib.view.hw && !tgt.isPG){
       const ctx=bodyCtx(d), its=d.set.ctrl.items||[], pinF=strapPins(d).F;
-      if (near(pinF.x,pinF.y,10)){ pushUndo(); drag={kind:'strap'}; return; }
+      if (near(pinF.x,pinF.y,10)){ pushUndo(); buzz(8); drag={kind:'strap'}; return; }
       const ii=its.findIndex(it=>near(it.x,it.y,Math.max(it.t==='sw'?14:9,itemR(it,d.set.ctrl)*view.s)));
       const kIdx=its.map((x,i)=>x.t==='knob'?i:-1).filter(i=>i>=0);
-      if (ii>=0 && its[ii].t==='knob' && kIdx.length>1 && !d.set.ctrl.loose){ pushUndo(); drag={kind:'group',swing:ii===kIdx[kIdx.length-1],idx:kIdx,w0:{x:w.x,y:w.y},orig:kIdx.map(i=>({x:its[i].x,y:its[i].y})),bad:kIdx.some(i=>itemReason(ctx,its,i,its[i]))}; return; }
-      if (ii>=0){ pushUndo(); const it=its[ii]; drag={kind:'item',i:ii,last:{x:it.x,y:it.y},bad:!!itemReason(ctx,its,ii,it)}; return; }
+      if (ii>=0 && its[ii].t==='knob' && kIdx.length>1 && !d.set.ctrl.loose){ pushUndo(); buzz(8); drag={kind:'group',swing:ii===kIdx[kIdx.length-1],idx:kIdx,w0:{x:w.x,y:w.y},orig:kIdx.map(i=>({x:its[i].x,y:its[i].y})),bad:kIdx.some(i=>itemReason(ctx,its,i,its[i]))}; return; }
+      if (ii>=0){ pushUndo(); buzz(8); const it=its[ii]; drag={kind:'item',i:ii,last:{x:it.x,y:it.y},bad:!!itemReason(ctx,its,ii,it)}; return; }
       const pu=ctx.pus.find(p=>rectDist(w,p.route)<3/view.s);
-      if (pu){ pushUndo(); drag={kind:'pu',k:pu.k,lastY:d.set[pu.k].d,bad:!!puReason(ctx,pu.k)}; return; }
+      if (pu){ pushUndo(); buzz(8); drag={kind:'pu',k:pu.k,lastY:d.set[pu.k].d,bad:!!puReason(ctx,pu.k)}; return; }
       // 24/11 (Tom: klankgaten plaatsen moet vlotter): sleep een klankgat waar je het wilt; het andere gaat gespiegeld mee
       const H=d.set.sh&&d.set.sh.type!=='none'?holePolys(d):[], m=4/Math.min(view.s,1);
       const hh=H.find(h=>{ const xs=h.ring.map(p=>p.x), ys=h.ring.map(p=>p.y); return w.x>Math.min(...xs)-m&&w.x<Math.max(...xs)+m&&w.y>Math.min(...ys)-m&&w.y<Math.max(...ys)+m; });
-      if (hh){ pushUndo(); const sh=d.set.sh, cx=hh.ring.reduce((a,p)=>a+p.x,0)/hh.ring.length, cy=hh.ring.reduce((a,p)=>a+p.y,0)/hh.ring.length;
+      if (hh){ pushUndo(); buzz(8); const sh=d.set.sh, cx=hh.ring.reduce((a,p)=>a+p.x,0)/hh.ring.length, cy=hh.ring.reduce((a,p)=>a+p.y,0)/hh.ring.length;
         if(sh.pos!=='free'){ sh.pos='free'; sh.fx=Math.round(Math.abs(cx)); sh.fy=Math.round(cy); }
         drag={kind:'sh',side:hh.side,off:{x:w.x-hh.side*sh.fx,y:w.y-sh.fy}}; panelKey=''; return; }
     }
     if (d.type==='headstock'){
       const g=geom(d), pi=d.posts.findIndex(p=>near(p.x,p.y,d.set.holeD/2*view.s+6));
-      if (pi>=0){ pushUndo(); const p=d.posts[pi]; drag={kind:'post',i:pi,last:{x:p.x,y:p.y},bad:!!postReason(d,g,pi,p)}; return; }
+      if (pi>=0){ pushUndo(); buzz(8); const p=d.posts[pi]; drag={kind:'post',i:pi,last:{x:p.x,y:p.y},bad:!!postReason(d,g,pi,p)}; return; }
     }
   }
   drag={kind:'pan',sx,sy,cx:view.cx,cy:view.cy};
 });
 svg.addEventListener('pointermove',e=>{
   if (pointers.has(e.pointerId)) pointers.set(e.pointerId,evW(e));
-  if (pinch && pointers.size===2){ const [a,b]=[...pointers.values()]; zoomAt((a.sx+b.sx)/2,(a.sy+b.sy)/2, pinch.s*Math.hypot(a.sx-b.sx,a.sy-b.sy)/pinch.d); return; }
-  const {sx,sy}=evW(e), w=toW(sx,sy); hover=w; const d=D();
+  if (pinch && pointers.size===2){ const [a,b]=[...pointers.values()], mx=(a.sx+b.sx)/2, my=(a.sy+b.sy)/2, ns=Math.max(0.2,Math.min(40,pinch.s*Math.hypot(a.sx-b.sx,a.sy-b.sy)/pinch.d)); view.s=ns; view.cx=pinch.w.x-(LEFT?-1:1)*(mx-W/2)/ns; view.cy=pinch.w.y+(my-H/2)/ns; render(); return; }
+  const {sx,sy}=evW(e), w=toW(sx,sy); hover=w; const d=D(); dragTip={sx,sy};
   if (!drag){ render(); return; }
+  if (drag.kind!=='pan'&&drag.kind!=='measure') document.body.classList.add('dragging');
   if (drag.kind==='pan'){ view.cx=drag.cx-(LEFT?-1:1)*(sx-drag.sx)/view.s; view.cy=drag.cy+(sy-drag.sy)/view.s; render(); return; }
   if (drag.kind==='measure'){ measure.b={x:snapV(w.x),y:snapV(w.y)}; render(); return; }
   if (drag.kind==='bg'){ d.bg.x+=w.x-drag.last.x; d.bg.y+=w.y-drag.last.y; drag.last=w; update(true); return; }
@@ -3326,7 +3497,11 @@ svg.addEventListener('pointermove',e=>{
     update(true); return;
   }
 });
-const endPtr=e=>{ pointers.delete(e.pointerId); if(!pointers.size) document.body.classList.remove('touching'); if(pointers.size<2) pinch=null; const was=drag; drag=null; blockMsg=''; if (was && was.kind!=='pan' && was.kind!=='measure') update(); else render(); };
+const endPtr=e=>{ pointers.delete(e.pointerId); if(!pointers.size) document.body.classList.remove('touching','dragging'); if(pointers.size<2) pinch=null; const was=drag; drag=null; dragTip=null; blockMsg='';
+  // een korte tik naast de vorm laat het gekozen punt los; echt slepen verandert niets aan de selectie
+  const tap=tapStart; tapStart=null;
+  if (was && was.kind==='pan' && tap && Date.now()-tap.t<350){ const cur=evW(e); if (Math.hypot(cur.sx-tap.sx,cur.sy-tap.sy)<9 && mode==='edit' && sel>=0 && !locked()){ sel=-1; update(); return; } }
+  if (was && was.kind!=='pan' && was.kind!=='measure') update(); else render(); };
 svg.addEventListener('pointerup',endPtr); svg.addEventListener('pointercancel',endPtr);
 svg.addEventListener('pointerleave',()=>{ if(!drag){hover=null;render();} });
 svg.addEventListener('dblclick',e=>{ const {sx,sy}=evW(e); addPtAt(sx,sy); });
@@ -3357,7 +3532,19 @@ document.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if ((e.ctrlKey||e.metaKey)&&k==='z'){ e.preventDefault(); e.shiftKey?doRedo():doUndo(); return; }
   if ((e.ctrlKey||e.metaKey)&&k==='y'){ e.preventDefault(); doRedo(); return; }
-  if (e.key==='Escape'){ if ($('#modal').style.display==='flex'){ closeModal(); return; } mode='edit'; calib=null; measure=null; sel=-1; update(); return; }
+  if (e.key==='Escape'){ if ($('#modal').style.display==='flex'){ closeModal(); return; } closePicker(); if (document.body.classList.contains('sheet')||document.body.classList.contains('menu')){ setSheet(false); setMenu(false); return; } mode='edit'; calib=null; measure=null; sel=-1; update(); return; }
+  if ($('#modal').style.display==='flex') return;   // een venster staat open: geen sneltoetsen erachter
+  // sneltoetsen voor de laptop; op de telefoon is er geen toetsenbord, dus niets verandert daar
+  if (!(e.ctrlKey||e.metaKey||e.altKey)){
+    if (k==='?'||e.key==='F1'){ e.preventDefault(); openHelp(); return; }
+    if (k==='f'){ e.preventDefault(); fit(); return; }
+    if (k==='i'){ e.preventDefault(); openInsp(); return; }
+    if (k==='r'){ e.preventDefault(); openRender(); return; }
+    if (k==='+'||k==='='){ e.preventDefault(); zoomAt(W/2,H/2,view.s*1.25); return; }
+    if (k==='-'||k==='_'){ e.preventDefault(); zoomAt(W/2,H/2,view.s/1.25); return; }
+    if (k==='1'||k==='2'||k==='3'){ const b=document.querySelector(`[data-mode=${({1:'edit',2:'measure',3:'bg'})[k]}]`); if(b){ e.preventDefault(); mode=b.dataset.mode; calib=null; if(mode!=='measure') measure=null; if(mode==='bg'&&!D().bg) toast('Laad eerst een achtergrondafbeelding in het paneel'); render(); } return; }
+    if (k==='b'||k==='k'){ const tab=k==='b'?'body':'headstock'; if(lib.designs.some(x=>x.type===tab)){ e.preventDefault(); lib.tab=tab; switchDesign(); } return; }
+  }
   if (locked()) return;
   if ((e.key==='Delete'||e.key==='Backspace') && sel>=0){ e.preventDefault(); delPt(); return; }
   if (sel>=0 && e.key.startsWith('Arrow')){
@@ -3412,6 +3599,7 @@ function runAct(a,t){ const d=D();
     case 'fair': { if(locked()) return; pushUndo(); const tg=T(); fairObj(tg,1,d.type==='headstock'&&!tg.isPG); if(tg.isPG) d.set.pg.edited=true; update(); toast('Lijn gladgestreken'); break; }
     case 'autoCtrl': { const old=clone(d.set.ctrl.items||[]); pushUndo(); d.set.ctrl.edited=false; update(); glide(old); break; }
     case 'welcome': showWelcome(); break;
+    case 'help': openHelp(); break;
     case 'strapAuto': pushUndo(); delete d.set.strapF; update(); break;
     case 'jointSet': { if(locked()){ lockMsg(); return; } pushUndo(); const f=parseFloat(t.dataset.k), dy=fretY(d.set,f)-topOf(geom(d)); d.pts.forEach(p=>{ p.y=Math.round((p.y+dy)*100)/100; }); if(d.set.strapF) d.set.strapF.y+=dy; d.set.pg.edited=false; update(); toast('Body begint nu bij fret '+fmt(f,1)); break; }
     case 'goalInsp': insp.mode='goal'; openInsp(); break;
@@ -3544,8 +3732,8 @@ function exportSvg(d,pgOnly){
 
 // ================= inspirator =================
 const rnd01=()=>Math.random()*2-1, pick=a=>a[Math.floor(Math.random()*a.length)];
-const GEN_POOL=['longhorn','starcaster','teardrop','bison','firebirdnr','stratotone','cs356','rick360','dano59','astrojet','lpjsc','supersonic','i5t','revstar','stingray','l5','n-blad','n-vleugel','n-schelp','n-kiezel','n-zandloper','n-golf','n-gotisch','n-romaans','strat','tele','lp','lpjdc','sg','es','offset','mustang','super','toronado','mm','js','mosrite','axis','prs','redspecial','albertlee','asher','coronet','duojet','rick4003'];
-const GEN_WILD=['rd','phantom','iceman','firebird','explorer','moderne','n4','billybo','mockingbird'];
+const GEN_POOL=['es135','longhorn','starcaster','teardrop','bison','firebirdnr','stratotone','cs356','rick360','dano59','astrojet','lpjsc','supersonic','i5t','revstar','stingray','l5','n-blad','n-vleugel','n-schelp','n-kiezel','n-zandloper','n-golf','n-gotisch','n-romaans','strat','tele','lp','lpjdc','sg','es','offset','mustang','super','toronado','mm','js','mosrite','axis','prs','redspecial','albertlee','asher','coronet','duojet','rick4003','yamsg','airline'];
+const GEN_WILD=['rd','phantom','iceman','firebird','explorer','moderne','n4','billybo','mockingbird','stvincent','bodiddley'];
 // van een foto overgetekend en te veel een karikatuur van het origineel: apart, en standaard niet mee in het genereren
 const REF_ROUGH=['h-tiger','albertlee','iceman'];   // albertlee en iceman sinds 13/11: getrapte of bultige rand
 let VECS=null;
@@ -3571,7 +3759,7 @@ function fitPickups(d){
 }
 // nieuwe body: mengsel van echte vormen (per helft andere ouders), met zachte vervorming
 // ---- koppen: mengsels van echte koppen (zelfde familie: 3+3, op rij, omgekeerd) ----
-const HEAD_FAM={split:['stratotone','bison','rick4003','v58','v83','lp','moderne','prs','mosrite','dano','dbz','tiger','n-gotisch','n-tulp','n-deco','n-waaier','n-ui','n-blad','n-vlam','n-schelp','n-zeis'],inline:['starcaster','teardrop','firebirdnr','tbird','tele','strat','strat70','explorer','rhoads','c5150','n-veer','n-golfkam','n-zwaan','n-spits'],rev:['firebird','n4']};
+const HEAD_FAM={split:['gretsch','rick360','mm42','hofner','stingray','stratotone','bison','rick4003','v58','v83','lp','moderne','prs','mosrite','dano','dbz','tiger','n-gotisch','n-tulp','n-deco','n-waaier','n-ui','n-blad','n-vlam','n-schelp','n-zeis'],inline:['starcaster','teardrop','firebirdnr','tbird','tele','strat','strat70','explorer','rhoads','c5150','n-veer','n-golfkam','n-zwaan','n-spits'],rev:['firebird','n4']};
 let HVECS=null;
 // denkt mee: past het gekozen patroon niet in deze kop, dan rekt de kop tot het wel past (of blijft hij zoals hij was)
 function growHead(d){
@@ -3739,6 +3927,13 @@ function searchGoal(){
 }
 function openModal(){ $('#modal').style.display='flex'; MB.dataset.kind='other'; }
 function closeModal(){ $('#modal').style.display='none'; MB.innerHTML=''; MB.dataset.kind=''; if(typeof insp!=='undefined'){ insp.run++; insp.busy=false; insp.loading=false; } if(typeof closePicker==='function') closePicker(); }   // lopend Inspirator-werk mag een ander venster nooit overschrijven
+// een kort overzicht van de sneltoetsen, zodat niemand ze hoeft te raden
+function openHelp(){ openModal(); MB.dataset.kind='help';
+  const rows=[['<kbd>Ctrl</kbd> + <kbd>Z</kbd>','Één stap terug'],['<kbd>Ctrl</kbd> + <kbd>Y</kbd>','Opnieuw doen'],['<kbd>F</kbd>','Hele vorm in beeld'],['<kbd>+</kbd> / <kbd>−</kbd>','In- en uitzoomen'],['<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>','Bewerken, meten, achtergrond'],['<kbd>B</kbd> / <kbd>K</kbd>','Naar de body of naar de kop'],['<kbd>I</kbd>','Inspirator'],['<kbd>R</kbd>','Render'],['<kbd>Delete</kbd>','Gekozen punt verwijderen'],['<kbd>Pijl</kbd>','Punt 0,5 mm verschuiven (<kbd>Shift</kbd> = 5 mm)'],['<kbd>Esc</kbd>','Alles loslaten of het venster sluiten']];
+  MB.innerHTML=`<div class="mhead"><h2>⌨ Sneltoetsen en tips</h2><button data-m="close">✕</button></div>
+    <div class="helpgrid">${rows.map(([a,b])=>`<span>${a}</span><span>${b}</span>`).join('')}</div>
+    <p class="hint">Op de iPhone werk je met je vinger: sleep een punt, tik ernaast om niets te selecteren, en dubbeltik op de lijn om een punt bij te maken. Onder de tekening staat de knop Instellingen; met Klaar sluit je ze weer.</p>
+    <div class="mfoot"><button class="primary" data-m="close">Klaar</button></div>`; }
 $('#modal').addEventListener('pointerdown',e=>{ if(e.target.id==='modal') closeModal(); });
 function rollInsp(){
   const t=lib.tab, w=insp.wild; insp.pick=-1; insp.run++; insp.busy=false;
@@ -3901,11 +4096,11 @@ function bodyPool(){ const fm=insp.fam&&FAMS[insp.fam]?insp.fam:GENFAM; if(fm&&F
 // 21/11 (blinde test B9, Tom): uitgedund. Elke vorm in één familie, geen bijna-gelijke vormen; de andere vormen blijven bestaan (oude ontwerpen en links).
 const FAMS={
   single:{n:'Enkele cutaway',t:'Één uitsparing, vol lichaam: Les Paul, Telecaster, Les Paul Junior.',k:['lp','tele','asher','i5t','sf-single4']},
-  double:{n:'Dubbele cutaway',t:'Twee hoorns: Strat, SG, PRS, Melody Maker.',k:['strat','sg','prs','albertlee','lpjdc','revstar','sf-double1','sf-double3','sf-double5','sf-single3']},
+  double:{n:'Dubbele cutaway',t:'Twee hoorns: Strat, SG, PRS, Melody Maker.',k:['yamsg','strat','sg','prs','albertlee','lpjdc','revstar','sf-double1','sf-double3','sf-double5','sf-single3']},
   offset:{n:'Offset',t:'Verschoven hoorns, surf en indie: Jazzmaster, Jaguar, Mustang.',k:['offset','mustang','mosrite','supersonic','firebirdnr','sf-offset1','sf-offset4']},
   modern:{n:'Superstrat',t:'Strak, ergonomisch, hoge frets: Ibanez, Music Man, Washburn, Parker.',k:['super','axis','stingray','fly','sf-modern1','sf-modern4']},
-  hoekig:{n:'Hoekig',t:'Scherpe lijnen: Explorer, V, Firebird, Moderne, ML.',k:['explorer','v','moderne','firebird','iceman','mockingbird','rick4003','billybo','rd','phantom','ml']},
-  semi:{n:'Halfhol',t:'Halfholle klassiekers: ES, L-5, Rickenbacker, Gretsch, Hagström.',k:['es','cs356','starcaster','violin','viking','cg','l5','rick360','sf-semi2','sf-semi4','sf-semi5']},
+  hoekig:{n:'Hoekig',t:'Scherpe lijnen: Explorer, V, Firebird, Moderne, ML.',k:['airline','stvincent','bodiddley','explorer','v','moderne','firebird','iceman','mockingbird','rick4003','billybo','rd','phantom','ml']},
+  semi:{n:'Halfhol',t:'Halfholle klassiekers: ES, L-5, Rickenbacker, Gretsch, Hagström.',k:['es','es135','cs356','starcaster','thinline','violin','viking','cg','l5','rick360','sf-semi2','sf-semi4','sf-semi5']},
   retro:{n:'Retro',t:'Vijftiger en zestiger jaren: Danelectro, Gretsch, Epiphone, Mosrite.',k:['dano59','longhorn','teardrop','bison','stratotone','coronet','mm','duojet','astrojet','toronado','sf-retro1','sf-retro2']},
   natuur:{n:'Natuur en architectuur',t:'Blad, schelp, golf, gotische boog, art deco.',k:['n-blad','n-vleugel','n-schelp','n-kiezel','n-zandloper','n-golf','n-gotisch','n-deco']}};
 const FAM_ORDER=['single','double','offset','modern','hoekig','semi','retro','natuur'];
@@ -3930,7 +4125,7 @@ function seenKey(){ return lib.tab+':'+insp.mode+(insp.mode==='vary'||insp.mode=
 function isSeen(d){ const a=SEEN[seenKey()]; if(!a||!a.length) return false; const s=shapeSig(d); return a.some(y=>s.reduce((t,v,i)=>t+Math.abs(v-y[i]),0)/s.length<0.008); }
 function markSeen(items){ const k=seenKey(), a=SEEN[k]||(SEEN[k]=[]); items.forEach(d=>a.push(shapeSig(d))); if(a.length>80) a.splice(0,a.length-80); }
 function novelty(d){ if(!REFSIG) REFSIG=lib.designs.filter(x=>x.ref&&x.type===d.type).map(x=>({t:x.type,s:shapeSig(x)})); const s=shapeSig(d); let m=Infinity; REFSIG.forEach(r=>{ if(r.t!==d.type) return; const v=s.reduce((t,x,i)=>t+Math.abs(x-r.s[i]),0)/s.length; if(v<m) m=v; }); return m; }
-const NO_MIX=['cg','ml','fly','violin','n-schelp','n-deco','teardrop','phantom','longhorn','bison'];   // 26/11: druppel, vijfhoek en lange hoorns niet half-half mengen
+const NO_MIX=['cg','ml','fly','airline','stvincent','bodiddley','violin','n-schelp','n-deco','teardrop','phantom','longhorn','bison'];   // 26/11: druppel, vijfhoek en lange hoorns niet half-half mengen
 // een voorstel moet ook als bas (of gitaar) door de keuring: de omzetting gebeurt pas daarna, en sommige vormen (Explorer, I5T) halen dat niet
 const okInst=r=>proposalOK(r)&&proposalOK(instFix(clone(r)));
 function genBody(w,amp){ if(insp.fam&&FAMS[insp.fam]) return genBodyIn(w,amp);
@@ -4497,7 +4692,7 @@ MB.addEventListener('change',e=>{ const k=e.target.dataset.r; if(!k) return; if(
 MB.addEventListener('click',e=>{ const v=e.target.closest('[data-r=v3]'); if(v){ lib.view.v3=!lib.view.v3; save(); openRender(); return; } const vv=e.target.closest('[data-r=v3v]'); if(vv){ v3View(vv.dataset.k); return; }
   const t=e.target.closest('[data-r=save]'); if(t&&rndBlob){ const b=D().type==='body'?D():lib.designs.find(x=>x.id===lib.active.body); shareFile(rndBlob,fileSafe(b?b.name:'gitaar')+'_render.png'); }
   const p=e.target.closest('[data-p]'); if(p) printAct(p.dataset.p);
-  if (e.target.closest('[data-r=savelink]')) saveLink(); if (e.target.closest('[data-r=share]')) shareDesign(); if (SEND&&e.target.closest('[data-r=sendwa]')) window.open(SEND.wa,'_blank','noopener'); if (e.target.closest('[data-r=send]')) sendToSixto(); if (e.target.closest('[data-r=stl]')) sendToSixto(true);
+  if (e.target.closest('[data-r=savelink]')) saveLink(); if (e.target.closest('[data-r=share]')) shareDesign(); if (SEND&&e.target.closest('[data-r=sendig]')){ copySend(); window.open('https://ig.me/m/sixtocustomguitars','_blank','noopener'); } if (e.target.closest('[data-r=send]')) sendToSixto(); if (e.target.closest('[data-r=stl]')) sendToSixto(true);
   if (SEND&&e.target.closest('[data-r=sendmail]')) location.href=SEND.mailto; if (SEND&&e.target.closest('[data-r=sendgmail]')) window.open(SEND.gmail,'_blank','noopener'); if (e.target.closest('[data-r=sendcopy]')) copySend(); });
 const fileSafe=n=>n.replace(/[^\w\- ]+/g,' ').trim().replace(/ +/g,'_').replace(/_+/g,'_');
 function shareFile(blob,name){ const f=new File([blob],name,{type:blob.type||'application/octet-stream'});
@@ -4704,12 +4899,9 @@ function applyLevel(){ if(APP_LEVEL==='high') return;
   const tag=(el,lv)=>{ if(el&&el.getAttribute('data-lv')!==lv) el.setAttribute('data-lv',lv); };
   P.querySelectorAll('[data-bind],[data-dim]').forEach(el=>{ const b=el.dataset.bind||('dim:'+el.dataset.dim), row=el.closest('.row,tr')||el; if(LV_H.includes(b)) tag(row,'h'); else if(LV_N.includes(b)) tag(row,'n'); });
   P.querySelectorAll('#neckBox .row').forEach(r=>{ if(!r.querySelector('input')) tag(r,'h'); });
-  ['#techBox','[data-act=pgSvg]','[data-act=tgtPG]','#knobBack'].forEach(q=>P.querySelectorAll(q).forEach(e=>tag(e,'h')));
-  // light: geen techniek, geen cijfers
-  [['[data-nav="1"]','n'],['[data-nav="4"]','n']].forEach(([q,lv])=>{ const h=P.querySelector(q); if(h) tag(h.closest('section'),lv); });
-  ['#viewBox','#qBox','#strapState','#ctrlState','#swWhy','#jackWhy','#shState','#pgState','#ptBox','.hint.flow'].forEach(q=>P.querySelectorAll(q).forEach(e=>tag(e,'n')));
-  const sum=P.querySelector('#sum'); if(sum) tag(sum.closest('section'),'n');
-  P.querySelectorAll('section>p.hint, aside>p.hint').forEach(e=>{ if(/volgorde|Nulpunt|Oranje velden/.test(e.textContent)) tag(e,'n'); });
+  // blokken en losse regels die alleen in light of alleen in normaal/high horen, staan met data-lv in de bron
+  // (techBox, pgSvg, tgtPG, knobBack, #sum, #qBox, #viewBox, de statusteksten, de technische hals en hout).
+  // Zo blijft applyLevel klein en kan er niets dubbel verborgen worden.
 }
 // light: een uitnodigend begin voor klanten in de shop
 // 15/11: als bas toont het beginscherm enkel de vormen die als bas de keuring halen (bredere hals, basbrug)
@@ -4722,20 +4914,20 @@ const HERO_FIN=pickFin(3); // 22/11 (Tom): elke keer drie andere kleuren
 /* 22/11: drie tekeningen op één pagina delen anders dezelfde id's (kleur, uitsnede) en lenen ze elkaars vorm */ function heroIds(svg,i){ const ids=[...svg.matchAll(/id="([^"]+)"/g)].map(m=>m[1]); ids.forEach(id=>{ const n='hr'+i+'_'+id; svg=svg.split('id="'+id+'"').join('id="'+n+'"').split('#'+id+')').join('#'+n+')').split('"#'+id+'"').join('"#'+n+'"'); }); return svg; }
 /* 22/11 (Tom): meer variatie in de koppen bovenaan, niet telkens de Les Paul-kop. Per bezoek een willekeurige volgorde van de echte koppen die mooi en bouwbaar zijn; elke gitaar een andere. */
 let HERO_HEADS=null; function heroHead(b,used){ try{ if(!HERO_HEADS) HERO_HEADS=lib.designs.filter(d=>d.ref&&d.type==='headstock'&&!/bass/.test(d.id)&&headLooks(d)).map(d=>d.id).sort(()=>Math.random()-0.5); const k=isBass(b)?'b':'g', n=HERO_HEADS.length, st=[...(used.fam||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%n; for(let j=0;j<n;j++){ const id=HERO_HEADS[(st+j)%n];   /* elke familie begint elders in de lijst */ if(used.includes(id)) continue; const h=lib.designs.find(d=>d.id===id); if(h&&headFits(h,b)){ used.push(id); return asInst(h,k); } } }catch(e){} return null; }
-function heroHTML(list){ try{ return '<div class="whero" aria-hidden="true">'+(used=>list.slice(0,3).map((r,i)=>{ const b=JSON.parse(JSON.stringify(r)); delete b.ref; delete b.lock; const h=heroHead(b,used)||partnerHead(r); const o=Object.assign(rndOpt(b),{fin:HERO_FIN[i]}); return heroIds(guitarSVG(b,h,o).svg,i); }))(Object.assign([],{fam:(list[0]&&list[0].id)||''})).join('')+'</div>'; }catch(e){ return ''; } }
+function heroHTML(list){ try{ return '<div class="whero" aria-hidden="true">'+(used=>list.slice(0,3).map((r,i)=>{ const b=JSON.parse(JSON.stringify(r)); delete b.ref; delete b.lock; instFix(b); const h=heroHead(b,used)||partnerHead(r); const o=Object.assign(rndOpt(b),{fin:HERO_FIN[i]}); return heroIds(guitarSVG(b,h,o).svg,i); }))(Object.assign([],{fam:(list[0]&&list[0].id)||''})).join('')+'</div>'; }catch(e){ return ''; } }
 function showWelcome(){ const BAS=instPref()==='b', own=lib.designs.filter(x=>!x.ref&&x.type==='body'&&!(/^Nieuwe body$/.test(x.name)&&!(hist[x.id]&&hist[x.id].u.length))), refs=lib.designs.filter(x=>x.ref&&x.type==='body'&&!/bass/.test(x.id)&&!REF_ROUGH.includes(x.id.slice(4))&&(!BAS||bassOK(x)));
   const fam=(lib.view.wfam&&FAMS[lib.view.wfam])?lib.view.wfam:'single', famRefs=FAMS[fam].k.map(k=>refs.find(x=>x.id==='ref-'+k)).filter(Boolean);
   const card=(d,lab)=>`<button class="wcard" data-w="${d.id}">${thumbSVG(d,150,180)}<span>${esc(lab||d.name.replace(/-type.*$/,'').replace(/ \(.*\)$/,''))}</span></button>`;
   let w=document.getElementById('welcome'); if(!w){ w=document.createElement('div'); w.id='welcome'; document.body.appendChild(w); }
   w.innerHTML=`<div class="wbox"><div class="whead"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v7c3 0 5 2 4.4 4.3-.3 1.2.6 1.9 1.3 3 1.4 2.4-.6 5.7-4.7 5.7H9c-4.1 0-6.1-3.3-4.7-5.7.7-1.1 1.6-1.8 1.3-3C5 11 7 9 10 9z" fill="currentColor"/></svg><span>Sixto Custom Guitars</span><span class="wlang">${['nl','en'].map(l=>`<button data-lang="${l}" class="${LANG===l?'on':''}">${l.toUpperCase()}</button>`).join('')}</span></div>
     <h1>${BAS?'Ontwerp jouw bas':'Ontwerp jouw gitaar'}</h1><p class="wsub">Kies je vormfamilie en een vertrekpunt. Daarna boetseer je de vorm met je vinger, kies je een kop en een kleur, en bekijk je de hele gitaar.</p>
-    ${LIGHT?heroHTML(famRefs):''}<div class="wseg"><div><span>Wat bouw je?</span>${togHTML('data-w',[['g','Gitaar','inst:g'],['b','Bas','inst:b']],BAS?'b':'g')}</div>
+    ${LIGHT?`<div class="wquick"><button class="primary" data-w="scroll:shapes">Kies een vorm</button><button data-w="insp">✨ Verras me</button>${own.length?'<button data-w="scroll:mine">Mijn ontwerpen</button>':''}</div>`+heroHTML(famRefs):''}<div class="wseg"><div><span>Wat bouw je?</span>${togHTML('data-w',[['g','Gitaar','inst:g'],['b','Bas','inst:b']],BAS?'b':'g')}</div>
     <div><span>Hoe speel je?</span>${togHTML('data-w',[['r','Rechtshandig','hand:r'],['l','Linkshandig','hand:l']],lib.view.lefty?'l':'r')}</div></div>
     ${own.length?`<div class="wacts"><button data-w="last">Verder met mijn ontwerp</button></div>`:''}
-    <h2>Kies een vormfamilie</h2><div class="wfam">${FAM_ORDER.map(k=>`<button data-w="fam:${k}" class="${fam===k?'on':''}"><b>${FAMS[k].n}</b><small>${FAMS[k].t}</small></button>`).join('')}</div><p class="wfamtxt">${FAMS[fam].t}</p>
+    <h2 id="wshapes">Kies een vormfamilie</h2><div class="wfam">${FAM_ORDER.map(k=>`<button data-w="fam:${k}" class="${fam===k?'on':''}"><b>${FAMS[k].n}</b><small>${FAMS[k].t}</small></button>`).join('')}</div><p class="wfamtxt">${FAMS[fam].t}</p>
     <div class="wacts" style="margin-top:14px"><button class="primary" data-w="insp">✨ Nieuwe voorstellen in deze familie</button></div>
     <div class="wgrid">${famRefs.map(d=>card(d)).join('')}</div>
-    ${own.length?`<div class="wmine"><h2>Mijn ontwerpen</h2><button data-w="tidy">${WTIDY?'Klaar':'Opruimen'}</button></div>${WTIDY?`<p class="wsub">Tik op een ontwerp om het te verwijderen.</p><div class="wgrid tidy">${own.slice().reverse().map(d=>`<button class="wcard" data-w="del:${d.id}">${thumbSVG(d,150,180)}<span>${esc(d.name)}</span><i aria-hidden="true">${d.lock?'🔒':'🗑'}</i></button>`).join('')}</div>`:`<div class="wgrid own">${own.slice(-6).reverse().map(d=>card(d,d.name)).join('')}</div>`}`:''}
+    ${own.length?`<div class="wmine"><h2 id="wmine">Mijn ontwerpen</h2><button data-w="tidy">${WTIDY?'Klaar':'Opruimen'}</button></div>${WTIDY?`<p class="wsub">Tik op een ontwerp om het te verwijderen.</p><div class="wgrid tidy">${own.slice().reverse().map(d=>`<button class="wcard" data-w="del:${d.id}">${thumbSVG(d,150,180)}<span>${esc(d.name)}</span><i aria-hidden="true">${d.lock?'🔒':'🗑'}</i></button>`).join('')}</div>`:`<div class="wgrid own">${own.slice(-6).reverse().map(d=>card(d,d.name)).join('')}</div>`}`:''}
     <p class="wfoot">Elke gitaar van Sixto is een unicum, met de hand gebouwd. Wat je hier tekent, is het begin van het gesprek.</p>
     <p class="wfoot wnext">Klaar? Tik op 🎨 Bekijk en deel om je gitaar te zien, te delen of naar Sixto te sturen.</p>
     <div class="wpub"><p>Je ontwerpen blijven op je toestel. Er gaat niets naar Sixto, tenzij jij het zelf stuurt. Wat je stuurt, mag Sixto bekijken als inspiratie; het wordt nooit zonder je toestemming gepubliceerd.</p>
@@ -4757,6 +4949,7 @@ function coach(){ let seen=false; try{ seen=localStorage.getItem('sixto-forma-co
   document.body.appendChild(c); c.querySelector('button').onclick=()=>{ c.remove(); try{ localStorage.setItem('sixto-forma-coach','1'); }catch(e){} }; }
 document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-w]'); if(!t) return; const v=t.dataset.w;
   if(v==='tidy'||v.startsWith('del:')){ if(v==='tidy'){ const sc=document.getElementById('welcome').scrollTop; WTIDY=!WTIDY; showWelcome(); document.getElementById('welcome').scrollTop=sc; } else tidyDelete(v.slice(4)); return; }
+  if(v.startsWith('scroll:')){ const el=document.getElementById(v==='scroll:mine'?'wmine':'wshapes'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
   if(v.startsWith('hand:')){ lib.view.lefty=v==='hand:l'; save(); showWelcome(); return; }
   if(v.startsWith('inst:')){ lib.view.inst=v==='inst:b'?'b':'g'; save(); showWelcome(); return; }
   if(v.startsWith('fam:')){ const sc=document.getElementById('welcome').scrollTop; lib.view.wfam=v.slice(4); save(); showWelcome(); document.getElementById('welcome').scrollTop=sc; return; }
@@ -4800,16 +4993,42 @@ const stpEnd=()=>{ if(stpT){ clearInterval(stpT); stpT=null; if(stpLast) stpLast
 window.addEventListener('pointerup',stpEnd); window.addEventListener('pointercancel',stpEnd); window.addEventListener('blur',stpEnd);
 document.addEventListener('input',e=>{ const el=e.target; if(el.hasAttribute&&el.hasAttribute('data-n')&&el.value.indexOf(',')>=0) el.value=el.value.replace(/,/g,'.'); },true);
 document.addEventListener('keydown',e=>{ const el=e.target; if(e.key==='Enter'&&el.hasAttribute&&el.hasAttribute('data-n')) el.blur(); });
-// stappenbalk: springen naar een stap, en tonen waar je bent
-let navPin='', navPinT=0;
-document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-nav-go]'); if(!b) return; const t=P.querySelector(`[data-nav="${b.dataset.navGo}"]`); if(!t) return; navPin=b.dataset.navGo; navPinT=Date.now()+900;
-  const nav=$('#stepNav'), off=(nav?nav.offsetHeight:0)+6; P.scrollTo({top:Math.max(0,P.scrollTop+t.getBoundingClientRect().top-P.getBoundingClientRect().top-off),behavior:'smooth'}); });
+// groepen: op de browser inklapbare kaarten met een sprongenbalk, op de telefoon tabs in de onderlade
+function grpList(){ return [...P.querySelectorAll('details.grp')]; }
+function grpAllLabel(){ const all=P.querySelector('#stepNav [data-grp-all]'); if(all) all.textContent=grpList().some(g=>!g.open)?'Alles openen':'Alles sluiten'; }
+function applyGrp(){
+  const gs=grpList(); if(!gs.length) return;
+  const phone=CMP.matches; let act=lib.view.gtab||'';
+  if(!gs.some(g=>g.dataset.grp===act)) act=gs[0].dataset.grp;
+  gs.forEach(g=>{ const on=g.dataset.grp===act; g.classList.toggle('tabon',on); if(phone) g.open=on; });
+  if(phone&&lib.view.gtab!==act) lib.view.gtab=act;
+  const nav=$('#stepNav'); if(nav) nav.querySelectorAll('button[data-gtab]').forEach(b=>b.classList.toggle('on',b.dataset.gtab===act));
+  grpAllLabel();
+}
+function grpGo(k){
+  const g=P.querySelector(`details.grp[data-grp="${k}"]`); if(!g) return;
+  lib.view.gtab=k;
+  if(CMP.matches){ applyGrp(); P.scrollTop=0; }
+  else { if(!g.open){ g.open=true; const go=lib.view.gopen||(lib.view.gopen={}); go[k]=true; save(); }
+    const nav=$('#stepNav'), off=(nav?nav.offsetHeight:0)+6;
+    P.scrollTo({top:Math.max(0,P.scrollTop+g.getBoundingClientRect().top-P.getBoundingClientRect().top-off),behavior:'smooth'}); }
+  applyGrp(); navKick();
+}
+document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-gtab],[data-grp-all]'); if(!t) return;
+  if(t.hasAttribute('data-gtab')){ grpGo(t.dataset.gtab); return; }
+  if(CMP.matches) return;
+  const gs=grpList(), open=gs.some(g=>!g.open), go=lib.view.gopen||(lib.view.gopen={});
+  gs.forEach(g=>{ g.open=open; go[g.dataset.grp]=open; }); save(); grpAllLabel(); });
 let navRaf=0;
-function navMark(){ navRaf=0; lib.view['ps_'+lib.tab]=Math.round(P.scrollTop); const nav=$('#stepNav'); if(!nav) return; const top=P.getBoundingClientRect().top+nav.offsetHeight+P.clientHeight*0.3; let cur='';
-  const H=[...P.querySelectorAll('[data-nav]')]; H.forEach(h=>{ if(h.getBoundingClientRect().top<=top) cur=h.dataset.nav; }); if(P.scrollTop+P.clientHeight>=P.scrollHeight-4&&H.length) cur=H[H.length-1].dataset.nav; if(navPin&&Date.now()<navPinT) cur=navPin;
-  nav.querySelectorAll('button').forEach(b=>{ const on=b.dataset.navGo===cur; if(b.classList.contains('on')!==on){ b.classList.toggle('on',on); if(on){ const l=b.offsetLeft-nav.offsetWidth/2+b.offsetWidth/2; nav.scrollTo({left:Math.max(0,l),behavior:'smooth'}); } } }); }
+function navMark(){ navRaf=0; lib.view['ps_'+lib.tab]=Math.round(P.scrollTop); const nav=$('#stepNav'); if(!nav) return;
+  let cur=lib.view.gtab||'';
+  if(!CMP.matches){ const gs=grpList(); if(!gs.length) return; const top=P.getBoundingClientRect().top+(nav.offsetHeight||0)+6;
+    cur=gs[0].dataset.grp; gs.forEach(g=>{ if(g.getBoundingClientRect().top<=top) cur=g.dataset.grp; });
+    if(P.scrollTop+P.clientHeight>=P.scrollHeight-4) cur=gs[gs.length-1].dataset.grp; }
+  nav.querySelectorAll('button[data-gtab]').forEach(b=>{ const on=b.dataset.gtab===cur; if(b.classList.contains('on')!==on){ b.classList.toggle('on',on); if(on){ const l=b.offsetLeft-nav.offsetWidth/2+b.offsetWidth/2; nav.scrollTo({left:Math.max(0,l),behavior:'smooth'}); } } }); }
 P.addEventListener('scroll',()=>{ if(!navRaf) navRaf=requestAnimationFrame(navMark); },{passive:true});
 window.navKick=()=>{ if(!navRaf) navRaf=requestAnimationFrame(navMark); };
+CMP.addEventListener('change',()=>{ applyGrp(); navKick(); });
 // korte keuzelijsten worden knoppen: één tik in plaats van open en kies
 const segOK=s=>!/designSel|more|hwPreset|headSel|scalePick/.test(s.id||'')&&!s.closest('.tbl,header')&&s.options.length>=2&&s.options.length<=4&&!s.querySelector('optgroup')&&[...s.options].every(o=>o.textContent.length<=30);   // 21/11: tot 30 tekens, knoppen lopen dan over twee rijen
 function pickVal(sel,v){ if (v===sel.value) return; sel.dispatchEvent(new Event('focusin',{bubbles:true})); sel.value=v; sel.dispatchEvent(new Event('input',{bubbles:true})); sel.dispatchEvent(new Event('change',{bubbles:true})); enhanceSelects(); }
@@ -4875,6 +5094,8 @@ if (CMP.matches && lib.view.sheet) setSheet(true);
 { const b=document.querySelector('.lvlb'); if(b){ if(LIGHT) b.textContent=''; else { b.className='lvsw'; b.innerHTML=`<button data-act="lvlNorm" class="${APP_LEVEL==='normaal'?'on':''}" title="Wat je nodig hebt om een gitaar stabiel te bouwen">Werkbank</button><button data-act="lvlHigh" class="${APP_LEVEL==='high'?'on':''}" title="Alle maten en technische details">Bouwplan</button><button data-act="lvlLight" title="Zo ziet een klant je ontwerp, in Sixto Forma">Klant ↗</button>`; } } if(!LIGHT) document.title=LV_TITLE[APP_LEVEL];
   const m=$('#more'); if(m){ if(APP_LEVEL==='light') [...m.options].forEach(o=>{ if(/saveFile|openFile/.test(o.value)) o.remove(); });
     else m.insertAdjacentHTML('beforeend','<option value="lockT">🔒 Vastzetten/losmaken</option><option value="openLink">Klantlink openen…</option><option value="lvlLight">Bekijk als klant: Sixto Forma ↗</option>'+(APP_LEVEL==='normaal'?'<option value="lvlHigh">Alle details: Forma Bouwplan ↗</option>':'<option value="lvlNorm">Eenvoudiger: Forma Werkbank ↗</option>')); } }
+  // de titels van de werkbalk worden meteen getoond (eigen tooltip), niet pas na een seconde
+  document.querySelectorAll('#tools button[title]').forEach(b=>{ b.dataset.tip=b.getAttribute('title'); });
 if (APP_LEVEL==='light') showWelcome();
 importFromHash(); window.addEventListener('hashchange',importFromHash);   // ook Werkbank en Bouwplan openen een klantlink
 </script>
