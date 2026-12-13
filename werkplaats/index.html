@@ -1431,8 +1431,9 @@ body.op-nu .top{display:none}
 /* 13/12: iOS vervaagt zelf een strook die verder reikt dan de statusbalk. Onze effen strook is daarom 1,6x zo hoog:
    iOS vervaagt dan enkel effen achtergrond, en de kop staat eronder. Zonder notch (pc) is alles 0. */
 body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) * 1.6);z-index:60;pointer-events:none;background:var(--bg)}
-.app{padding-top:calc(10px + env(safe-area-inset-top,0px) * 1.6)}
-@media (display-mode:standalone){.app{padding-top:max(calc(10px + env(safe-area-inset-top,0px) * 1.6),72px)}}
+.app{padding-top:calc(30px + env(safe-area-inset-top,0px) * 1.6)}
+@media (display-mode:standalone){.app{padding-top:max(calc(30px + env(safe-area-inset-top,0px) * 1.6),92px)}}
+/* 15/12: iOS legt bovenaan zelf een waas over de pagina; de vaste 30px houdt de datum daar onder, ook als env() 0 geeft. */
 /* BAND-EINDE */
 
 
@@ -3989,7 +3990,14 @@ function sheetMenu(){
       '<button class="btn btn-ghost" data-act="open-sheet" data-sheet="sjabloon-service">Service-sjablonen <span>' + state.serviceTemplates.length + ' soorten klussen</span></button>' +
       '<a class="btn btn-ghost" href="../vormontwerper.html">Forma <span>vormen ontwerpen</span></a>' +
       '<a class="btn btn-ghost" href="https://sixtocustomguitars.github.io/" target="_blank" rel="noopener">De website <span>sixtocustomguitars</span></a>' +
-    '</div><p class="sheet-note" style="color:var(--faint)">Sixto Werkplaats ' + APP_VERSIE + ' · schema ' + SCHEMA_VERSIE + '</p>';
+    '</div><p class="sheet-note" style="color:var(--faint)">Sixto Werkplaats ' + APP_VERSIE + ' · schema ' + SCHEMA_VERSIE + '<br>Scherm: ' + schermInfo() + '</p>';
+}
+/* Voor de band bovenaan (15/12): wat het toestel echt meldt. */
+function schermInfo(){
+  let inset = '?';
+  try { const d = document.createElement('div'); d.style.cssText = 'position:fixed;top:0;height:env(safe-area-inset-top,0px);visibility:hidden'; document.body.appendChild(d); inset = Math.round(d.getBoundingClientRect().height); d.remove(); } catch (e) {}
+  const app = document.querySelector('.app'); const kop = document.querySelector('.eb-kop');
+  return 'rand ' + inset + ' · app ' + (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'ja' : 'nee') + ' · kop op ' + (kop ? Math.round(kop.getBoundingClientRect().top + scrollY) : '?') + ' · ' + innerWidth + '×' + innerHeight;
 }
 function sheetSync(){
   const rij = function(naam, label){
