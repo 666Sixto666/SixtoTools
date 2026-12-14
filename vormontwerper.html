@@ -70,7 +70,7 @@ section h3{font-size:12.5px;margin:10px 0 4px;color:var(--ink)}
 #modal .rnd{display:flex;gap:16px;align-items:flex-start;margin-top:10px}#modal .rimg{flex:1.4;min-width:0;height:min(70vh,760px);border-radius:10px;overflow:hidden;background:#f3ede3}#modal .ropt{flex:1;min-width:240px}
 @media (max-width:760px){#modal .rnd{flex-direction:column}#modal .rimg{width:100%;height:55vh}#modal .ropt{width:100%;min-width:0}}
 #saveWarn{position:fixed;left:50%;transform:translateX(-50%);top:calc(60px + env(safe-area-inset-top));z-index:9;background:#c0392b;color:#fff;padding:8px 12px;border-radius:9px;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.2);max-width:calc(100% - 24px)}#saveWarn button{margin-left:8px}
-#modal{position:fixed;inset:0;background:rgba(30,25,20,.45);display:none;align-items:center;justify-content:center;z-index:8}
+#modal{position:fixed;inset:0;background:rgba(30,25,20,.45);display:none;align-items:center;justify-content:center;z-index:36}
 #modal .box{background:#fff;border-radius:12px;max-width:1060px;width:calc(100% - 40px);max-height:calc(100% - 30px);overflow:auto;padding:16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .mhead{display:flex;justify-content:space-between;align-items:center}.mhead h2{margin:0;font-size:17px}
 .mbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
@@ -308,6 +308,9 @@ button:active:not(:disabled){transform:scale(.97)}
 #coach p{margin:0 0 6px}#coach b{font-family:var(--serif);font-size:16px;font-weight:600;color:#f3ead9}#coach button{margin-top:4px}
 @media (min-width:901px){#coach{left:auto;right:420px;transform:none;bottom:24px}}
 @media (max-width:900px){#coach{bottom:auto;top:calc(62px + env(safe-area-inset-top))}}
+/* de tip mag nooit over de instellingenlade liggen; het venster staat er sinds deze ronde boven (z-index 36) */
+body.sheet #coach{display:none}
+@media (max-width:900px){#pillW{gap:4px}#pubFab{margin-left:4px;padding:0 10px}#sendFab{padding:0 8px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* draaibare weergave */
 #modal .rimg{position:relative}.v3bar{position:absolute;top:8px;left:8px;right:8px;z-index:2;display:flex;gap:5px;flex-wrap:wrap}.v3bar button{background:rgba(255,253,249,.92);padding:4px 10px;font-size:12.5px;min-height:32px}
@@ -795,7 +798,7 @@ function ontwerpSleutel(b,h){ const norm=x=>{ const c=migrate(clone(x)); delete 
     if(e.set&&e.set.pg){ e.set.pg={...e.set.pg}; delete e.set.pg.genOk; } if(e.set&&e.set.ctrl){ e.set.ctrl={...e.set.ctrl}; delete e.set.ctrl.swDown; delete e.set.ctrl.swMiss; if(!e.set.ctrl.edited) delete e.set.ctrl.items; } return e; };
   const st=v=>Array.isArray(v)?'['+v.map(st).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+st(v[k])).join(',')+'}':JSON.stringify(v); return st([norm(b),h?norm(h):null]); }
 async function importFromHash(){ const m=location.hash.match(/[#&]d=([A-Za-z0-9_-]+)/); if(!m) return false;
-  try { const o=await unpackDesign(m[1]); if(!o||!o.b||!Array.isArray(o.b.pts)) throw new Error('leeg');
+  try { const o=await unpackDesign(m[1]); if(!o||!o.b||!Array.isArray(o.b.pts)||o.b.pts.length<3||o.b.pts.some(p=>!p||!isFinite(p.x)||!isFinite(p.y))) throw new Error('leeg');
     try { history.replaceState(null,'',pubBase()); } catch(e){}
     const hIn=o.h&&Array.isArray(o.h.pts)?o.h:null, key=ontwerpSleutel(o.b,hIn), omtrek=JSON.stringify(o.b.pts), same=lib.designs.find(x=>!x.ref&&x.type==='body'&&JSON.stringify(x.pts)===omtrek&&ontwerpSleutel(x,hIn?partnerHead(x):null)===key);   // eerst de goedkope omtrek
     if (same){ lib.tab='body'; lib.active.body=same.id; if(o.r&&o.r.fin) lib.view.rnd={...o.r}; saveNow(); if(typeof hideWelcome==='function') hideWelcome(); switchDesign(); toast(tr('Dit ontwerp staat al bij je ontwerpen')); return true; }
@@ -1437,6 +1440,7 @@ function cornerIdx(Q,deg=38,w=3){
 function fitAnchors(poly,opt){
   opt=opt||{}; const tol=opt.tol||0.8, maxN=opt.maxN||70, sym=!!opt.sym;
   let Q=resampleClosed(poly,1.5);
+  if(!Q.length||Q.some(p=>!isFinite(p.x)||!isFinite(p.y))) return poly.slice();   // kapotte omtrek (bv. mensuur 0): niet crashen
   let s=0,best=-Infinity; Q.forEach((p,i)=>{ const v=p.y-Math.abs(p.x)*4; if(v>best){best=v;s=i;} }); Q=Q.slice(s).concat(Q.slice(0,s));
   const n=Q.length; let half=n;
   if (sym){ let b=0,bv=Infinity; Q.forEach((p,i)=>{ const v=p.y+Math.abs(p.x)*4; if(v<bv){bv=v;b=i;} }); half=b; }
@@ -3293,6 +3297,7 @@ P.addEventListener('input',e=>{
   if (b==='set.strings') v=Math.max(1,Math.min(12,Math.round(v)));
   if (b==='set.frets'){ v=Math.max(1,Math.min(36,Math.round(v))); const s0=D().set; if(s0.fbFret==null||s0.fbFret===s0.frets) s0.fbFret=v; }
   if (b==='set.ctrl.n') v=Math.max(0,Math.min(6,Math.round(v)));
+  if (b==='set.scale') v=Math.max(254,Math.min(1016,v));   // zelfde grenzen als het inch-veld (10-40 duim): 0 gaf een crash in de pickguard
   const prevHead=(LIGHT&&el.dataset.after==='layout'&&d.type==='headstock')?{set:{layout:d.set.layout,pat:d.set.pat,auto:d.set.auto},posts:clone(d.posts)}:null;
   setP(o,p,v);
   if (b==='set.pg.toFb' && v && !isGlued(d.set)){ d.set.join='lijm'; (lib.view.rnd||(lib.view.rnd={})).join='lijm'; toast('Tot tegen de toets kan alleen bij een gelijmde hals. De hals staat nu op gelijmd.'); }   // 19/11 (Tom): anders deed het vakje stil niets
