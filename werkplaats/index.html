@@ -4527,7 +4527,8 @@ function fbKaart(n, volledig){
     '</article>';
 }
 /* Op Nu: hoogstens twee (eerst wat Spaan schreef, dan wat de app ziet). Na een reactie verhuist het naar Eerder. */
-function ebFeedback(){
+function ebFeedback(){ try { return ebFeedbackBouw(); } catch (e) { return ''; } }   /* 14/12: feedback mag de app nooit blokkeren */
+function ebFeedbackBouw(){
   if ((!fb.at || nu() - fb.at > 10 * 60000) && heeftToken() && !state.voorbeeld) haalFeedback();
   const alle = fbAlle(), nieuw = alle.filter(function(n){ return !fb.reacties[n.id]; });
   const toon = nieuw.filter(function(n){ return !n.auto; }).slice(0, 1).concat(nieuw.filter(function(n){ return n.auto; }).slice(0, 1));
@@ -5026,6 +5027,17 @@ function start(){
   /* Enkel voor tests op de eigen pc (localhost): een handvat om de app van buitenaf te bekijken. */
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__wp = { state: function(){ return state; }, meta: function(){ return syncMeta; }, syncAlles: syncAlles, maakPlan: maakPlan, render: render };
 }
+/* Valt de app om, dan toont ze zelf wat er misging in plaats van een leeg scherm (14/12/2026). */
+window.addEventListener('error', function(e){
+  try {
+    const app = document.querySelector('.app');
+    if (app && app.innerText.trim().length > 40) return;
+    let d = document.getElementById('val-fout');
+    if (!d) { d = document.createElement('div'); d.id = 'val-fout'; d.style.cssText = 'position:fixed;left:12px;right:12px;top:80px;z-index:999;padding:14px;border-radius:12px;background:#2a1713;color:#f1ebdd;border:1px solid #b45a46;font:14px/1.4 sans-serif'; document.body.appendChild(d); }
+    d.innerHTML = '<b>De Werkplaats startte niet.</b><br><small></small><br><button style="margin-top:8px;padding:10px 14px;border-radius:8px" onclick="navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).then(function(){return caches.keys()}).then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).finally(function(){location.reload()})">Opnieuw laden</button>';
+    d.querySelector('small').textContent = String(e.message || e) + ' (' + String(e.lineno || '?') + ')';
+  } catch (x) {}
+});
 start();
 })();
 </script>
