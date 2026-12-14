@@ -1447,6 +1447,10 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-
 .eb-gedaan b{color:var(--ink);font-weight:650}
 .eb-gedaan .zegel-k{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--brass);color:var(--brass);font-size:10px;font-weight:800}
 /* Feedback van Spaan (14/12/2026) */
+.lz{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-2)}
+.lz label{display:block;font-size:13px;color:var(--dim);margin:0 0 6px}
+.lz .rij{display:flex;gap:6px}.lz input{flex:1;min-width:0;min-height:44px}.lz .btn-mini{min-height:44px;padding:0 14px}
+.lz .klaar{margin:0;font-size:14px;color:var(--dim)}.lz .klaar b{color:var(--ink);font-weight:650}
 #nu-spaan .spaan-stand{margin:4px 2px 10px;font-size:13px}#nu-spaan .eb-sectie{margin-top:0}#nu-spaan .fb-kaart:first-of-type{margin-top:0}
 .fb-kaart{position:relative;margin:8px 0;padding:12px 14px 10px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);border-left:3px solid var(--fb)}
 .fb-kaart[data-soort="pluim"]{--fb:#93D9B0}.fb-kaart[data-soort="eerlijk"]{--fb:var(--brass)}.fb-kaart[data-soort="idee"]{--fb:#9DB8E8}.fb-kaart[data-soort="vraag"]{--fb:#D9C7F2}
@@ -4415,6 +4419,35 @@ function ebMijlpaal(){
   return '<section class="eb-groot" style="--b:var(--brass)"><button class="weg" data-act="groot-weg" data-id="' + esc(m.id) + '" aria-label="Wegtikken">×</button>' +
     '<p class="sig">Mijlpaal · ' + esc(fmtDatum(m.dag)) + '</p><h2>' + esc(m.kop) + '</h2><p class="sub">' + esc(m.sub) + ' Proficiat.</p></section>';
 }
+/* Leerzin (Tom 14/12/2026): bij een afgewerkte gitaar één zin, 'wat doe je de volgende keer anders'.
+   Lokaal bewaard (leerzin) en naar sixto-private/requests/leerzin.json; Spaan zet ze in 09_Kennis. Overslaan mag altijd. */
+let leerzin = {}; try { leerzin = JSON.parse(localStorage.getItem('leerzin') || '{}') || {}; } catch (e) {}
+function lzForm(b){
+  const z = leerzin[b.id];
+  if (z) return '<div class="lz"><p class="klaar"><b>Genoteerd:</b> ' + esc(z.tekst) + ' <button class="btn-mini" data-act="lz-wijzig" data-id="' + esc(b.id) + '">Wijzig</button></p></div>';
+  return '<div class="lz"><label for="lz-in-' + esc(b.id) + '">Wat doe je de volgende keer anders? (mag leeg)</label><div class="rij"><input id="lz-in-' + esc(b.id) + '" maxlength="300" placeholder="Eén zin" aria-label="Wat doe je de volgende keer anders">' +
+    '<button class="btn-mini" data-act="lz-bewaar" data-id="' + esc(b.id) + '">Bewaar</button></div></div>';
+}
+async function lzBewaar(id, tekst){
+  const b = getBuild(id); if (!b) return;
+  const oud = leerzin[id] || null;
+  if (tekst) leerzin[id] = { tekst: tekst, naam: naamVan(b), tijd: iso(nu()) }; else delete leerzin[id];
+  try { localStorage.setItem('leerzin', JSON.stringify(leerzin)); } catch (e) {}
+  render();
+  if (!tekst) return;
+  if (state.voorbeeld || !heeftToken()) { toonToast('Genoteerd.' + (state.voorbeeld ? ' (voorbeelddata: niets verstuurd)' : '')); return; }
+  try {
+    await pasBestandAan('sixto-private/contents/requests/leerzin.json', 'Tom noteert wat hij anders doet', function(d){
+      if (!d.zinnen || typeof d.zinnen !== 'object') d.zinnen = {};
+      d.zinnen[id] = leerzin[id]; return d;
+    }, { zinnen: {} });
+    toonToast('Genoteerd. Spaan zet het bij de kennis.');
+  } catch (e) {
+    if (oud) leerzin[id] = oud; else delete leerzin[id];
+    try { localStorage.setItem('leerzin', JSON.stringify(leerzin)); } catch (x) {}
+    render(); toonToast('Niet bewaard. Offline?', {fout:true});
+  }
+}
 function ebGroot(){
   const v = dagStr(), uit = [];
   let weg = {}; try { weg = JSON.parse(sessionStorage.getItem('gr-weg') || '{}'); } catch (e) {}
@@ -4434,7 +4467,7 @@ function ebGroot(){
     return '<section class="eb-groot" style="--b:' + beitsVan(x.o) + '"><button class="weg" data-act="groot-weg" data-id="' + esc(x.o.id + v) + '" aria-label="Wegtikken">×</button>' +
       '<p class="sig">Afgewerkt</p><h2>' + esc(naamVan(x.o)) + ' is <em>af.</em></h2>' +
       '<p class="sub">' + x.n + ' stappen' + (x.sinds ? ' sinds ' + esc(fmtDatum(x.sinds)) : '') + '.' + (regel ? ' ' + esc(regel) : '') + '</p>' +
-      (fotos ? '<div class="eb-groot-f">' + fotos + '</div>' : '') + '</section>';
+      (fotos ? '<div class="eb-groot-f">' + fotos + '</div>' : '') + (x.o.checklist && x.o.checklist[0] && x.o.checklist[0].steps ? lzForm(x.o) : '') + '</section>';
   }).join('');
 }
 /* ============================================================
@@ -4846,6 +4879,8 @@ document.addEventListener('click', function(e){
     case 'nv-vink': nvVink(id); break;
     case 'vraag-update': vraagUpdate(); break;
     case 'fb-reageer': fbReageer(id, k.dataset.k); break;
+    case 'lz-bewaar': { const inp = document.getElementById('lz-in-' + id); const tk = inp ? inp.value.trim() : ''; if (!tk) { if (inp) inp.focus(); break; } lzBewaar(id, tk); break; }
+    case 'lz-wijzig': { const t = leerzin[id]; delete leerzin[id]; try { localStorage.setItem('leerzin', JSON.stringify(leerzin)); } catch (e) {} render(); const inp = document.getElementById('lz-in-' + id); if (inp && t) { inp.value = t.tekst; inp.focus(); } break; }
     case 'fb-antwoord': { const inp = document.getElementById('fb-in-' + id); const tk = inp ? inp.value.trim() : ''; if (!tk) { if (inp) inp.focus(); break; } fbReageer(id, null, tk); break; }
     case 'mat-volgende': { const m = state.materiaal.find(function(y){ return y.id === id; }); const v = { droogt:'klaar', te_bestellen:'besteld', besteld:'binnen' }[m.status]; if (!v) return;
       m.status = v; m.sinds = iso(nu()); raak(m); bewaar(false, 'werkplaats'); render(); break; }
