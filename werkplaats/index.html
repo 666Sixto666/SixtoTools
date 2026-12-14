@@ -1447,6 +1447,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-
 .eb-gedaan b{color:var(--ink);font-weight:650}
 .eb-gedaan .zegel-k{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--brass);color:var(--brass);font-size:10px;font-weight:800}
 /* Feedback van Spaan (14/12/2026) */
+#nu-spaan .spaan-stand{margin:4px 2px 10px;font-size:13px}#nu-spaan .eb-sectie{margin-top:0}#nu-spaan .fb-kaart:first-of-type{margin-top:0}
 .fb-kaart{position:relative;margin:8px 0;padding:12px 14px 10px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line-2);border-left:3px solid var(--fb)}
 .fb-kaart[data-soort="pluim"]{--fb:#93D9B0}.fb-kaart[data-soort="eerlijk"]{--fb:var(--brass)}.fb-kaart[data-soort="idee"]{--fb:#9DB8E8}.fb-kaart[data-soort="vraag"]{--fb:#D9C7F2}
 .fb-kop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fb)}
@@ -3060,7 +3061,7 @@ function htmlNu(){
       (plan.opzij ? '<p class="opzij">' + aantalTekst(plan.opzij, 'stap staat', 'stappen staan') + ' even opzij. <button data-act="clear-snooze">Toon opnieuw</button></p>' : '');
   }
   if (h.indexOf('id="nu-regelen"') < 0) h += ebKlussen(v);
-  h += ebFeedback() + htmlStand() + htmlVanSpaan(stand === 'maandag') + ebWegRij() + '</div>';
+  h += htmlVanSpaan(stand === 'maandag') + ebWegRij() + '</div>';
   return h;
 }
 /* Sheets van Nu: een samengezette klus, wat er ook nog kan, en de termijnen voor later. */
@@ -3118,8 +3119,8 @@ function htmlOverzicht(plan, ctx, morgen, c, v){
 function htmlStand(){
   const st = state.feeds.status, md = (st && st.md) || '';
   const oud = st && st.at && nu() - Date.parse(st.at) > 2 * DAG;
-  return md ? '<p class="spaan-stand' + (oud ? ' oud' : '') + '">Van Spaan · bijgewerkt ' + (st.at ? esc(datumKort(Date.parse(st.at))) : 'onbekend') + (oud ? ' · vraag onderaan een update' : '') + '</p>'
-    : (heeftToken() || state.voorbeeld ? '<p class="spaan-stand">Van Spaan · nog niet opgehaald</p>' : '<p class="spaan-stand">Koppel eerst met GitHub (⋯ › Sync) om de status van Spaan te zien.</p>');
+  return md ? '<p class="spaan-stand' + (oud ? ' oud' : '') + '">Bijgewerkt ' + (st.at ? esc(datumKort(Date.parse(st.at))) : 'onbekend') + (oud ? ' · vraag onderaan een update' : '') + '</p>'
+    : (heeftToken() || state.voorbeeld ? '<p class="spaan-stand">Nog niet opgehaald</p>' : '<p class="spaan-stand">Koppel eerst met GitHub (⋯ › Sync) om de status van Spaan te zien.</p>');
 }
 
 /* Korte kern van een regel: tot de eerste haakjes, puntkomma of punt. De volledige tekst klapt open. */
@@ -3375,7 +3376,7 @@ function htmlVanSpaan(zonderWeek){
   const wm = week && week.titel.match(/\(([^)]+)\)/);
   if (!zonderWeek) rijen.push(nuRegel({ kop: 'Deze week' + (wm ? ' · ' + wm[1] : ''), body: weekKort(),
     extra: '<p>' + esc(weekRegel()) + '</p>' + wr.map(function(x){ return '<p>' + (x.kop ? '<b>' + esc(x.kop) + ':</b> ' : '') + inline(x.body) + '</p>'; }).join('') }, 'week'));
-  return metDagwoorden('<section class="blok nu-deel" id="nu-spaan"><div class="blok-head"><h2>Van Spaan</h2></div><div class="plaat"><ul class="taken nu-lijst">' + rijen.join('') + '</ul></div></section>') +
+  return metDagwoorden('<section class="blok nu-deel" id="nu-spaan">' + ebSectie('Spaan', fbLink(), 'nu-spaan-kop') + htmlStand() + fbKaarten() + '<div class="plaat"><ul class="taken nu-lijst">' + rijen.join('') + '</ul></div></section>') +
     '<div class="vraag">' + (vraag
       ? '<p class="hint">Gevraagd ' + esc(datumKort(Date.parse(f.vraag.requestedAt))) + '. Spaan werkt eraan (als de pc aanstaat).</p>'
       : '<div class="veld"><label for="vraag-notitie">Vraag Spaan om een nieuwe status</label><input id="vraag-notitie" maxlength="300" placeholder="Korte notitie (mag leeg)"></div>' +
@@ -4526,15 +4527,23 @@ function fbKaart(n, volledig){
     (volledig ? '<div class="fb-veld"><input id="fb-in-' + id + '" maxlength="300" placeholder="' + (n.soort === 'vraag' ? 'Je antwoord' : 'Iets terugzeggen (mag kort)') + '" aria-label="Antwoord aan Spaan"><button class="btn-mini" data-act="fb-antwoord" data-id="' + id + '">Stuur</button></div>' : '') +
     '</article>';
 }
-/* Op Nu: hoogstens twee (eerst wat Spaan schreef, dan wat de app ziet). Na een reactie verhuist het naar Eerder. */
-function ebFeedback(){ try { return ebFeedbackBouw(); } catch (e) { return ''; } }   /* 14/12: feedback mag de app nooit blokkeren */
-function ebFeedbackBouw(){
-  if ((!fb.at || nu() - fb.at > 10 * 60000) && heeftToken() && !state.voorbeeld) haalFeedback();
-  const alle = fbAlle(), nieuw = alle.filter(function(n){ return !fb.reacties[n.id]; });
-  const toon = nieuw.filter(function(n){ return !n.auto; }).slice(0, 1).concat(nieuw.filter(function(n){ return n.auto; }).slice(0, 1));
-  const extra = alle.length ? '<button class="extra" data-act="open-sheet" data-sheet="feedback">' + (nieuw.length > toon.length ? 'nog <b>' + (nieuw.length - toon.length) + '</b>' : 'alles') + ' ›</button>' : '';
-  return ebSectie('Feedback van Spaan', extra, 'nu-feedback') +
-    (toon.length ? toon.map(function(n){ return fbKaart(n, false); }).join('') : '<p class="fb-niets">Niets nieuws van mij.' + (alle.length ? ' Eerdere feedback zit achter ‘alles’.' : '') + '</p>');
+/* Op Nu, in het blok Spaan (14/12: Van Spaan en Feedback samengevoegd): kaarten enkel als er iets nieuws is;
+   de link in de kop is er altijd. Hoogstens twee: één van Spaan, één die de app zelf ziet. */
+function fbLaad(){ if ((!fb.at || nu() - fb.at > 10 * 60000) && heeftToken() && !state.voorbeeld) haalFeedback(); }
+function fbLink(){
+  try {
+    fbLaad();
+    const alle = fbAlle(), nieuw = alle.filter(function(n){ return !fb.reacties[n.id]; });
+    if (!alle.length) return '';
+    return '<button class="extra" data-act="open-sheet" data-sheet="feedback">feedback' + (nieuw.length ? ' · <b>' + nieuw.length + ' nieuw</b>' : '') + ' ›</button>';
+  } catch (e) { return ''; }
+}
+function fbKaarten(){
+  try {
+    const nieuw = fbAlle().filter(function(n){ return !fb.reacties[n.id]; });
+    const toon = nieuw.filter(function(n){ return !n.auto; }).slice(0, 1).concat(nieuw.filter(function(n){ return n.auto; }).slice(0, 1));
+    return toon.map(function(n){ return fbKaart(n, false); }).join('');
+  } catch (e) { return ''; }
 }
 function sheetFeedback(focus){
   if ((!fb.at || nu() - fb.at > 10 * 60000) && heeftToken() && !state.voorbeeld) haalFeedback();
