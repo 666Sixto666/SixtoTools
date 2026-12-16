@@ -3744,7 +3744,7 @@ const REF_ROUGH=['h-tiger','albertlee','iceman'];   // albertlee en iceman sinds
 let VECS=null;
 function refVecs(){ if(VECS) return VECS; VECS={}; lib.designs.filter(d=>d.ref&&d.type==='body').forEach(d=>{ try{ VECS[d.id.slice(4)]=shapeVec(geom(d).poly); }catch(e){} }); return VECS; }
 const refName=k=>{ const r=lib.designs.find(d=>d.id==='ref-'+k); return r?r.name.replace(/ \(.*\)$/,'').replace(/-type.*$/,''):k; };
-function bodyFromPoly(poly,set,name){ const d=defaultBody(); d.name=name; d.sym=false; d.pts=fitAnchors(poly,{tol:0.8}); d.set=clone(set); d.set.ctrl.edited=false; d.set.ctrl.items=[]; d.set.pg.edited=false; d.set.pg.pts=null; fitPickups(d); return d; }
+function bodyFromPoly(poly,set,name){ const d=defaultBody(); d.name=name; d.sym=false; d.pts=fitAnchors(poly,{tol:0.8}); d.set=clone(set); d.set.ctrl.edited=false; d.set.ctrl.items=[]; d.set.pg.edited=false; d.set.pg.pts=null; halsRecht(d); fitPickups(d); return d; }
 // hals- en middenpickup opschuiven tot ze passen (na een nieuwe vorm)
 // 23/11 (Tom): de halspickup hoort bij het einde van de toets, niet bij het einde van de halsvoet. De halsvoet mag onder de pickup doorlopen
 // (gelijmd: tenon onder de top); bij een geschroefde hals stopt de halsvoet vóór de pickup (autoPocket). Middenpickup schuift in verhouding mee.
@@ -4075,6 +4075,29 @@ function neckOK(poly){ const H=halves(poly); for(const side of ['treble','bass']
     if(higher||h[mi].y-after<4) continue;
     let touch=true; for(let i=s;i<=mi;i++) if(h[i].y>y0+2&&h[i].x-POCKET_HW>2) touch=false; if(touch) continue;
     return false; } return true; }
+// 16/12 (Tom: blobberige vormen en rare haken eruit): twee fouten die de andere keuringen niet zagen.
+// 1) halsvak: de bodem onder de hals is vlak (anders schiet de lijn als een haak het vak in). 2) geen knikje onderaan in het midden (naad van twee helften).
+function rareHaak(poly){ const P=resampleClosed(poly,2), n=P.length, top=x=>{ let y=-1e9; for(let i=0;i<n;i++){ const a=P[i],b=P[(i+1)%n]; if((a.x-x)*(b.x-x)<=0&&a.x!==b.x) y=Math.max(y,a.y+(b.y-a.y)*(x-a.x)/(b.x-a.x)); } return y; };
+  const fl=[-1,-0.7,-0.35,0,0.35,0.7,1].map(f=>top(f*(POCKET_HW-4))); if(Math.max(...fl)-Math.min(...fl)>12) return 'halsvak';
+  let A=0; P.forEach((p,i)=>{ const q=P[(i+1)%n]; A+=p.x*q.y-q.x*p.y; }); const or=A>0?1:-1, lo=Math.min(...P.map(p=>p.y));
+  let hol=0, len=0; for(let i=0;i<n;i++){ const a=P[(i+n-1)%n],b=P[i],c=P[(i+1)%n]; let t=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(b.y-a.y,b.x-a.x); while(t>Math.PI) t-=2*Math.PI; while(t<-Math.PI) t+=2*Math.PI;
+    if(or*t<-0.02&&Math.abs(b.x)<35&&b.y<lo+30){ hol+=-or*t; len+=2; } else { if(hol>0.2&&len<30) return 'knik onderaan'; hol=0; len=0; } }
+  return ''; }
+const GEEN_MENG=['n-schelp','n-deco','v','explorer','moderne','ml','fly','yamsg'];   // getande randen en halve V's: wel zelf te kiezen, niet in een mengvoorstel
+// 16/12: gemengde koppen: geen lus in de lijn en geen trapje op de naad (heen en weer binnen 10 mm, boven de topkam).
+function rareKop(poly){ const P=resampleClosed(poly,2), n=P.length, X=(a,b,c,d)=>{ const d1=(b.x-a.x)*(d.y-c.y)-(b.y-a.y)*(d.x-c.x); if(Math.abs(d1)<1e-12) return false; const t=((c.x-a.x)*(d.y-c.y)-(c.y-a.y)*(d.x-c.x))/d1, u=((c.x-a.x)*(b.y-a.y)-(c.y-a.y)*(b.x-a.x))/d1; return t>0&&t<1&&u>0&&u<1; };
+  for(let i=0;i<n;i++) for(let j=i+2;j<n;j++) if((j+1)%n!==i&&X(P[i],P[(i+1)%n],P[j],P[(j+1)%n])) return 'lus';
+  const k=P.map((b,i)=>{ const a=P[(i+n-1)%n],c=P[(i+1)%n]; let t=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(b.y-a.y,b.x-a.x); while(t>Math.PI) t-=2*Math.PI; while(t<-Math.PI) t+=2*Math.PI; return b.y<18?0:t; });
+  const s=k.map((v,i)=>k[(i+n-1)%n]+v+k[(i+1)%n]); for(let i=0;i<n;i++) for(let j=2;j<=5;j++){ const a=s[i], b=s[(i+j)%n]; if(a*b<0&&Math.abs(a)>0.6&&Math.abs(b)>0.6) return 'trapje'; }
+  return ''; }
+// 16/12 (Tom: alle halsverbindingen recht): de bodem onder de hals is één rechte lijn met twee duidelijke hoeken, en net naast de hals zit geen nopje.
+function halsRecht(d){ const A=anchorsOf(d).map(p=>({x:p.x,y:p.y,c:!!p.c})), P=geom(d).poly, hw=POCKET_HW; let f=-1e9;
+  P.forEach((a,i)=>{ const b=P[(i+1)%P.length]; if(a.x*b.x<=0&&a.x!==b.x) f=Math.max(f,a.y+(b.y-a.y)*(0-a.x)/(b.x-a.x)); });
+  const n=A.length, zone=p=>Math.abs(p.x)<hw+2.5&&Math.abs(p.y-f)<13; let c=-1; A.forEach((p,i)=>{ if(zone(p)&&(c<0||Math.abs(p.x)<Math.abs(A[c].x))) c=i; }); if(c<0) return d;
+  let lo=0, hi=0; while(lo<n-1&&zone(A[(c-lo-1+n)%n])) lo++; while(hi<n-1-lo&&zone(A[(c+hi+1)%n])) hi++;
+  const links=A[(c-lo-1+n)%n], rechts=A[(c+hi+1)%n], dir=rechts.x>=links.x?1:-1, rest=[]; for(let k=hi+1;k<n-lo;k++) rest.push(A[(c+k)%n]);
+  rest.forEach(p=>{ if(Math.abs(p.x)<hw+9&&p.y>f&&p.y<f+5) p.y=f; });   // nopje net naast de halswand
+  d.pts=[{x:-dir*hw,y:f,c:true},{x:0,y:f,c:false},{x:dir*hw,y:f,c:true}].concat(rest.filter(p=>Math.hypot(Math.abs(p.x)-hw,p.y-f)>3.5)).map(p=>({x:Math.round(p.x*10)/10,y:Math.round(p.y*10)/10,c:p.c})); d.sym=false; delete d.sig; return d; }
 function finishBody(poly,maxL){ const p0=neckSnap(polishBody(poly)); if(!bodyOK(p0,maxL)||!neckOK(p0)) return null; let p=fairBody(p0,60); p=neckSnap(p); if(!bodyOK(p,maxL)||!neckOK(p)) p=p0; return lineJitter(p)<=JIT_MAX?p:null; }
 // helften met en zonder hoorn niet door elkaar mengen: dat geeft halve hoorns en golvende flanken
 const hornOf=h=>h[28].y-h[0].y;
@@ -4137,7 +4160,7 @@ function genBody(w,amp){ if(insp.fam&&FAMS[insp.fam]) return genBodyIn(w,amp);
   const fs=[...FAM_ORDER].sort(()=>Math.random()-0.5);   // geen familie gekozen: één familie per voorstel, de volgende als die niets oplevert
   try{ for(const f of fs.slice(0,4)){ GENFAM=f; const r=genBodyIn(w,amp); if(r) return r; } }finally{ GENFAM=null; }
   return null; }
-function genBodyIn(w,amp){ const V=refVecs(); let pool=bodyPool(), org0=insp.org===false?0:1; if(!pool.length) return null; if(amp==null) amp=w; const FM=insp.fam&&FAMS[insp.fam]?insp.fam:GENFAM;
+function genBodyIn(w,amp){ const V=refVecs(); let pool=bodyPool().filter(k=>k!=='n-schelp'&&k!=='n-deco'), org0=insp.org===false?0:1; if(!pool.length) return null; if(amp==null) amp=w; const FM=insp.fam&&FAMS[insp.fam]?insp.fam:GENFAM;
   if(FM==='hoekig'||FM==='natuur'){   // scherpe en organische vormen vallen uiteen bij bijsturen (golvende flanken): enkel de verhoudingen laten variëren, de lijnen blijven van de bron
     for(let i=0;i<12;i++){ const k=pick(pool), src=lib.designs.find(d=>d.id==='ref-'+k); if(!src) continue; const R=Math.random, sx=0.86+R()*0.3, sy=0.9+R()*0.2, d0=clone(src), top=Math.max(...d0.pts.map(p=>p.y));
       d0.pts.forEach(p=>{ if(top-p.y>40) p.x=Math.round(p.x*sx*10)/10; p.y=Math.round((top+(p.y-top)*sy)*10)/10; });
@@ -4149,7 +4172,7 @@ function genBodyIn(w,amp){ const V=refVecs(); let pool=bodyPool(), org0=insp.org
       let m=clone(src); const rounds=1+Math.floor(amp*1.2+Math.random()*amp); for(let r=0;r<rounds;r++){ const q=moveCandidate(m,Math.min(1.6,0.25+amp*0.6)); if(q) m=q; }
       let poly=geom(m).poly; const org=false;
       const ok=finishBody(poly,L0); if(ok&&calmAs(ok,K,amp>1.5)&&hornsOK(ok,K)&&shapeDents(ok)<=refDents(k)) {   /* 22/11: ook bijgestuurd nooit bobbeliger dan de bron */ const r=bodyFromPoly(ok,src.set,refName(k)+(org?', organisch':', bijgestuurd')); r._dl=refDents(k); if(okInst(r)) return r; } } }
-  pool=pool.filter(k=>!NO_MIX.includes(k));   // schelp en art deco: wel bijsturen, niet half-half mengen (geschulpte rand en facetten geven bulten)
+  pool=pool.filter(k=>!NO_MIX.includes(k)&&!GEEN_MENG.includes(k));   // schelp en art deco: wel bijsturen, niet half-half mengen (geschulpte rand en facetten geven bulten)
   if(pool.length<2) return null;
   const fam=k=>{ const c=srcCat('ref-'+k); return c==='nat'||c==='arch'?'org':c; };
   for(let i=0;i<14;i++){ const k0=pick(pool), sub=sameCut(pool,k0).filter(k=>fam(k)===fam(k0)), use=sub.length>=2?sub:sameCut(pool,k0).length>=2?sameCut(pool,k0):pool; const pT=pickHalf(V,use,'t',Math.random), pB=Math.random()<(amp>1.2?0.5:0.7)?pT.map(x=>[...x]):pickHalf(V,use,'b',Math.random);
@@ -4161,7 +4184,7 @@ function genBodyIn(w,amp){ const V=refVecs(); let pool=bodyPool(), org0=insp.org
   return null; }
 // acht voorstellen binnen de band van de gekozen wildheid; binnen de band wint de rustigste lijn. Liever minder dan buiten de band.
 // 14/11 (Tom: "niets technisch fout voorstellen"): elk voorstel van de Inspirator moet de volledige keuring halen, anders wordt het niet getoond
-function proposalOK(d){ try{ if(d.type==='headstock') return !headChecks(d).length&&headLooks(d,true); refreshAuto(d); if(bodyChecks(d).length) return false; const s0=D(); if(!neckOK(geom(d).poly)&&(s0.type!=='body'||neckOK(geom(s0).poly))) return false; return true; }catch(e){ return false; } }   // halsaansluiting: een bron die zelf zo is (Moderne) mag zijn variaties houden
+function proposalOK(d){ try{ if(d.type==='headstock') return !headChecks(d).length&&headLooks(d,true)&&!(insp.mode==='mash'&&rareKop(geom(d).poly)); refreshAuto(d); if(bodyChecks(d).length) return false; const s0=D(), rh=rareHaak(geom(d).poly); if(rh&&!(insp.mode!=='free'&&insp.mode!=='mash'&&s0.type==='body'&&rareHaak(geom(s0).poly))) return false; if(!neckOK(geom(d).poly)&&(s0.type!=='body'||neckOK(geom(s0).poly))) return false; return true; }catch(e){ return false; } }   // halsaansluiting: een bron die zelf zo is (Moderne) mag zijn variaties houden
 
 // ================= groei rond de hardware (Tom 15/11) =================
 // Niet vertrekken van een bestaande vorm, maar van wat je wil: de hardware van je ontwerp en hoe je speelt.
@@ -4315,7 +4338,7 @@ function headLooks(d,strict){ try{ const g=geom(d), L=g.maxY-g.minY, nw=d.set.nu
 function halfMash(a,b){ const V=refVecs(), A=V[a], B=V[b]; if(!A||!B) return null; const top=Math.max(...A.t.map(p=>p.y)), LA=top-Math.min(...A.t.map(p=>p.y)), LB=top-Math.min(...B.b.map(p=>p.y)), L=(LA+LB)/2;
   const sc=(H,Lh)=>H.map(p=>({x:p.x,y:top+(p.y-top)*(L/Lh)})), w=H=>Math.max(...H.map(p=>Math.abs(p.x)));
   const t=sc(A.t,LA), b0=sc(B.b,LB), wa=w(t), wb=w(b0), m=(wa+wb)/2; return vecPoly({t:t.map(p=>({x:p.x*m/wa,y:p.y})),b:b0.map(p=>({x:p.x*m/wb,y:p.y}))}); }
-function halfMashProposal(){ const V=refVecs(), on=k=>V[k]&&srcOn('ref-'+k);   // 19/11 (Tom): enkel de gekozen bronnen (was altijd klassiekers)
+function halfMashProposal(){ const V=refVecs(), on=k=>V[k]&&srcOn('ref-'+k)&&!GEEN_MENG.includes(k);   // 19/11 (Tom): enkel de gekozen bronnen (was altijd klassiekers)
   const fk0=insp.fam&&FAMS[insp.fam]?[insp.fam]:FAM_ORDER.filter(f=>f!=='natuur'||insp.src.nat||insp.src.arch), fk=fk0.filter(f=>FAMS[f].k.filter(on).length>=2);
   if(!fk.length) return null;
   for(let i=0;i<30;i++){ const pool=FAMS[pick(fk)].k.filter(on); if(pool.length<2) continue; const a=pick(pool), b=pick(sameCut(pool,a)); if(a===b) continue; const poly=halfMash(a,b); if(!poly) continue; const ok=finishBody(poly,12), K=[a,b]; if(!ok||!hornsOK(ok,K)||!calmAs(ok,K,true)) continue;
@@ -4337,7 +4360,7 @@ function mashDesign(m){
 }
 function randomMs(type){
   const same=x=>true;   // 15/11 (Tom): bodies en koppen gaan over de grens van gitaar en bas
-  let ids=lib.designs.filter(x=>x.type===type&&same(x)).map(x=>x.id); { const f=ids.filter(id=>/^ref-/.test(id)&&srcOn(id)); if(f.length>=2) ids=f; }   // alleen de gekozen bronnen, geen eigen ontwerpen (Tom, 13/11)
+  let ids=lib.designs.filter(x=>x.type===type&&same(x)).map(x=>x.id); { const f=ids.filter(id=>/^ref-/.test(id)&&srcOn(id)&&!(type==='body'&&GEEN_MENG.includes(id.slice(4)))); if(f.length>=2) ids=f; }   // alleen de gekozen bronnen, geen eigen ontwerpen (Tom, 13/11)
   if (type==='body'){ const fk=(insp.fam&&FAMS[insp.fam]?[insp.fam]:FAM_ORDER.filter(f=>f!=='natuur')), fm=pick(fk), pool0=FAMS[fm].k.filter(k=>ids.includes('ref-'+k)), pool=pool0.length?sameCut(pool0,pick(pool0)).map(k=>'ref-'+k):[]; if(pool.length>=2) ids=pool; }   // 16/11: bodies uit verschillende families mengen = blobben
   // koppen alleen binnen één familie mengen (3+3 met 3+3, op rij met op rij): anders wordt het een vreemd beest
   if (type==='headstock'){ const fam=x=>headFam(lib.designs.find(q=>q.id===x)), f0=fam(pick(ids)); const same2=ids.filter(x=>fam(x)===f0); if(same2.length>=2) ids=same2; }
@@ -4409,7 +4432,7 @@ $('#modal').addEventListener('click',e=>{
   else if (a==='useSug'){ ms['auto'+t.dataset.s]=true; updateMash(); }
   else if (a==='mfair'){ ms.fair=+t.dataset.v; openMash.kept=true; openMash(); }
   else if (a==='mlen'){ ms.len=ms.len===false; openMash.kept=true; openMash(); }
-  else if (a==='make'){ const nd=mashDesign(ms); if(lib.tab==='headstock'&&!headLooks(nd)){ toast('Deze combinatie geeft geen nette kop. Kies vormen uit dezelfde familie.'); return; } useDesign(nd); }
+  else if (a==='make'){ const nd=mashDesign(ms); if(lib.tab==='headstock'&&(!headLooks(nd)||rareKop(geom(nd).poly))){ toast('Deze combinatie geeft geen nette kop. Kies vormen uit dezelfde familie.'); return; } useDesign(nd); }
 });
 $('#modal').addEventListener('dblclick',e=>{ const t=e.target.closest('[data-m=pick]'); if(t) useDesign(insp.items[+t.dataset.i]); });
 $('#modal').addEventListener('input',e=>{
@@ -5093,7 +5116,34 @@ let lastSz=null; window.addEventListener('resize',()=>{ const r=svg.getBoundingC
 if (lib.view.soft===30) lib.view.soft=60;
 ENGINE_READY = true;
 // ruwe benaderingen (van foto): opgekuist zoals de gegenereerde vormen, gladgestreken met de lange lat en opnieuw met ankerpunten gevolgd
-lib.designs.filter(d=>d.ref&&d.type==='body'&&REF_ROUGH.includes(d.id.slice(4))).forEach(d=>{ const g=geom(d); d.pts=fitAnchors(fairBody(g.poly,80),{tol:0.8}).map(p=>({x:Math.round(p.x*2)/2,y:Math.round(p.y*2)/2,c:!!p.c})); d.sym=false; delete d.sig; }); lib.designs.forEach(d=>{ if(d.type==='headstock' && d.set.layout!=='custom' && d.set.auto!==false){ placePosts(d); if(d.ref&&headChecks(d).length) fitPosts(d); } });
+// 16/12 (Tom: blobberige vormen en rare haken eruit): tekenfoutjes van het overtekenen. Enkel de basisvormen; bewaarde ontwerpen houden hun eigen punten.
+const REF_NOP={"l5":{"weg":[[127.2,98.1],[130.5,91.6],[135.9,87.1],[141.1,82.9],[144.1,77.1],[147.2,70.6]]},"billybo":{"weg":[[38,-203],[-38,-208],[-40,-207.5]]},"ml":{"weg":[[-51,-219]]},"cg":{"zet":[[0,-257,-248]]},"firebirdnr":{"weg":[[-8,-236.5],[-9,-226.5]]},"bison":{"weg":[[28,-153.5]]},"revstar":{"zet":[[14.7,-177.9,-178],[5.9,-179.6,-178],[-3,-180.8,-178],[-8.7,-179.4,-178],[-14.2,-177.7,-178]]}}, REF_KARTEL=['yamsg','stingray','l5'];
+lib.designs.filter(d=>d.ref&&d.type==='body').forEach(d=>{ const k=d.id.slice(4), f=REF_NOP[k];
+  if(f){ const bij=(p,q)=>Math.abs(p.x-q[0])<0.8&&Math.abs(p.y-q[1])<0.8; d.pts=d.pts.filter(p=>!(f.weg||[]).some(q=>bij(p,q))); d.pts.forEach(p=>{ const q=(f.zet||[]).find(q=>bij(p,q)); if(q) p.y=q[2]; }); delete d.sig; }
+  if(REF_KARTEL.includes(k)){ d.pts=fitAnchors(fairBody(geom(d).poly,k==='fly'?160:260),{tol:k==='fly'?3:0.8}).map(p=>({x:Math.round(p.x*2)/2,y:Math.round(p.y*2)/2,c:!!p.c})); d.sym=false; delete d.sig; } });
+lib.designs.filter(d=>d.ref&&d.type==='body'&&REF_ROUGH.includes(d.id.slice(4))).forEach(d=>{ const g=geom(d); d.pts=fitAnchors(fairBody(g.poly,80),{tol:0.8}).map(p=>({x:Math.round(p.x*2)/2,y:Math.round(p.y*2)/2,c:!!p.c})); d.sym=false; delete d.sig; }); 
+// 16/12 (Tom: nieuwe vormen niet gestroomlijnd, haakjes aan de hals): gladstrijken met een strooklat (kleinste verandering van de kromming), de halsaansluiting blijft staan.
+function strooklat(poly,lam,pin){ const P=resampleClosed(poly,2), n=P.length, top=Math.max(...P.map(p=>p.y)), W=P.map((p,i)=>{ if(Math.abs(p.x)<POCKET_HW+pin&&p.y>top-28) return 60; for(let k=-14;k<=14;k++) if(P[(i+k+n)%n].y>p.y+0.01) return 1; return Math.abs(p.x)>POCKET_HW+10&&p.y>top-150?40:1; });   // hoornpunten houden hun lengte
+  const D=v=>v.map((_,i)=>v[(i+2)%n]-3*v[(i+1)%n]+3*v[i]-v[(i+n-1)%n]), DT=v=>v.map((_,i)=>v[(i+n-2)%n]-3*v[(i+n-1)%n]+3*v[i]-v[(i+1)%n]);
+  const A=v=>{ const t=DT(D(v)); return v.map((x,i)=>W[i]*x+lam*t[i]); }, dot=(a,b)=>a.reduce((t,x,i)=>t+x*b[i],0);
+  const cg=x0=>{ const b=x0.map((x,i)=>W[i]*x); let x=x0.slice(), r=A(x).map((v,i)=>b[i]-v), q=r.slice(), rr=dot(r,r);
+    for(let k=0;k<900&&rr>1e-4;k++){ const Aq=A(q), al=rr/dot(q,Aq); x=x.map((v,i)=>v+al*q[i]); r=r.map((v,i)=>v-al*Aq[i]); const r2=dot(r,r); q=r.map((v,i)=>v+r2/rr*q[i]); rr=r2; } return x; };
+  const X=cg(P.map(p=>p.x)), Y=cg(P.map(p=>p.y)); return X.map((x,i)=>({x,y:Y[i]})); }
+// haakje onder de halshoek: punten die net voorbij de halswand schieten en terugkomen
+function halsStub(pts){ const n=pts.length, weg=new Set(); pts.forEach((c,i)=>{ if(Math.abs(Math.abs(c.x)-POCKET_HW)>2.5) return; for(const st of [1,-1]){ const run=[]; for(let k=1;k<=4;k++){ const j=(i+st*k+n)%n, p=pts[j]; if(p.x*c.x>0&&Math.abs(p.x)>Math.abs(c.x)+0.1&&Math.abs(p.x)<Math.abs(c.x)+6&&p.y<c.y+1&&p.y>c.y-12) run.push(j); else { if(run.length&&Math.abs(p.x)<POCKET_HW&&p.y<c.y) run.forEach(q=>weg.add(q)); break; } } } });
+  return pts.filter((_,i)=>!weg.has(i)); }
+const LAT_NAAM=/^(Forma-vorm \d+|Mus|Lijster|Reiger|Albatros|Pelikaan|Valk|Duif|Specht|Merel|Ekster|Kraai|Uil|Zwaluw|Gierzwaluw|Forma shape \d+)$/, LAT_EXTRA={mockingbird:2500}, LAT=9000;
+// Parker Fly opnieuw getekend met weinig punten (het overgetekende beeld was gekarteld)
+const FLY_PTS=[[0,160],[28,160,1],[52,170],[90,196],[120,220],[142,224],[141,206],[118,166],[102,128],[109,96],[136,46],[155,-10],[153,-54],[132,-94],[94,-122],[50,-134],[0,-135],[-52,-126],[-104,-95],[-142,-56],[-158,-12],[-150,36],[-126,86],[-100,128],[-91,164],[-103,192],[-128,212],[-133,240],[-118,278],[-95,312],[-77,326],[-65,316],[-70,298],[-84,266],[-83,240],[-66,226],[-44,217],[-32,202],[-30,160,1]];
+// Mockingbird: het puntje op de linkerhoorn wordt een ronde punt
+lib.designs.filter(d=>d.id==='ref-mockingbird').forEach(d=>{ const tip=d.pts.filter(p=>p.x<-60).reduce((a,b)=>b.y>a.y?b:a); d.pts=d.pts.filter(p=>p===tip||Math.hypot(p.x-tip.x,p.y-tip.y)>11); tip.c=false; tip.y-=2; tip.x-=1; delete d.sig; });
+lib.designs.filter(d=>d.id==='ref-fly').forEach(d=>{ d.pts=FLY_PTS.map(([x,y,c])=>({x,y,c:!!c})); d.sym=false; delete d.sig; });
+lib.designs.filter(d=>d.ref&&d.type==='body').forEach(d=>{ const k=d.id.slice(4), lam=LAT_EXTRA[k]||(/^sf-/.test(k)||LAT_NAAM.test(d.name)?LAT:0);
+  if(lam){ d.pts=fitAnchors(strooklat(geom(d).poly,lam,k==='sf-single4'?24:6),{tol:0.6}).map(p=>({x:Math.round(p.x*2)/2,y:Math.round(p.y*2)/2,c:!!p.c})); d.sym=false; delete d.sig; }
+  const q=halsStub(d.pts); if(q.length<d.pts.length){ d.pts=q; delete d.sig; } });
+// een oortje dat door het rechttrekken zou ontstaan (hoorn vlak naast de hals): dan de wand recht tot aan de hoorn
+lib.designs.filter(d=>d.ref&&d.type==='body').forEach(d=>{ const q=halsRecht(clone(d)); if(!neckOK(geom(q).poly)&&neckOK(geom(d).poly)){ q.pts=fitAnchors(neckSnap(geom(q).poly),{tol:0.6}); q.sym=false; if(!neckOK(geom(q).poly)) return; } d.pts=q.pts; d.sym=q.sym; delete d.sig; });
+lib.designs.forEach(d=>{ if(d.type==='headstock' && d.set.layout!=='custom' && d.set.auto!==false){ placePosts(d); if(d.ref&&headChecks(d).length) fitPosts(d); } });
 switchDesign();
 if (CMP.matches && lib.view.sheet) setSheet(true);
 { const b=document.querySelector('.lvlb'); if(b){ if(LIGHT) b.textContent=''; else { b.className='lvsw'; b.innerHTML=`<button data-act="lvlNorm" class="${APP_LEVEL==='normaal'?'on':''}" title="Wat je nodig hebt om een gitaar stabiel te bouwen">Werkbank</button><button data-act="lvlHigh" class="${APP_LEVEL==='high'?'on':''}" title="Alle maten en technische details">Bouwplan</button><button data-act="lvlLight" title="Zo ziet een klant je ontwerp, in Sixto Forma">Klant ↗</button>`; } } if(!LIGHT) document.title=LV_TITLE[APP_LEVEL];
