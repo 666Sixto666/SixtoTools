@@ -1470,7 +1470,7 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-
 .fb-veld{display:flex;gap:6px;margin-top:8px}.fb-veld input{flex:1;min-width:0;min-height:42px}
 .fb-niets{margin:6px 2px;font-size:14px;color:var(--faint)}
 .fb-uitleg{font-size:14px;color:var(--dim);margin:4px 0 12px;line-height:1.45}
-.fb-spaan{margin:6px 0 0;font-size:14px;color:var(--dim)}.fb-spaan b{color:var(--brass);font-weight:650}.fb-spaan.leest{color:var(--faint);font-style:italic}
+.fb-spaan{margin:6px 0 0;font-size:14px;color:var(--dim)}.fb-spaan b{color:var(--brass);font-weight:650}.fb-af{margin:6px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}.fb-spaan.leest{color:var(--faint);font-style:italic}
 .fb-nieuwant{margin-left:auto;color:var(--brass);letter-spacing:.06em}
 details.fb-eerder{margin-top:18px}details.fb-eerder>summary{font:650 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);min-height:44px;display:flex;align-items:center;cursor:pointer}
 details.fb-kort{margin:6px 0;border-radius:12px;background:var(--bg-2);border:1px solid var(--line-2);border-left:3px solid var(--fb)}
@@ -4653,10 +4653,10 @@ function fbKaart(n, volledig){
     '<p class="fb-tekst">' + esc(n.tekst) + '</p>' +
     (n.waarom ? '<details data-onthoud="fb:' + id + '"' + (ui.open['fb:' + n.id] ? ' open' : '') + '><summary>Waarom</summary><p>' + esc(n.waarom) + '</p></details>' : '') +
     (r && r.tekst ? '<p class="fb-antw"><b>Jij:</b> ' + esc(r.tekst) + '</p>' : '') +
-    (fbAntw(n.id) ? '<p class="fb-spaan"><b>Spaan:</b> ' + esc(fbAntw(n.id).tekst) + '</p>' : fbWacht(n.id) ? '<p class="fb-spaan leest">Spaan leest het, antwoord volgt binnen enkele minuten.</p>' : '') +
-    '<div class="fb-knoppen">' + knop('klopt') + knop('niet') + knop('later') +
-    (volledig ? '' : '<button class="fb-meer" data-act="open-sheet" data-sheet="feedback" data-id="' + id + '">Antwoord ›</button>') + '</div>' +
-    (volledig ? '<div class="fb-veld"><input id="fb-in-' + id + '" maxlength="300" placeholder="' + (n.soort === 'vraag' ? 'Je antwoord' : 'Iets terugzeggen (mag kort)') + '" aria-label="Antwoord aan Spaan"><button class="btn-mini" data-act="fb-antwoord" data-id="' + id + '">Stuur</button></div>' : '') +
+    (fbAntw(n.id) ? '<p class="fb-spaan"><b>Spaan:</b> ' + esc(fbAntw(n.id).tekst) + '</p><p class="fb-af">Afgerond</p>' : fbWacht(n.id) ? '<p class="fb-spaan leest">Spaan leest het, antwoord volgt binnen enkele minuten.</p>' : '') +
+    (r && r.tekst ? '' : '<div class="fb-knoppen">' + knop('klopt') + knop('niet') + knop('later') +
+    (volledig || (r && r.tekst) ? '' : '<button class="fb-meer" data-act="open-sheet" data-sheet="feedback" data-id="' + id + '">Antwoord ›</button>') + '</div>') +
+    (volledig && !(r && r.tekst) ? '<div class="fb-veld"><input id="fb-in-' + id + '" maxlength="300" placeholder="' + (n.soort === 'vraag' ? 'Je antwoord' : 'Iets terugzeggen (mag kort)') + '" aria-label="Antwoord aan Spaan"><button class="btn-mini" data-act="fb-antwoord" data-id="' + id + '">Stuur</button></div>' : '') +
     '</article>';
 }
 function fbKort(n){
