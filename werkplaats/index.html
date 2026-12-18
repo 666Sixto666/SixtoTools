@@ -1470,6 +1470,16 @@ body::after{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-
 .fb-veld{display:flex;gap:6px;margin-top:8px}.fb-veld input{flex:1;min-width:0;min-height:42px}
 .fb-niets{margin:6px 2px;font-size:14px;color:var(--faint)}
 .fb-uitleg{font-size:14px;color:var(--dim);margin:4px 0 12px;line-height:1.45}
+.fb-spaan{margin:6px 0 0;font-size:14px;color:var(--dim)}.fb-spaan b{color:var(--brass);font-weight:650}.fb-spaan.leest{color:var(--faint);font-style:italic}
+.fb-nieuwant{margin-left:auto;color:var(--brass);letter-spacing:.06em}
+details.fb-eerder{margin-top:18px}details.fb-eerder>summary{font:650 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);min-height:44px;display:flex;align-items:center;cursor:pointer}
+details.fb-kort{margin:6px 0;border-radius:12px;background:var(--bg-2);border:1px solid var(--line-2);border-left:3px solid var(--fb)}
+details.fb-kort[data-soort="pluim"]{--fb:#93D9B0}details.fb-kort[data-soort="eerlijk"]{--fb:var(--brass)}details.fb-kort[data-soort="idee"]{--fb:#9DB8E8}details.fb-kort[data-soort="vraag"]{--fb:#D9C7F2}
+details.fb-kort>summary{list-style:none;cursor:pointer;min-height:44px;padding:10px 12px;display:flex;gap:8px;align-items:baseline;font-size:14px;color:var(--dim)}
+details.fb-kort>summary::-webkit-details-marker{display:none}
+details.fb-kort>summary .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.fb-kort>summary small{flex:none;color:var(--faint);font-size:12px}
+details.fb-kort>summary .dicht{display:none}details.fb-kort[open]>summary .t,details.fb-kort[open]>summary small{display:none}details.fb-kort[open]>summary .dicht{display:block;flex:1;text-align:right;color:var(--faint);font-size:13px}details.fb-kort[open]>summary{min-height:32px;padding:6px 12px 0}details.fb-kort .fb-kaart{margin:0;border:0;border-left:0}
 .fb-tussen{margin:18px 0 4px;font:650 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .eb-groot{position:relative;margin:12px 0 6px;padding:16px 16px 14px;border-radius:14px;border:1px solid var(--line-2);border-left:4px solid var(--b);background:var(--bg-2)}
 .eb-groot .sig{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:0 0 4px}
@@ -4057,10 +4067,13 @@ function openSheet(naam, id){
   setTimeout(function(){ const f = $('#sheet h2'); if (f) { f.setAttribute('tabindex', '-1'); f.focus({preventScroll:true}); } }, 40);
 }
 function sluitSheet(){
+  const fbDicht = ui.sheet && ui.sheet.naam === 'feedback';
+  if (fbDicht) try { fbMarkeerGezien(); } catch (e) {}
   if (!ui.sheet) return;
   ui.sheet = null;
   $('#scrim').hidden = true; $('#sheet').hidden = true;
   if (!ui.wb) document.body.classList.remove('locked');
+  if (fbDicht && ui.view === 'nu' && !ui.wb) render();
 }
 function sheetMenu(){
   const s = syncSamenvatting();
@@ -4557,7 +4570,8 @@ function ebGroot(){
    ============================================================ */
 const FB_SOORT = { pluim: 'Goed bezig', eerlijk: 'Eerlijk gezegd', idee: 'Idee', vraag: 'Vraag' };
 const FB_KEUZE = { klopt: 'Klopt', niet: 'Niet eens', later: 'Later' };
-const fb = { data: null, reacties: {}, at: 0, bezig: false };
+const fb = { data: null, reacties: {}, at: 0, bezig: false, gezien: {} };
+try { fb.gezien = JSON.parse(localStorage.getItem('fb-gezien') || '{}') || {}; } catch (e) {}
 try { fb.reacties = JSON.parse(localStorage.getItem('fb-reacties') || '{}') || {}; } catch (e) {}
 function fbBewaarLokaal(){ try { localStorage.setItem('fb-reacties', JSON.stringify(fb.reacties)); } catch (e) {} }
 async function haalFeedback(){
@@ -4624,6 +4638,12 @@ function fbAlle(){
     .slice().sort(function(a, b){ return String(b.datum).localeCompare(String(a.datum)) || String(a.id).localeCompare(String(b.id)); });
   return eigen.concat(fbAuto());
 }
+/* 18/12 (Tom: "het gaat wat traag"): Spaan antwoordt binnen enkele minuten (de wachter op de pc ziet je reactie);
+   het antwoord staat in feedback.json › antwoorden[id] en komt onder "Jij:". */
+function fbAntw(id){ const a = fb.data && fb.data.antwoorden && fb.data.antwoorden[id]; return a && a.tekst ? a : null; }
+function fbOngelezen(id){ const a = fbAntw(id); return !!(a && fb.gezien[id] !== a.tijd); }
+function fbWacht(id){ const r = fb.reacties[id]; return !!(r && r.tekst && !fbAntw(id) && nu() - Date.parse(r.tijd) < 6 * UUR); }
+function fbMarkeerGezien(){ let k = false; fbAlle().forEach(function(n){ const a = fbAntw(n.id); if (a && fb.gezien[n.id] !== a.tijd) { fb.gezien[n.id] = a.tijd; k = true; } }); if (k) try { localStorage.setItem('fb-gezien', JSON.stringify(fb.gezien)); } catch (e) {} }
 function fbNieuw(){ return fbAlle().filter(function(n){ return !fb.reacties[n.id]; }); }
 function fbKaart(n, volledig){
   const r = fb.reacties[n.id], id = esc(n.id);
@@ -4633,18 +4653,25 @@ function fbKaart(n, volledig){
     '<p class="fb-tekst">' + esc(n.tekst) + '</p>' +
     (n.waarom ? '<details data-onthoud="fb:' + id + '"' + (ui.open['fb:' + n.id] ? ' open' : '') + '><summary>Waarom</summary><p>' + esc(n.waarom) + '</p></details>' : '') +
     (r && r.tekst ? '<p class="fb-antw"><b>Jij:</b> ' + esc(r.tekst) + '</p>' : '') +
+    (fbAntw(n.id) ? '<p class="fb-spaan"><b>Spaan:</b> ' + esc(fbAntw(n.id).tekst) + '</p>' : fbWacht(n.id) ? '<p class="fb-spaan leest">Spaan leest het, antwoord volgt binnen enkele minuten.</p>' : '') +
     '<div class="fb-knoppen">' + knop('klopt') + knop('niet') + knop('later') +
     (volledig ? '' : '<button class="fb-meer" data-act="open-sheet" data-sheet="feedback" data-id="' + id + '">Antwoord ›</button>') + '</div>' +
     (volledig ? '<div class="fb-veld"><input id="fb-in-' + id + '" maxlength="300" placeholder="' + (n.soort === 'vraag' ? 'Je antwoord' : 'Iets terugzeggen (mag kort)') + '" aria-label="Antwoord aan Spaan"><button class="btn-mini" data-act="fb-antwoord" data-id="' + id + '">Stuur</button></div>' : '') +
     '</article>';
 }
+function fbKort(n){
+  const a = fbOngelezen(n.id);
+  return '<details class="fb-kort" data-soort="' + esc(n.soort) + '" data-onthoud="fbk:' + esc(n.id) + '"' + (ui.open['fbk:' + n.id] || a ? ' open' : '') + '><summary><span class="t">' + esc(n.tekst) + '</span><span class="dicht">dichtklappen ▴</span><small>' +
+    esc(FB_KEUZE[(fb.reacties[n.id] || {}).keuze] || 'antwoord') + (fbAntw(n.id) ? ' · Spaan' : '') + '</small></summary>' + fbKaart(n, true) + '</details>';
+}
 /* Op Nu, in het blok Spaan (14/12: Van Spaan en Feedback samengevoegd): kaarten enkel als er iets nieuws is;
    de link in de kop is er altijd. Hoogstens twee: één van Spaan, één die de app zelf ziet. */
-function fbLaad(){ if ((!fb.at || nu() - fb.at > 10 * 60000) && heeftToken() && !state.voorbeeld) haalFeedback(); }
+function fbInterval(){ return (ui.sheet && ui.sheet.naam === 'feedback') || fbAlle().some(function(n){ return fbWacht(n.id); }) ? 30000 : 3 * 60000; }
+function fbLaad(){ if ((!fb.at || nu() - fb.at > fbInterval()) && heeftToken() && !state.voorbeeld) haalFeedback(); }
 function fbLink(){
   try {
     fbLaad();
-    const alle = fbAlle(), nieuw = alle.filter(function(n){ return !fb.reacties[n.id]; });
+    const alle = fbAlle(), nieuw = alle.filter(function(n){ return !fb.reacties[n.id] || fbOngelezen(n.id); });
     if (!alle.length) return '';
     return '<button class="extra" data-act="open-sheet" data-sheet="feedback">feedback' + (nieuw.length ? ' · <b>' + nieuw.length + ' nieuw</b>' : '') + ' ›</button>';
   } catch (e) { return ''; }
@@ -4657,13 +4684,17 @@ function fbKaarten(){
   } catch (e) { return ''; }
 }
 function sheetFeedback(focus){
-  if ((!fb.at || nu() - fb.at > 10 * 60000) && heeftToken() && !state.voorbeeld) haalFeedback();
-  const alle = fbAlle(), nieuw = alle.filter(function(n){ return !fb.reacties[n.id]; }), eerder = alle.filter(function(n){ return fb.reacties[n.id]; });
+  fbLaad();
+  const alle = fbAlle(), nieuw = alle.filter(function(n){ return !fb.reacties[n.id]; }),
+    lopend = alle.filter(function(n){ return fb.reacties[n.id] && (fbOngelezen(n.id) || fbWacht(n.id)); }),
+    eerder = alle.filter(function(n){ return fb.reacties[n.id] && lopend.indexOf(n) < 0; });
   if (focus) { const i = nieuw.findIndex(function(n){ return n.id === focus; }); if (i > 0) nieuw.unshift(nieuw.splice(i, 1)[0]); }
   return '<p class="eyebrow">Werkplaats</p><h2 id="sheet-title">Feedback van Spaan</h2>' +
-    '<p class="fb-uitleg">Mijn plek om te zeggen wat ik zie: wat goed gaat, wat eerlijk gezegd beter kan, ideeën en vragen. Jij reageert, ik lees het bij de volgende status. Over de cijfers van je posts praat ik in Delen › Koers.</p>' +
-    (nieuw.length ? nieuw.map(function(n){ return fbKaart(n, true); }).join('') : '<p class="fb-niets">Alles gelezen. Ik schrijf hier als ik iets zie dat de moeite is.</p>') +
-    (eerder.length ? '<p class="fb-tussen">Eerder</p>' + eerder.sort(function(a, b){ return String((fb.reacties[b.id] || {}).tijd).localeCompare(String((fb.reacties[a.id] || {}).tijd)); }).slice(0, 20).map(function(n){ return fbKaart(n, true); }).join('') : '');
+    '<p class="fb-uitleg">Mijn plek om te zeggen wat ik zie: wat goed gaat, wat eerlijk gezegd beter kan, ideeën en vragen. Jij reageert, ik antwoord binnen enkele minuten (als de pc aanstaat). Over de cijfers van je posts praat ik in Delen › Koers.</p>' +
+    lopend.map(function(n){ return fbKaart(n, true); }).join('') +
+    (nieuw.length ? nieuw.map(function(n){ return fbKaart(n, true); }).join('') : lopend.length ? '' : '<p class="fb-niets">Alles gelezen. Ik schrijf hier als ik iets zie dat de moeite is.</p>') +
+    (eerder.length ? '<details class="fb-eerder" data-onthoud="fb-eerder"' + (ui.open['fb-eerder'] ? ' open' : '') + '><summary>Besproken (' + eerder.length + ') ▾</summary>' +
+      eerder.sort(function(a, b){ return String((fb.reacties[b.id] || {}).tijd).localeCompare(String((fb.reacties[a.id] || {}).tijd)); }).slice(0, 20).map(fbKort).join('') + '</details>' : '');
 }
 async function fbReageer(id, keuze, tekst){
   const oud = fb.reacties[id] || null;
@@ -4673,7 +4704,7 @@ async function fbReageer(id, keuze, tekst){
     soort: n ? n.soort : '', samenvatting: n ? String(n.tekst).slice(0, 140) : '' };
   if (nieuw) fb.reacties[id] = nieuw; else delete fb.reacties[id];
   fbBewaarLokaal(); render(); if (ui.sheet && ui.sheet.naam === 'feedback') renderSheet();
-  const melding = !nieuw ? 'Teruggezet.' : tekst ? 'Doorgegeven. Spaan leest het bij de volgende status.' : keuze === 'niet' ? 'Genoteerd. Zeg gerust waarom, dan leer ik bij.' : keuze === 'later' ? 'Genoteerd: later.' : 'Genoteerd.';
+  const melding = !nieuw ? 'Teruggezet.' : tekst ? 'Doorgegeven. Spaan antwoordt binnen enkele minuten.' : keuze === 'niet' ? 'Genoteerd. Zeg gerust waarom, dan leer ik bij.' : keuze === 'later' ? 'Genoteerd: later.' : 'Genoteerd.';
   if (state.voorbeeld || !heeftToken()) { toonToast(melding + (state.voorbeeld ? ' (voorbeelddata: niets verstuurd)' : '')); return; }
   try {
     await pasBestandAan('sixto-private/contents/requests/feedback.json', nieuw ? 'Tom reageert op feedback' : 'Tom zet een reactie terug', function(d){
@@ -5140,6 +5171,7 @@ function start(){
   setInterval(updateKlok, 30000);
   setInterval(tik, 1000);
   setInterval(function(){ if (document.visibilityState === 'visible') syncAlles(); }, 60000);
+  setInterval(function(){ if (document.visibilityState === 'visible') fbLaad(); }, 30000);
   window.addEventListener('hashchange', render);
   window.addEventListener('pagehide', function(){ try { bewaar(true); } catch (e) {} });
   syncAlles();
