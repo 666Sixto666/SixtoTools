@@ -1492,6 +1492,42 @@ details.fb-kort>summary .dicht{display:none}details.fb-kort[open]>summary .t,det
 .eb-groot-f img{width:72px;height:72px;object-fit:cover;border-radius:8px}
 .eb-groot .weg{position:absolute;top:4px;right:4px;width:44px;height:44px;color:var(--faint);font-size:20px}
 </style>
+<style id="oogopslag">
+/* Oogopslag (20/12): enkel Nu. Weghalen van dit blok = terug naar de vorige opmaak. */
+.eb-nu .eb-over{font-size:13px}
+.eb-nu .eb-over .duur{font-size:18px}
+.eb-nu .notitie{font-size:13px}
+.eb-nu .notitie b{font-size:13px}
+#view .fb-kop,#view .fb-kop small,#view .vraag .veld label{font-size:13px}
+.eb-nu .notitie .nt{display:block}
+.eb-nu .notitie.klamp .nt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eb-nu .notitie .meer{color:var(--brass);font-weight:600;cursor:pointer;display:inline-block;padding:6px 0 2px}
+.eb-nu .eb-sectie h2{font-size:13px;color:var(--dim);letter-spacing:.12em}
+.eb-nu .eb-sectie .extra{font-size:14.5px;color:var(--dim)}
+.eb-nu .eb-rij-l .goot span,.eb-nu .eb-labels,.eb-nu .eb-labels span{font-size:13px}
+.eb-nu .eb-rij-l .k{font-size:13.5px}
+#view .eb-nu .nu-lijst .wat small{font-size:13px;letter-spacing:.01em}
+#view .eb-nu .nu-lijst em{font-size:13px;font-weight:600;color:var(--dim)}
+#view .eb-nu .nu-lijst li:is(.t-laat,.t-vandaag) summary{flex-wrap:wrap;row-gap:0}
+#view .eb-nu .nu-lijst li:is(.t-laat,.t-vandaag) summary .wat{flex:0 0 calc(100% - 36px)}
+#view .eb-nu .nu-lijst li:is(.t-laat,.t-vandaag) summary em{order:3;margin:-2px auto 4px 0;padding:2px 10px;border-radius:99px;border:1px solid var(--line-2);white-space:nowrap}
+#view .eb-nu .nu-lijst li.t-laat em{color:#1a0f0c;background:var(--rust);border-color:var(--rust)}
+#view .eb-nu .nu-lijst li.t-vandaag em{color:var(--brass);border-color:var(--brass)}
+#view .eb-nu .nu-lijst li.dringend{box-shadow:inset 3px 0 0 var(--rust);padding-left:6px;margin-left:-6px}
+#view .eb-nu .nu-lijst li.wacht-kop{display:block;margin:16px 0 0;padding:6px 0 0;margin-bottom:-8px;font:650 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line-2)}
+#view .eb-nu .nu-lijst li.klant small{color:var(--rust)}
+#nu-spaan .eb-sectie{margin-top:12px}
+#nu-spaan{margin-top:26px;padding-top:4px;border-top:1px solid var(--line)}
+.fb-knoppen .btn-mini,.fb-knoppen .fb-meer{min-height:44px}
+.eb-nu .spaan-stand{font-size:13px}
+.ov-band{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.ov-chip{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;padding:8px 10px;min-height:62px;border:1px solid var(--line-2);border-radius:12px;background:var(--card);color:var(--ink)}
+.ov-chip b{font:560 28px/1 var(--serif)}
+.ov-chip small{grid-column:1 / 3}
+.ov-chip span{font:650 13px/1.1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.ov-chip small{font-size:13px;line-height:1.2;color:var(--dim)}
+.ov-chip.warm small{color:var(--rust);font-weight:600}
+</style>
 </head>
 <body>
 <a class="skip" href="#view">Naar de inhoud</a>
@@ -3077,7 +3113,7 @@ function ebEerst(l, groep, ctx, t, plan){
       (l.info.rust ? '<p class="eb-rust">Daarna ' + duurTekst(l.info.rust * 60) + ' rust' + (l.info.lawaai ? ' · machine' : '') + '</p>' : l.info.lawaai ? '<p class="eb-rust">Machine</p>' : '') + '</div>' +
       '<span class="eb-fotos">' + alle.slice(0, 2).map(function(x, i){ return foto(x.o, i); }).join('') + '</span></div>' +
     (plan ? htmlCombineer(l, groep, plan) : '') +
-    (l.s.note ? '<div class="notitie"><b>Notitie</b>' + esc(l.s.note) + '</div>' : '') + htmlLes(l.s, l.o, 'notitie') +
+    (l.s.note ? '<div class="notitie' + (l.s.note.length > 80 ? ' klamp' : '') + '"><b>Notitie</b><span class="nt">' + esc(l.s.note) + '</span>' + (l.s.note.length > 80 ? '<span class="meer" role="button" tabindex="0">meer ›</span>' : '') + '</div>' : '') + htmlLes(l.s, l.o, 'notitie') +
     htmlFilm([].concat.apply([], alle.map(function(x){ return filmVoor(x.o, x.s); }))) +
     '<div class="stamp" aria-hidden="true">Klaar</div>' +
     '<div class="eb-knoppen' + (alle.length === 1 && !l.mal ? ' drie' : '') + '"><button class="eb-knop vol" data-act="klaar" data-id="' + esc(ids) + '">' + (alle.length > 1 ? 'Alle ' + alle.length + ' klaar' : 'Klaar') + '</button>' +
@@ -3099,7 +3135,7 @@ function ebPost(c, stand){
   const v = dagStr(), st = postStaat(p), vandaag = p.date === v, laat = p.date < v;
   const week = c.volgende.filter(function(x){ return dagenTot(x.date) <= 6; }).length + c.vandaag.length + c.laat.length;
   const kop = vandaag ? (stand === 'avond' ? 'Nog niet gepost' : 'Posten vandaag') : laat ? 'Nog niet gepost' : 'Volgende post';
-  return '<button class="eb-rij-l eb-post" data-act="tab" data-view="delen"><span class="goot nu">' + CAMERA + '<span>' + (vandaag ? 'vandaag' : esc(dagKort(p.date))) + '</span></span>' +
+  return '<button id="nu-post" class="eb-rij-l eb-post" data-act="tab" data-view="delen"><span class="goot nu">' + CAMERA + '<span>' + (vandaag ? 'vandaag' : esc(dagKort(p.date))) + '</span></span>' +
     '<span class="wat"><span class="k messing">' + kop + (week > 1 ? ' <span class="zacht">· nog ' + (week - 1) + ' deze week</span>' : '') + '</span>' +
     '<span class="t vrij">' + esc(korteTitel(p.title)) + '</span>' + (st[1] !== 'klaar' ? '<span class="eb-labels"><span class="m">' + esc(st[1]) + '</span></span>' : '') + '</span><span class="pijl" aria-hidden="true">›</span></button>';
 }
@@ -3136,7 +3172,7 @@ function ebKlussen(v){
   const rijen = lijst.map(function(x){ return nuRegel(nuVorm(x), x.soort + ':' + (x.id || x.txt).slice(0, 40)); })
     .concat(kl.map(function(x){ return nuRegel({ kop: x.kop, body: x.body, duur: x.duur }, 'klant:' + x.sleutel).replace('class="nu-rij', 'class="nu-rij klant'); }));
   return ebSectie('Klussen en klanten', v.later.length ? '<button class="extra" data-act="open-sheet" data-sheet="later">later <b>' + v.later.length + '</b> ›</button>' : '', 'nu-regelen') +
-    metDagwoorden(rijen.length ? '<ul class="taken nu-lijst eb-lijst">' + rijen.join('') + '</ul>' : '<p class="niets">Niets. Alles wat je moet doen, staat aan de bank.</p>');
+    metDagwoorden(rijen.length ? '<ul class="taken nu-lijst eb-lijst">' + rijen.map(function(r, i){ return (r.indexOf('nu-rij klant') >= 0 && !(i && rijen[i - 1].indexOf('nu-rij klant') >= 0)) ? '<li class="wacht-kop">Wacht op anderen</li>' + r : r; }).join('') + '</ul>' : '<p class="niets">Niets. Alles wat je moet doen, staat aan de bank.</p>');
 }
 /* Avond: wat vandaag afging en wat klaarstond; tik = afvinken of terugzetten (echte vinkjes, ze syncen vanzelf). */
 function ebAvond(ctx, t){
@@ -3159,6 +3195,21 @@ function ebAvond(ctx, t){
   return '<section class="eb-avond"><h2>Hoe was <em>je dag?</em></h2><p class="sub">' + (function(){ const n = vandaagAf(), z = n ? SPAAN.avond(n, minutenVandaag()) + ' ' : ''; return esc(z) + 'Tik aan wat lukte. Het staat meteen in je checklist.'; })() + '</p>' +
     (lijst || '<p class="niets">Vandaag stond er niets klaar.</p>') +
     (morgen.hoofd ? '<p class="eb-morgen"><small>' + eerstLabel() + '</small>' + stip(morgen.hoofd.o) + ' ' + esc(doeKort(morgen.hoofd.s.text)) + '</p>' : '') + '</section>';
+}
+/* Oogopslag-variant B: drie cijfers bovenaan, enkel tellingen en spronglinks (geen taken). */
+const OOG_BAND = true;
+function ovBand(plan, stand, c, v){
+  const open = v.lijst.filter(function(x){ return !x.af; });
+  const laat = open.filter(function(x){ return x.soort === 'nv' && x.kl === 'laat'; }).length;
+  const nBank = plan.hoofd ? plan.alternatieven.length + 1 : 0;
+  const nPost = c.vandaag.length + c.laat.length;
+  const chip = function(doel, getal, label, sub, warm){
+    return '<button class="ov-chip' + (warm ? ' warm' : '') + '" data-act="spring" data-doel="' + doel + '"><b>' + getal + '</b><span>' + label + '</span><small>' + sub + '</small></button>';
+  };
+  return '<nav class="ov-band" aria-label="Vandaag in cijfers">' +
+    chip('nu-werkbank', nBank, 'bank', stand === 'avond' || stand === 'nacht' ? 'rust' : (plan.hoofd ? '± ' + duurTekst(plan.som).replace(' min', '′') : 'niets klaar')) +
+    chip('nu-regelen', open.length, 'klussen', laat ? laat + ' te laat' : 'op tijd', laat) +
+    chip('nu-post', nPost, 'posts', nPost ? (c.laat.length ? c.laat.length + ' te laat' : 'vandaag') : (c.volgende[0] ? dagKort(c.volgende[0].date) : 'geen'), c.laat.length) + '</nav>';
 }
 function htmlNu(){
   const plan = maakPlan(), ctx = plan.ctx, t = nu(), stand = nuStand();
@@ -3190,6 +3241,7 @@ function htmlNu(){
   }
   if (h.indexOf('id="nu-regelen"') < 0) h += ebKlussen(v);
   h += htmlVanSpaan(stand === 'maandag') + ebWegRij() + '</div>';
+  if (OOG_BAND) { const band = ovBand(plan, stand, c, v); if (band) h = h.replace('</header>', '</header>' + band); }
   return h;
 }
 /* Sheets van Nu: een samengezette klus, wat er ook nog kan, en de termijnen voor later. */
@@ -3269,7 +3321,8 @@ function nuRegel(o, sleutel){
   const kop = '<span class="wat">' + (o.kop ? '<small>' + inline(o.kop) + '</small>' : '') + '<b>' + inline(kern) + '</b></span>' +
     (o.duur ? '<em>' + esc(o.duur) + '</em>' : '');
   const k = 'rij:' + sleutel;
-  return '<li class="nu-rij' + (o.af ? ' done' : '') + (o.dringend ? ' dringend' : '') + (o.soort ? '' : ' zonder-vink') + '">' + vink +
+  const tp = /te laat/.test(o.duur || '') ? ' t-laat' : /^(vandaag|morgen)\b/i.test(o.duur || '') ? ' t-vandaag' : '';
+  return '<li class="nu-rij' + (o.af ? ' done' : '') + (o.dringend ? ' dringend' : '') + tp + (o.soort ? '' : ' zonder-vink') + '">' + vink +
     (meer ? '<details data-onthoud="' + esc(k) + '"' + (ui.open[k] ? ' open' : '') + '><summary>' + kop + '<i class="pijl" aria-hidden="true"></i></summary>' +
       '<div class="uitleg">' + (kern !== body.replace(/[.]$/, '') ? '<p>' + inline(body) + '</p>' : '') + (o.uitleg ? '<p>' + inline(o.uitleg) + '</p>' : '') + (o.extra || '') + '</div></details>'
       : '<div class="rij-tekst">' + kop + '</div>') + '</li>';
@@ -5255,6 +5308,9 @@ window.addEventListener('error', function(e){
 });
 start();
 })();
+</script>
+<script>
+document.addEventListener('click', function(e){ var m = e.target.closest && e.target.closest('.notitie .meer'); if (m) { var n = m.parentNode; n.classList.toggle('klamp'); n.classList.toggle('open'); m.textContent = n.classList.contains('open') ? 'minder ‹' : 'meer ›'; } });
 </script>
 </body>
 </html>
