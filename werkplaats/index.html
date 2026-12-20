@@ -1265,6 +1265,8 @@ body::before,.grain{display:none}
 .eb-eerst h2{margin:0;font:560 33px/1.02 var(--serif);letter-spacing:-.022em;font-variation-settings:"opsz" 120,"SOFT" 40;overflow-wrap:anywhere}
 .eb-waarom{margin:6px 0 0;font-size:14.5px;color:var(--dim)}
 .eb-rust{margin:3px 0 0;font-size:13px;color:var(--faint)}
+.eb-nog{margin:4px 0 0;font-size:13.5px;color:var(--brass-hi);line-height:1.4}
+.wb-nog{margin:6px 0 0;font-size:16px;color:var(--brass-hi);line-height:1.4}
 .eb-ook{margin:12px 0 0;font-size:14px;color:var(--faint)}
 .eb-ook>b{font-weight:500}
 .eb-ook button{display:block;width:100%;min-height:44px;padding:8px 0;text-align:left;background:none;border:0;font:inherit;font-size:15px;color:inherit}
@@ -1819,7 +1821,7 @@ function tijdOfDag(ms){
 }
 /* Stap zonder de interne merktekens "(klantbuild)", "(verkoop)", "(prototype)". */
 function kaal(t){ return String(t || '').replace(/\s*\((klantbuild|verkoop|prototype)\)/g, ''); }
-function raak(o){ if (o) o.gewijzigd = iso(nu()); }
+function raak(o){ if (o) o.gewijzigd = iso(nu()); TEMPO = null; }
 
 /* ============================================================
    1. TOMS RITME EN WERKPLAATSKENNIS
@@ -1859,7 +1861,28 @@ const STAP_SOORT = [
 const WERK_ZIN = { zagen:'Nu de zaag toch klaarstaat', frezen:'Nu de frees toch klaarstaat', lijmen:'Nu de lijm en klemmen toch klaarliggen', fretwerk:'Nu het fretgereedschap toch klaarligt',
   schuren:'Nu je toch aan het schuren bent', kleur:'Nu de kleur toch klaarstaat', lakken:'Nu de lak toch klaarstaat', solderen:'Nu de soldeerbout toch warm is', afstellen:'Nu je toch aan het afstellen bent' };
 const DIEP = 'diepeHals';
+/* Toms eigen tempo (Tom 20/12/2026): de Werkbank-stopwatch bewaart de minuten bij Klaar (s.min).
+   Vanaf 2 metingen van dezelfde soort stap rekent Nu met de mediaan i.p.v. de vaste schatting. */
+let TEMPO = null;
+function tempoSleutel(s){ const t = String(s.text || ''), i = STAP_SOORT.findIndex(function(x){ return x[0].test(t); }); return i >= 0 ? 'p' + i : 't' + kaal(t).toLowerCase(); }
+function tempo(){
+  if (TEMPO) return TEMPO;
+  const per = {};
+  const voeg = function(s){ if (s && s.checked && typeof s.min === 'number' && s.min > 0) { const k = tempoSleutel(s); (per[k] = per[k] || []).push(s.min); } };
+  (state.builds || []).forEach(function(b){ (b.checklist || []).forEach(function(p){ (p.steps || []).forEach(voeg); }); });
+  (state.jobs || []).forEach(function(j){ (j.checklist || []).forEach(voeg); });
+  TEMPO = {};
+  Object.keys(per).forEach(function(k){ if (per[k].length >= 2) TEMPO[k] = { min: Math.max(5, Math.round(mediaan(per[k]) / 5) * 5), n: per[k].length }; });
+  return TEMPO;
+}
 function stapInfo(s){
+  const i = stapInfoVast(s);
+  if (s.mal || (typeof s.duur === 'number' && s.duur > 0)) return i;
+  const e = tempo()[tempoSleutel(s)];
+  if (e) { i.schatting = i.duur; i.duur = e.min; i.eigen = e.n; }
+  return i;
+}
+function stapInfoVast(s){
   if (s.mal) return stapInfoTekst(s);
   const t = String(s.text || ''), r = STAP_SOORT.find(function(x){ return x[0].test(t); });
   if (/^Na 1–2 weken rust nakijken/.test(t)) return { duur: s.duur > 0 ? s.duur : 45, rust: s.rust >= 0 ? s.rust : 0, lawaai:false, admin:false, rustWoord:'het', wachtVoor: 7 * 24, werk:'' };
@@ -2092,6 +2115,7 @@ function normaliseer(data){
   });
   if (!data.instellingen || typeof data.instellingen !== 'object') data.instellingen = {};
   if (!data.instellingen.uitgesteld || typeof data.instellingen.uitgesteld !== 'object') data.instellingen.uitgesteld = {};
+  if (!data.instellingen.later || typeof data.instellingen.later !== 'object') data.instellingen.later = {};
   if (!data.verwijderd || typeof data.verwijderd !== 'object') data.verwijderd = {};
   if (!data.feeds || typeof data.feeds !== 'object') data.feeds = {};
   const f = data.feeds;
@@ -2676,7 +2700,10 @@ function scoreVoor(l, ctx, t){
     if (l.o.client && !l.o.prototype) score += 10;
     else if (!l.o.prototype) score += 4 + l.voortgang * 6;
     const dt = dagenTot(l.o.specs && l.o.specs.targetDate);
-    if (dt !== null && dt <= 14) score += dt < 0 ? 16 : 12;
+    const rustig = afspraak(l.o, 'geenHaast');
+    if (dt !== null && dt <= 14 && !rustig) score += dt < 0 ? 16 : 12;
+    if (afspraak(l.o, 'voorrang')) score += 14;
+    if (rustig) score -= 10;
     if (t - laatstGewerkt(l.o) < 3 * DAG) score += 4;
   } else {
     l.voortgang = jobVoortgang(l.o).done / (l.o.checklist.length || 1);
@@ -2689,6 +2716,9 @@ function scoreVoor(l, ctx, t){
   if (info.rust >= 8 && ctx.soort === 'werkdag' && ctx.eind - ctx.uur < 3) score += 6;
   if (info.admin && ctx.soort === 'werkdag') score -= 6;
   if (ctx.soort === 'rustig' && info.duur <= 60) score += 5;
+  if (info.werk && ctx.werkRecent && ctx.werkRecent[info.werk]) score += 8;
+  const nl = (state.instellingen.later || {})[l.s.id] || 0;   // telkens opzij gelegd: zakt zacht in de rij
+  if (nl) score -= 4 * Math.min(nl, 3);
   return score;
 }
 
@@ -2700,6 +2730,9 @@ function maakPlan(datum){
   schoonUitgesteld();
   const t = datum ? new Date(datum).getTime() : nu();
   const ctx = planContext(datum);
+  /* Gereedschap dat al klaarstaat (Scout-idee, 20/12/2026): wat de voorbije 2 u werd afgevinkt (enkel met echt tijdstip). */
+  ctx.werkRecent = {};
+  afgevinkt().forEach(function(x){ if (x.s.at && x.ms <= t && t - x.ms < 2 * UUR) { const w = stapInfo(x.s).werk; if (w) ctx.werkRecent[w] = 1; } });
   const opzij = state.instellingen.uitgesteld;
   const lijnen = alleLijnen(t);
   const kandidaten = [], wachten = [];
@@ -2741,13 +2774,16 @@ function redenVoor(l, ctx, t){
   } else if (l.vrijSinds && t - l.vrijSinds < 6 * UUR) {
     z.push(capital(stapInfo(l.vorige).rustWoord) + ' is droog: ' + naam + ' kan weer verder.');
   } else {
-    const dt = dagenTot(l.o.specs && l.o.specs.targetDate);
-    if (dt !== null && dt < 0) z.push('De streefdatum van ' + naam + ' is ' + aantalTekst(-dt, 'dag', 'dagen') + ' voorbij.');
-    else if (dt !== null && dt <= 14) z.push('Streefdatum ' + (dt === 0 ? 'vandaag' : dt === 1 ? 'morgen' : 'over ' + dt + ' dagen') + '.');
+    const dt = dagenTot(l.o.specs && l.o.specs.targetDate), vr = afspraak(l.o, 'voorrang'), gk = afspraak(l.o, 'geenHaast');
+    if (dt !== null && dt < 0 && !gk) z.push('De streefdatum van ' + naam + ' is ' + aantalTekst(-dt, 'dag', 'dagen') + ' voorbij.');
+    else if (dt !== null && dt <= 14 && !gk) z.push('Streefdatum ' + (dt === 0 ? 'vandaag' : dt === 1 ? 'morgen' : 'over ' + dt + ' dagen') + '.');
+    else if (vr && vr.zin) z.push(vr.zin);
+    else if (gk) z.push(gk.zin || 'Geen haast bij ' + naam + '; dit past nu.');
     else if (l.o.client && !l.o.prototype) z.push(naam + ' is een klantbuild.');
     else if (l.voortgang >= 0.7) z.push(naam + ' is ver gevorderd. Afwerken wat bezig is.');
     else z.push('Houdt ' + naam + ' in beweging.');
   }
+  if (info.werk && ctx.werkRecent && ctx.werkRecent[info.werk] && WERK_ZIN[info.werk] && /^(Houdt |.* is ver gevorderd)/.test(z[0] || '')) z[0] = WERK_ZIN[info.werk] + '.';
   if (info.rust >= 8 && (ctx.soort === 'avond' || ctx.soort === 'tussen')) z.push('Nu doen, dan droogt ' + info.rustWoord + ' vannacht.');
   else if (info.rust >= 8 && ctx.soort === 'werkdag') z.push('Daarna ' + duurTekst(info.rust * 60) + ' rust; ondertussen kan iets anders.');
   else if (info.lawaai && ctx.soort === 'werkdag') z.push('Overdag is het moment voor de machine.');
@@ -2891,6 +2927,7 @@ function mdBlok(regels, tikbaar){
    8. SCHERMEN
    ============================================================ */
 function render(){
+  TEMPO = null;
   leesRoute();
   const view = $('#view'); if (!view) return;
   if (laadBlokkade) {
@@ -3036,11 +3073,11 @@ function ebEerst(l, groep, ctx, t, plan){
     '<div class="eb-over">' + (l.k === 'j' ? 'Klantwerk' : 'Eerst dit') + ' <span class="sl">/</span> ' +
       (alle.length > 1 ? 'samen' : (l.k === 'b' ? stip(l.o) + '<span class="bn">' + esc(kortNaam(l.o)) + '</span>' : '<span class="bn">' + esc(naamVan(l.o)) + '</span>')) +
       '<span class="duur">± ' + duurTekst(min) + '</span></div>' +
-    '<div class="eb-rij"><div class="eb-tekst"><h2 id="stap-titel" title="' + esc(kaal(l.s.text)) + '">' + esc(titel) + '</h2>' + meta +
+    '<div class="eb-rij"><div class="eb-tekst"><h2 id="stap-titel" title="' + esc(kaal(l.s.text)) + '">' + esc(titel) + '</h2>' + (nogVan(l.s) ? '<p class="eb-nog">Nog: ' + esc(nogVan(l.s)) + '</p>' : '') + meta +
       (l.info.rust ? '<p class="eb-rust">Daarna ' + duurTekst(l.info.rust * 60) + ' rust' + (l.info.lawaai ? ' · machine' : '') + '</p>' : l.info.lawaai ? '<p class="eb-rust">Machine</p>' : '') + '</div>' +
       '<span class="eb-fotos">' + alle.slice(0, 2).map(function(x, i){ return foto(x.o, i); }).join('') + '</span></div>' +
     (plan ? htmlCombineer(l, groep, plan) : '') +
-    (l.s.note ? '<div class="notitie"><b>Notitie</b>' + esc(l.s.note) + '</div>' : '') +
+    (l.s.note ? '<div class="notitie"><b>Notitie</b>' + esc(l.s.note) + '</div>' : '') + htmlLes(l.s, l.o, 'notitie') +
     htmlFilm([].concat.apply([], alle.map(function(x){ return filmVoor(x.o, x.s); }))) +
     '<div class="stamp" aria-hidden="true">Klaar</div>' +
     '<div class="eb-knoppen' + (alle.length === 1 && !l.mal ? ' drie' : '') + '"><button class="eb-knop vol" data-act="klaar" data-id="' + esc(ids) + '">' + (alle.length > 1 ? 'Alle ' + alle.length + ' klaar' : 'Klaar') + '</button>' +
@@ -4314,15 +4351,15 @@ function renderWerkbank(){
       '<span class="wb-bezig">bezig</span><span class="wb-clock" id="wb-tijd-klein">' + fmtStopwatch(nu() - ui.wb.start) + '</span></div>' +
     '<div class="wb-body"><div class="wb-info">' +
       '<p class="wb-wie">' + esc(naamVan(x.o)) + ' · ' + (x.ph ? esc(x.ph.phase) : 'stap ' + x.nr + ' van ' + x.totaal) + '</p>' +
-      wbTitel(doeKort(s.text)) +
-      '<p class="wb-meta"><span class="tag">± ' + duurTekst(info.duur) + '</span>' + (info.rust ? '<span>daarna ' + duurTekst(info.rust * 60) + ' rust</span>' : '') + '</p>' +
+      wbTitel(doeKort(s.text)) + (nogVan(s) ? '<p class="wb-nog">Nog: ' + esc(nogVan(s)) + '</p>' : '') +
+      '<p class="wb-meta"><span class="tag">± ' + duurTekst(info.duur) + '</span>' + (info.eigen ? '<span>jouw tempo</span>' : '') + (info.rust ? '<span>daarna ' + duurTekst(info.rust * 60) + ' rust</span>' : '') + '</p>' +
       (filmVoor(x.o, s).length ? '<div class="wb-film">' + htmlFilm(filmVoor(x.o, s)) + '</div>' : '') + htmlBeeld(s.id, filmVoor(x.o, s).length) +
       '<div class="wb-wacht uit" id="wb-wake"><i aria-hidden="true"></i></div>' +
       (ui.wb.noteOpen
         ? '<div class="wb-note"><textarea id="wb-notitie" maxlength="800" aria-label="Notitie bij deze stap" placeholder="Bv. hals voelt nog ruw bij fret 5.">' + esc(s.note || '') + '</textarea>' +
           '<div class="wb-note-actions"><button class="btn btn-brass" data-act="wb-note-save">Bewaar</button><button class="btn btn-ghost" data-act="wb-note-close">Sluit</button></div>' +
           '<p class="wb-hint">Inspreken? Gebruik het microfoontje van je toetsenbord.</p></div>'
-        : (s.note ? '<div class="wb-notitie"><b>Notitie</b>' + esc(s.note) + '</div>' : '')) +
+        : (s.note ? '<div class="wb-notitie"><b>Notitie</b>' + esc(s.note) + '</div>' : '')) + htmlLes(s, x.o, 'wb-notitie') +
       (fotos.length ? '<div class="wb-fotos">' + fotos.map(function(p){
           return '<button class="mini-foto" style="width:62px;height:62px" data-act="wb-foto-ster" data-id="' + esc(p.id) + '" aria-label="Foto, tik om ' + (p.postwaardig ? 'niet meer postwaardig' : 'postwaardig') + ' te maken"><img src="' + esc(fotoUrl(p)) + '" alt="">' + (p.postwaardig ? '<span class="ster" aria-hidden="true">★</span>' : '') + '</button>';
         }).join('') + '</div><p class="wb-hint">★ = mooi genoeg voor een post. Spaan kijkt daar eerst.</p>' : '') +
@@ -4570,7 +4607,18 @@ function ebGroot(){
    ============================================================ */
 const FB_SOORT = { pluim: 'Goed bezig', eerlijk: 'Eerlijk gezegd', idee: 'Idee', vraag: 'Vraag' };
 const FB_KEUZE = { klopt: 'Klopt', niet: 'Niet eens', later: 'Later' };
-const fb = { data: null, reacties: {}, at: 0, bezig: false, gezien: {} };
+const fb = { data: null, reacties: {}, at: 0, bezig: false, gezien: {}, afspraken: [], lessen: [] };
+try { const a = JSON.parse(localStorage.getItem('fb-lessen') || 'null'); if (Array.isArray(a)) fb.lessen = a; } catch (e) {}
+try { const a = JSON.parse(localStorage.getItem('fb-afspraken') || 'null'); if (Array.isArray(a)) fb.afspraken = a; } catch (e) {}
+/* Toms afspraken (Tom 20/12/2026: Spaan moet mee begrijpen wat hij koos). Spaan zet ze uit Toms antwoorden in feedback.json › afspraken:
+   [{build, soort: 'voorrang'|'geenHaast', zin, datum}]. Ze wegen mee in Eerst dit en in wat de app zelf opmerkt. */
+/* Les van vorige keer (Scout-idee, 20/12/2026): Spaan zet Toms lessen in feedback.json › lessen
+   [{stappen: [begin van de stapnaam], zin, build?}]. Nu en de Werkbank tonen ze zodra zo'n stap aan de beurt is (niet bij de gitaar waar de les vandaan komt). */
+function lesVoor(s, o){ const t = String(s && s.text || ''); return (fb.lessen || []).find(function(x){ return x && x.zin && (!o || x.build !== o.id) && (x.stappen || []).some(function(b){ return b && t.indexOf(b) === 0; }); }) || null; }
+/* Een stap die al half af is (notitie 'Al klaar: … Nog te doen: …'): toon enkel wat nog rest, onder de titel. */
+function nogVan(s){ const m = /Nog te doen:\s*([^\n]+)/.exec(String(s && !s.checked && s.note || '')); return m ? m[1].trim().replace(/\.$/, '').slice(0, 140) : ''; }
+function htmlLes(s, o, cls){ const x = lesVoor(s, o); return x ? '<div class="' + cls + '"><b>Vorige keer</b>' + esc(x.zin) + '</div>' : ''; }
+function afspraak(o, soort){ return (fb.afspraken || []).find(function(a){ return a && o && a.build === o.id && a.soort === soort; }) || null; }
 try { fb.gezien = JSON.parse(localStorage.getItem('fb-gezien') || '{}') || {}; } catch (e) {}
 try { fb.reacties = JSON.parse(localStorage.getItem('fb-reacties') || '{}') || {}; } catch (e) {}
 function fbBewaarLokaal(){ try { localStorage.setItem('fb-reacties', JSON.stringify(fb.reacties)); } catch (e) {} }
@@ -4579,7 +4627,7 @@ async function haalFeedback(){
   fb.bezig = true;
   try {
     const r = await gh('sixto-private/contents/feedback.json?ref=main', { raw: true });
-    if (r.ok) { try { fb.data = JSON.parse(await r.text()); } catch (e) {} }
+    if (r.ok) { try { fb.data = JSON.parse(await r.text()); fb.afspraken = Array.isArray(fb.data.afspraken) ? fb.data.afspraken : []; localStorage.setItem('fb-afspraken', JSON.stringify(fb.afspraken)); fb.lessen = Array.isArray(fb.data.lessen) ? fb.data.lessen : []; localStorage.setItem('fb-lessen', JSON.stringify(fb.lessen)); } catch (e) {} }
     const b = await gh('sixto-private/contents/requests/feedback.json?ref=main', { raw: true });
     if (b.ok) { try { const j = JSON.parse(await b.text()); if (j && j.reacties && typeof j.reacties === 'object') { Object.assign(fb.reacties, j.reacties); fbBewaarLokaal(); } } catch (e) {} }
   } catch (e) {}
@@ -4592,7 +4640,7 @@ function fbAuto(){
   const uit = [], v = dagStr(), t = nu();
   try {
     /* 1. Bijna af, maar stil: wat ver staat en al twee weken niets kreeg. */
-    const stil = state.builds.filter(function(b){ return b.status === 'in_progress'; }).map(function(b){
+    const stil = state.builds.filter(function(b){ return b.status === 'in_progress' && !afspraak(b, 'geenHaast'); }).map(function(b){
       const vg = bouwVoortgang(b), lw = laatstGewerkt(b);
       return { b: b, vg: vg, lw: lw, dagen: lw ? Math.floor((t - lw) / DAG) : 0 };
     }).filter(function(x){ return x.vg.total && x.vg.done / x.vg.total >= 0.7 && x.vg.done < x.vg.total && x.lw && x.dagen >= 14; })
@@ -4630,8 +4678,18 @@ function fbAuto(){
     if (nl >= 2) uit.push({ id: 'auto:laat:' + Object.keys(laat).sort().pop(), soort: 'eerlijk', zekerheid: 'feit', datum: v, auto: true,
       tekst: 'De voorbije week vinkte je op ' + nl + ' avonden na elf uur nog iets af.',
       waarom: 'Misschien enkel inhalen. Werkte je toen nog: zacht plannen mag ook ’s avonds, de wachttijden lopen gewoon door.' });
+    /* 5. Iets dat Tom telkens opzij legt (3 keer of meer, stap nog open): vragen of het op iets wacht. */
+    const lt = state.instellingen.later || {}, idx = maakIndex().stappen;
+    const vast = Object.keys(lt).filter(function(id){ return lt[id] >= 3 && idx[id] && !idx[id].s.checked; }).sort(function(a, b){ return lt[b] - lt[a]; })[0];
+    if (vast) { const x = idx[vast];
+      uit.push({ id: 'auto:later:' + vast, soort: 'vraag', zekerheid: 'feit', datum: v, auto: true,
+        tekst: '‘' + doeKort(x.s.text) + '’ bij ' + (x.k === 'b' ? kortNaam(x.o) : naamVan(x.o)) + ' legde je al ' + lt[vast] + ' keer opzij. Wacht die stap op iets?',
+        waarom: 'Zeg waarop, dan zet ik het op de juiste plek. Zo niet, dan laat ik de stap zacht zakken in de rij.' }); }
   } catch (e) {}
-  return uit;
+  /* Leert bij (Scout-idee, 20/12/2026): zei Tom 'Niet eens' op een soort automatische kaart, dan komt die soort niet meer (wat al besproken is, blijft zichtbaar). */
+  const niet = {};
+  Object.keys(fb.reacties || {}).forEach(function(id){ if (/^auto:/.test(id) && fb.reacties[id] && fb.reacties[id].keuze === 'niet') niet[id.split(':')[1]] = 1; });
+  return uit.filter(function(n){ return fb.reacties[n.id] || !niet[n.id.split(':')[1]]; });
 }
 function fbAlle(){
   const eigen = ((fb.data && fb.data.notities) || []).filter(function(n){ return n && n.id && n.tekst && FB_SOORT[n.soort]; })
@@ -4724,7 +4782,7 @@ function vink(id, viaNu){
   const s = x.s;
   ui.laatstActie = { id: id, vorig: { checked: s.checked, date: s.date, at: s.at }, jobStatus: x.k === 'j' ? x.o.status : null };
   if (s.checked) {
-    s.checked = false; s.date = null; delete s.at; raak(s);
+    s.checked = false; s.date = null; delete s.at; delete s.min; raak(s);
     bewaar(false, deelVan(x)); render(); if (ui.sheet) renderSheet();
     toonToast('Vinkje weg. De stap staat weer open.', {actie:'undo', label:'Ongedaan'});
     return;
@@ -4732,6 +4790,7 @@ function vink(id, viaNu){
   const minVoor = minutenVandaag();
   const voor = x.k === 'b' ? lijnenVan(x.o, nu()).map(function(l){ return l.s.id; }) : null;
   s.checked = true; s.at = iso(nu()); s.date = dagStr(); raak(s);
+  if (state.instellingen.later) delete state.instellingen.later[id];
   if (x.k === 'j' && x.o.status === 'ontvangen') { x.o.status = 'bezig'; raak(x.o); }
   bewaar(false, deelVan(x));
   const info = stapInfo(s);
@@ -4764,6 +4823,7 @@ function ongedaan(){
   }
   const x = maakIndex().stappen[a.id]; if (!x) return;
   x.s.checked = a.vorig.checked; x.s.date = a.vorig.date; if (a.vorig.at) x.s.at = a.vorig.at; else delete x.s.at;
+  if (!x.s.checked) delete x.s.min;
   raak(x.s);
   if (a.jobStatus) x.o.status = a.jobStatus;
   ui.laatstActie = null;
@@ -4774,7 +4834,8 @@ function legLater(id){
   const ctx = planContext();
   const eind = new Date(); eind.setHours(Math.floor(ctx.eind), Math.round((ctx.eind % 1) * 60), 0, 0);
   const tot = Math.max(eind.getTime(), nu() + 2 * UUR);
-  id.split(';').forEach(function(x){ state.instellingen.uitgesteld[x] = tot; });   // een samengezette klus gaat samen opzij
+  const lt = state.instellingen.later || (state.instellingen.later = {});
+  id.split(';').forEach(function(x){ state.instellingen.uitgesteld[x] = tot; lt[x] = (lt[x] || 0) + 1; });   // een samengezette klus gaat samen opzij
   ui.laatstLater = id;
   bewaar(true); render();
   toonToast('Opzij tot ' + tijdOfDag(tot) + '. De stap blijft in de checklist.', {actie:'later-terug', label:'Toch nu', duur:6000});
@@ -4937,7 +4998,7 @@ document.addEventListener('click', function(e){
     case 'vink': vink(id, false); break;
     case 'undo': ongedaan(); break;
     case 'later': legLater(id); break;
-    case 'later-terug': if (ui.laatstLater) ui.laatstLater.split(';').forEach(function(x){ delete state.instellingen.uitgesteld[x]; }); ui.laatstLater = null; bewaar(true); verbergToast(); render(); break;
+    case 'later-terug': if (ui.laatstLater) ui.laatstLater.split(';').forEach(function(x){ delete state.instellingen.uitgesteld[x]; const lt = state.instellingen.later || {}; if (lt[x] > 1) lt[x]--; else delete lt[x]; }); ui.laatstLater = null; bewaar(true); verbergToast(); render(); break;
     case 'groot-weg': { let w = {}; try { w = JSON.parse(sessionStorage.getItem('gr-weg') || '{}'); } catch (e) {} w[id] = 1; try { sessionStorage.setItem('gr-weg', JSON.stringify(w)); } catch (e) {} render(); break; }
     case 'clear-snooze': state.instellingen.uitgesteld = {}; bewaar(true); render(); toonToast('Alle voorstellen staan weer open.'); break;
     case 'werkbank': openWerkbank(id); break;
@@ -5013,7 +5074,7 @@ document.addEventListener('click', function(e){
     case 'vorige-terug': zetVorigeTerug(); break;
     case 'reset': resetVoorbeeld(); break;
     case 'close-wb': sluitWerkbank(); break;
-    case 'wb-klaar': { const wid = ui.wb && ui.wb.id; if (!wid) return; sluitWerkbank(true); gaNaar('nu'); vink(wid, true); break; }
+    case 'wb-klaar': { const wid = ui.wb && ui.wb.id; if (!wid) return; const wx = maakIndex().stappen[wid], wm = Math.round((nu() - ui.wb.start) / 60000); if (wx && !wx.s.checked && !wx.s.mal && wm >= 3 && wm <= 480 && wm <= 4 * stapInfoVast(wx.s).duur && !nogVan(wx.s)) wx.s.min = wm; sluitWerkbank(true); gaNaar('nu'); vink(wid, true); break; }
     case 'wb-foto': { const ix = maakIndex().stappen[ui.wb.id]; kiesFoto(ix.o.id, ix.s.id, true); break; }
     case 'wb-spraak': startSpraak(); break;
     case 'wb-note': ui.wb.noteOpen = true; renderWerkbank(); setTimeout(function(){ const ta = $('#wb-notitie'); if (ta) ta.focus({preventScroll:true}); }, 80); break;
