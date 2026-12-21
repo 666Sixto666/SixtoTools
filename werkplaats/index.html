@@ -955,6 +955,10 @@ ul.gepost small{color:var(--faint);white-space:nowrap}
 .fotos .carrousel{margin-top:6px}
 .fotos .carrousel .btn-mini{min-width:44px;justify-content:center}
 .cijfers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bronnen{list-style:none;margin:0;padding:0}
+.bronnen li{display:grid;grid-template-columns:84px 1fr 44px;align-items:center;gap:8px;padding:4px 0;font-size:14px}
+.bronnen li i{display:block;height:8px;border-radius:4px;background:var(--brass);min-width:2px}
+.bronnen li b{text-align:right;font-variant-numeric:tabular-nums}
 .cijfer{display:block;width:100%;text-align:left;border:1px solid var(--line-2);border-radius:3px;padding:9px 11px;background:rgba(29,27,23,0.5)}
 .cijfer[aria-pressed="true"]{border-color:var(--brass);background:rgba(227,179,94,0.1)}
 .ckop{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--dim)}
@@ -2158,6 +2162,7 @@ function normaliseer(data){
   if (!Array.isArray(f.done)) f.done = [];
   if (!Array.isArray(f.nv)) f.nv = [];
   if (typeof f.cijfers !== 'string') f.cijfers = '';
+  if (!f.bezoekers || typeof f.bezoekers !== 'object') f.bezoekers = null;
   if (!f.posts || !Array.isArray(f.posts.posts)) f.posts = { posts: [] };
   data.builds.forEach(function(b){
     if (!b.id) b.id = uid();
@@ -2490,6 +2495,8 @@ async function haalFeeds(){
     if (cf.ok) f.cijfers = await cf.text();
     const cp = await gh('sixto-private/contents/cijfers-posts.json?ref=main', { raw: true });
     if (cp.ok) { try { f.postcijfers = JSON.parse(await cp.text()).posts || []; } catch (e) {} }
+    const bz = await gh('sixto-private/contents/bezoekers.json?ref=main', { raw: true });
+    if (bz.ok) { try { f.bezoekers = JSON.parse(await bz.text()); } catch (e) {} }
     const bd = await gh('sixto-private/contents/data/beeld.json?ref=main', { raw: true });
     if (bd.ok) { try { f.beeld = JSON.parse(await bd.text()).stappen || {}; } catch (e) {} }
     const ps = await gh('SixtoTools/contents/data/posts-queue.json?ref=main');
@@ -3807,7 +3814,7 @@ function htmlDelen(){
   const chip = function(k, label, n){ return '<button class="chip" data-act="deel" data-k="' + k + '" aria-pressed="' + (ui.deel === k) + '">' + label + (n !== undefined ? ' <span>' + n + '</span>' : '') + '</button>'; };
   return kopVan('Delen', ui.deel === 'cijfers' ? 'Wat je posts doen, in een paar cijfers.' : ui.deel === 'koers' ? 'Wat Spaan uit de cijfers leert, en wat jij beslist.' : 'Wat klaarstaat om te posten, en welk beeld nog nodig is.') +
     '<div class="toolbar">' + chip('posts', 'Posts', open) + chip('cijfers', 'Cijfers') + chip('koers', 'Koers') + '</div>' +
-    (ui.deel === 'koers' ? htmlKoers() : ui.deel === 'cijfers' ? (htmlCijfers() || '<div class="leeg"><strong>Nog geen cijfers.</strong>Spaan zet ze hier na de volgende meting.</div>') : htmlPosts(posts));
+    (ui.deel === 'koers' ? htmlKoers() : ui.deel === 'cijfers' ? (htmlCijfers() || htmlBezoekers() + '<div class="leeg"><strong>Nog geen cijfers.</strong>Spaan zet ze hier na de volgende meting.</div>') : htmlPosts(posts));
 }
 /* Koers (Delen > Koers, 11/12/2026). Enkel geladen als Tom dit opent; koers.json is optioneel (ontbreekt of faalt: lege staat).
    Keuzes bij een voorstel gaan naar sixto-private/requests/koers.json, met hetzelfde pasBestandAan als de vinkjes. */
@@ -4083,6 +4090,36 @@ function tikGrafiek(svg, clientX){
   const lijn = svg.querySelector('.kies'), x = g.x(d).toFixed(1);
   lijn.setAttribute('x1', x); lijn.setAttribute('x2', x); lijn.setAttribute('opacity', '.55');
 }
+/* Bezoekers (GoatCounter, 21/12/2026): enkel totalen uit sixto-private/bezoekers.json, geschreven door bezoekers_haal.py. Geen sleutel in de app. */
+function isObj(v){ return !!v && typeof v === 'object' && !Array.isArray(v); }
+function htmlBezoekers(){
+  const b = state.feeds.bezoekers;
+  const leeg = function(tekst){ return '<section class="blok"><h3 style="margin:0 0 6px">Bezoekers</h3><div class="leeg"><strong>Nog geen cijfers.</strong>' + esc(tekst) + '</div></section>'; };
+  if (!isObj(b)) return leeg('Wacht op de teller: Spaan zet ze hier na de volgende meting.');
+  if (b.wacht_op === 'sleutel') return leeg('Wacht op de sleutel: zodra Tom hem in de sleutelbos zet, verschijnen hier de bezoeken.');
+  if (b.wacht_op) return leeg('De teller antwoordde niet; Spaan probeert het bij de volgende meting opnieuw.');
+  const kies = ui.bezDagen === 7 ? 'd7' : 'd30', d = isObj(b[kies]) ? b[kies] : null;
+  if (!d) return leeg('Wacht op de teller: Spaan zet ze hier na de volgende meting.');
+  const n = function(x){ return getal(typeof x === 'number' ? x : 0); };
+  const sites = isObj(d.sites) ? d.sites : {}, ev = isObj(d.events) ? d.events : {}, br = isObj(d.bronnen) ? d.bronnen : {};
+  const BR = [['tag','Tag'],['flyer','Flyer'],['affiche','Affiche'],['reel','Reel'],['instagram','Instagram'],['youtube','YouTube']];
+  const maxB = Math.max(1, d.andere_bronnen || 0, Math.max.apply(null, BR.map(function(x){ return br[x[0]] || 0; })));
+  const balk = function(naam, v){ return '<li><span>' + esc(naam) + '</span><i style="width:' + Math.round((v || 0) / maxB * 100) + '%"></i><b>' + n(v) + '</b></li>'; };
+  const knop = function(k, t){ return '<button class="chip" data-act="bezdagen" data-k="' + k + '" aria-pressed="' + (kies === 'd' + k) + '">' + t + '</button>'; };
+  return '<section class="blok bezoekers"><h3 style="margin:0 0 6px">Bezoekers</h3>' +
+    '<p class="hint" style="margin:0 0 10px">Teller van de site en Forma (GoatCounter, zonder cookies). Gemeten ' + esc(b.bijgewerkt ? dagKort(b.bijgewerkt) : '') + (b.nep ? ' · <b>nepdata</b>' : '') + '.</p>' +
+    '<div class="toolbar" style="margin-bottom:10px">' + knop(7, 'Laatste 7 dagen') + knop(30, 'Laatste 30 dagen') + '</div>' +
+    '<div class="cijfers">' +
+      '<div class="cijfer"><span class="ckop">Bezoeken</span><b>' + n(d.bezoeken) + '</b><span class="ckop">alle pagina\'s samen</span></div>' +
+      '<div class="cijfer"><span class="ckop">Forma</span><b>' + n(sites.forma) + '</b><span class="ckop">tegenover site: ' + n((sites.nl || 0) + (sites.en || 0)) + '</span></div>' +
+      '<div class="cijfer"><span class="ckop">Site NL</span><b>' + n(sites.nl) + '</b><span class="ckop">EN: ' + n(sites.en) + '</span></div>' +
+      '<div class="cijfer"><span class="ckop">Forma versturen</span><b>' + n(ev.versturen) + '</b><span class="ckop">STL kopen: ' + n(ev.stl_kopen) + '</span></div>' +
+    '</div>' +
+    '<p class="hint" style="margin:12px 0 4px"><b>Bezoeken per bron</b> (de ?ref= in je QR of link)</p>' +
+    '<ul class="bronnen">' + BR.map(function(x){ return balk(x[1], br[x[0]]); }).join('') + balk('Andere', d.andere_bronnen) + '</ul>' +
+    '</section>';
+}
+
 function htmlCijfers(){
   const rijen = leesCijfers();
   if (rijen.length < 2) return '';
@@ -4115,7 +4152,7 @@ function htmlCijfers(){
     return '<li><b>' + esc(dagKort(p.d) + ' · ' + p.t) + ' <span class="soort">' + soortPost(p) + '</span></b><span class="kanalen">' + kanaalVak(p, 'ig', 'Instagram', med(p, 'ig')) + kanaalVak(p, 'yt', 'YouTube', med(p, 'yt')) + '</span>' + (p.d >= dagPlus(rijen[0].d, 1) ? '<br>' + esc(n.tekst + (n.samen ? ' ' + n.samen : '')) : '') + '</li>';
   };
   const vouw = function(k, titel, inhoud){ return '<details class="add" data-onthoud="' + k + '"' + (ui.open[k] ? ' open' : '') + '><summary>' + titel + '</summary><div style="padding:0 12px 12px">' + inhoud + '</div></details>'; };
-  return '<section class="blok"><p class="hint" style="margin:0 0 12px">Gemeten sinds ' + kortDM(rijen[0].d) + '. Tik op een tegel voor zijn grafiek.</p>' +
+  return htmlBezoekers() + '<section class="blok"><p class="hint" style="margin:0 0 12px">Gemeten sinds ' + kortDM(rijen[0].d) + '. Tik op een tegel voor zijn grafiek.</p>' +
     '<div class="cijfers">' + tegels + '</div>' + htmlGrafiek(rijen, posts, maat) +
     vouw('maandagen', 'Elke maandag', tabel) +
     (posts.length ? vouw('perpost', 'Per post (' + posts.length + ')', '<p class="gewoon"><b>Gewoon (mediaan, posts vanaf 3 dagen oud):</b><br>' + [['Bouw en rest', 'Bouw en rest'], ['Forma', 'Forma']].map(function(s){
@@ -5094,6 +5131,7 @@ document.addEventListener('click', function(e){
     case 'gepost': markeerGepost(id, k.dataset.k); break;
     case 'fotos-bewaar': bewaarFotos(id, k.dataset.k); break;
     case 'maat': ui.maat = k.dataset.k; render(); break;
+    case 'bezdagen': ui.bezDagen = +k.dataset.k; render(); break;
     case 'deel': history.replaceState(null, '', '#delen' + (k.dataset.k === 'cijfers' || k.dataset.k === 'koers' ? '/' + k.dataset.k : '')); render(); window.scrollTo(0, 0); break;
     case 'kopieer': { const tekst = k.closest('.kopie').querySelector('.kopie-tekst').textContent;
       (navigator.clipboard ? navigator.clipboard.writeText(tekst) : Promise.reject()).then(function(){ toonToast('Gekopieerd.'); }, function(){
