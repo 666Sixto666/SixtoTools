@@ -3239,6 +3239,7 @@ function htmlNu(){
       (toon.length ? toon.map(ebGroepRij).join('') : '<p class="niets">Verder niets klaar.</p>') +
       (plan.opzij ? '<p class="opzij">' + aantalTekst(plan.opzij, 'stap staat', 'stappen staan') + ' even opzij. <button data-act="clear-snooze">Toon opnieuw</button></p>' : '');
   }
+  if (h.indexOf('id="nu-werkbank"') < 0) h = h.replace('<section class="eb-avond', '<section id="nu-werkbank" class="eb-avond'); /* avond/nacht: de knop "bank" had geen doel */
   if (h.indexOf('id="nu-regelen"') < 0) h += ebKlussen(v);
   h += htmlVanSpaan(stand === 'maandag') + ebWegRij() + '</div>';
   if (OOG_BAND) { const band = ovBand(plan, stand, c, v); if (band) h = h.replace('</header>', '</header>' + band); }
