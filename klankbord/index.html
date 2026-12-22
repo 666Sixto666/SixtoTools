@@ -1386,12 +1386,25 @@ const OP_PC = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), PC = OP_PC &
 const API = OP_PC ? '/api/repos/' : 'https://api.github.com/repos/';
 const MAG = PROEF || (PC && window.KLANKBORD_PC === 2) || true;   // 2 = bureau.py laat schrijven (Toms ok, 22/12/2026)
 const BASIS_KEY = 'klankbord-basis-';
+/* Een sleutel die geweigerd wordt, mag nooit een doodlopend scherm geven: de app vraagt dan meteen een nieuwe (Tom, 22/12/2026). */
+const SLEUTEL_MIS = { fout: 'Deze sleutel wordt niet herkend. Kopieer hem opnieuw, van het eerste tot het laatste teken.', toegang: 'Deze sleutel geeft geen toegang tot je werkplaats. Neem die van sixto-github, zonder -site erachter.' };
+let sleutelMis = '', sleutelZegt = '';   // zegt: waarom de sleutel die net ingegeven werd, niet goed is
+function sleutelStand(pad, r, t){
+  if (PC || t !== token()) return;      // een laat antwoord op de vorige sleutel telt niet
+  const w = r.status === 401 ? 'fout' : /^sixto-private\/contents\/status\.md/.test(pad) ? (r.status === 404 ? 'toegang' : r.ok ? '' : sleutelMis) : sleutelMis;
+  if (w !== sleutelMis) { sleutelMis = w; setTimeout(opnieuw, 0); }
+}
+async function keurSleutel(t){      // '' = goed, anders waarom niet
+  if (/[^\x21-\x7e]/.test(t)) return SLEUTEL_MIS.fout;
+  let r; try { r = await fetch(API + OWNER + '/sixto-private/contents/status.md?ref=main', { cache: 'no-store', headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' } }); } catch (e) { return 'Ik kan de sleutel nu niet nakijken: er is geen internet.'; }
+  return r.ok ? '' : r.status === 401 ? SLEUTEL_MIS.fout : r.status === 404 ? SLEUTEL_MIS.toegang : 'Nakijken lukt nu niet (' + r.status + '). Probeer het over enkele minuten opnieuw.';
+}
 function gh(pad, opts){
   opts = opts || {};
   if (opts.method && opts.method !== 'GET' && !MAG) return Promise.reject(new Error('alleen lezen'));
-  const h = { Authorization: 'Bearer ' + token(), Accept: opts.raw ? 'application/vnd.github.raw' : 'application/vnd.github+json' };
+  const t = token(), h = { Authorization: 'Bearer ' + t, Accept: opts.raw ? 'application/vnd.github.raw' : 'application/vnd.github+json' };
   if (opts.body) h['Content-Type'] = 'application/json';
-  return fetch(API + OWNER + '/' + pad, { method: opts.method || 'GET', cache: 'no-store', headers: h, body: opts.body });
+  return fetch(API + OWNER + '/' + pad, { method: opts.method || 'GET', cache: 'no-store', headers: h, body: opts.body }).then(function(r){ sleutelStand(pad, r, t); return r; });
 }
 let syncMeta = {}, wbWake = null;
 function laadSyncMeta(){ try { syncMeta = JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch (e) { syncMeta = {}; } }
@@ -1786,6 +1799,7 @@ function sluitSheet(){} function renderSheet(){} function renderWerkbank(){} fun
 function standTekst(){
   if (laadBlokkade) return 'De bewaarde gegevens zijn onleesbaar. Er wordt niets overschreven.';
   if (!heeftToken()) return 'Nog geen sleutel op dit toestel.';
+  if (sleutelMis) return 'De sleutel op dit toestel werkt niet.' + (state.builds.length ? ' Geef een nieuwe bij Instellingen. Alles is hier bewaard.' : '');
   if (ui.saveFout) return 'De opslag van dit toestel is vol.';
   const m = Object.keys(BESTANDEN).map(meta), fout = m.map(function(x){ return x.fout; }).find(Boolean) || state.feeds.fout, vuil = m.some(function(x){ return x.vuil; }) || state.rij.length;
   if (fout === 'geen internet' || navigator.onLine === false) return vuil ? 'Zonder internet. Je vinkjes zijn hier bewaard en gaan later mee.' : 'Zonder internet. Dit is de laatste bewaarde stand.';
@@ -1892,7 +1906,7 @@ const vraagt = function(g){ return g.k === 'b' && vraagBlok(g) ? ' Er is ook een
 const pr = function(a, d, t, s, voor){ return '<div class="pr"><button data-a="' + a + '" data-d="' + esc(d) + '">' + (voor || '') + '<div>' + tk(t) + (s ? '<span>' + tk(s) + '</span>' : '') + '</div><i aria-hidden="true">›</i></button></div>'; };
 const li = function(r){ return '<li>' + (r.kop ? '<b>' + tk(r.kop) + '</b>' : '') + tk(hoofdl(punt(r.body))) + (r.duur ? ' ' + esc(r.duur) + '.' : '') + '</li>'; };
 const lt = function(rij, cls){ return '<ul class="lt ' + (cls === undefined ? 'zacht' : cls) + '">' + rij.join('') + '</ul>'; };
-function sleutelBlok(){ return heeftToken() ? '' : '<div class="posts-in"><h3>Nog geen gegevens</h3><p>Dit toestel heeft nog geen sleutel.</p>' + sleutelForm() + '</div>'; }
+function sleutelBlok(){ return heeftToken() && !sleutelMis ? '' : '<div class="posts-in"><h3>Nog geen gegevens</h3>' + (sleutelMis ? '' : '<p>Dit toestel heeft nog geen sleutel.</p>') + sleutelForm() + '</div>'; }
 function standVan(){ const n = new Date(), u = n.getHours(); return u >= 23 || u < RITME.ochtend ? 'avond' : u >= 18 ? 'avond' : n.getDay() === 1 ? 'maandag' : 'dag'; }
 function vandaagZin(){
   const n = vandaagAf(), m = minutenVandaag(), g = {}; state.builds.forEach(function(b){ if (alleStappen(b).some(function(s){ return s.checked && s.date === dagStr(); })) g[kortNaam(b)] = 1; });
@@ -1912,7 +1926,7 @@ function feestHtml(){
 function htmlOv(){
   const st = standVan(), avond = st === 'avond', V = voorJou(), delen = spaanDelen(), rij = R.rij, g = rij.find(function(x){ return !x.blok; }), tijd = hoofdl(DF_VOL.format(new Date())) + (avond ? ', avond' : '');
   if (laadBlokkade) return heldHtml(null, tijd, '', 'Dit toestel leest niet meer', 'De gegevens op dit toestel zijn beschadigd. Online staat alles nog.', knop('herstel', '', 'Haal alles opnieuw op'));
-  if (!state.builds.length && !heeftToken()) return heldHtml(null, tijd, '', 'Welkom', 'Hier komt je werk.', '') + sleutelBlok();
+  if (!state.builds.length && (!heeftToken() || sleutelMis)) return heldHtml(null, tijd, '', 'Welkom', 'Hier komt je werk.', '') + sleutelBlok();
   if (!state.builds.length) return state.feeds.opgehaald ? heldHtml(null, tijd, '', 'Nog geen gitaren', 'Er staat nog niets in je lijst.', '') : heldHtml(null, tijd, '', 'Even ophalen', 'Je gitaren komen zo binnen.', '');
   let h, stroken, wb = {};
   werkplaatsTaken().forEach(function(x){ wb[x.txt] = 1; });
@@ -2332,7 +2346,7 @@ function menuBlad(){
   return ['Instellingen', '<h3>Gelijk zetten</h3><p class="stand"></p><p>Laatst gelezen: ' + (f.opgehaald ? esc(datumKort(Date.parse(f.opgehaald))) : 'nog niet') + '. Status van ' + esc((f.status || {}).stand || 'onbekend') + '.</p>' + knop('sync', '', 'Nu gelijk zetten') +
     '<h3>Standaardlijsten</h3>' + pr('sjabloon', 'b', 'Voor een nieuwe gitaar', state.template.length + ' fasen') + pr('sjabloon', 's', 'Voor herstellingen', aantalTekst(state.serviceTemplates.length, 'lijst', 'lijsten')) +
     '<h3>Back-up</h3><p>Alles van dit toestel in één bestand, met de foto’s.</p><div class="rijk los">' + knop('export', '', 'Bewaar een back-up') + knop('importeer', '', 'Zet een back-up terug', 'licht') + (v ? knop('vorige', '', 'Zet de vorige stand terug', 'licht') : '') + '</div>' +
-    '<h3>Sleutel</h3>' + (PC ? '<p>Dit venster werkt via je laptop. Er is geen sleutel nodig.</p>' : heeftToken() ? '<p>Dit toestel heeft een sleutel.</p>' + knop('sleutelweg', '', 'Haal de sleutel weg', 'licht') : sleutelForm()) +
+    '<h3>Sleutel</h3>' + (PC ? '<p>Dit venster werkt via je laptop. Er is geen sleutel nodig.</p>' : heeftToken() && !sleutelMis ? '<p>Dit toestel heeft een sleutel.</p>' + knop('sleutelweg', '', 'Haal de sleutel weg', 'licht') : sleutelForm()) +
     '<h3>De oude app</h3><div class="pr">' + weg('Open de oude app', OUDE, 'Dezelfde gegevens, het oude scherm') + '</div>'];
 }
 /* ---------- laten zien ---------- */
@@ -2342,7 +2356,7 @@ function tonenBlad(){
   return ['Laten zien', LOGO + '<h3>Voor iedereen</h3>' + r([['Je website', W + 'nl/', 'In het Nederlands'], ['Je website in het Engels', W, 'Wat de QR in de reels opent'], ['Sixto Forma', W + 'forma/', 'Zelf een gitaar ontwerpen']]) +
     '<h3>Voor jou</h3>' + r([['Forma Werkbank', T + 'vormontwerper.html', 'Jouw dagelijkse versie'], ['Forma Bouwplan', T + 'vormontwerper-high.html', 'Alle maten en technische details']])];
 }
-const sleutelForm = function(){ return '<p>Plak hier de sleutel van je werkplaats. Ze blijft enkel op dit toestel.</p>' + formulier('sleutel', '', veld('sleutel', 'Sleutel', '', { soort: 'password', nodig: 1, meer: ' autocomplete="off" autocapitalize="off"' }), 'Bewaar de sleutel'); };
+const sleutelForm = function(){ return (sleutelZegt || sleutelMis ? '<p><b>' + esc(sleutelZegt || SLEUTEL_MIS[sleutelMis]) + '</b></p>' : '') + '<p>Plak hier de sleutel van je werkplaats. Ze blijft enkel op dit toestel.</p>' + formulier('sleutel', '', veld('sleutel', 'Sleutel', '', { soort: 'password', nodig: 1, meer: ' autocomplete="off" autocapitalize="off"' }), 'Bewaar de sleutel'); };
 /* Terugzetten vult aan en zet terug, maar wist nooit iets dat er intussen bijkwam. */
 async function zetTerug(d, zin){
   try { localStorage.setItem(VORIGE_KEY, JSON.stringify(exportMetFotos())); } catch (e) { try { localStorage.setItem(VORIGE_KEY, JSON.stringify(state)); } catch (e2) { if (!zeker('De stand van nu past niet meer in de opslag van dit toestel. Je kan dan niet terug. Toch doorgaan?')) return; } }
@@ -2433,7 +2447,7 @@ const FORM = {
   materiaal: function(v){ if (!v('mnaam')) return; state.materiaal.push({ id: uid(), naam: v('mnaam'), soort: v('msoort'), maat: v('maat'), plaats: v('plaats'), sinds: iso(nu()), status: v('status') || 'droogt', notitie: '', gemaakt: iso(nu()), gewijzigd: iso(nu()) }); bewaar(false, 'werkplaats'); openF['mat-bij'] = false; opnieuw(); toonToast('Toegevoegd.'); },
   sjbij: function(v, d){ const p = d.split('|'), t = v('text'); if (!t) return; (p[0] === 'b' ? state.template : state.serviceTemplates)[+p[1]].steps.push(t); sjBewaard(p[0]); opnieuw(); },
   sjfase: function(v){ const t = v('text'); if (!t) return; state.template.push({ phase: t, steps: [] }); openF['sjb' + (state.template.length - 1)] = true; sjBewaard('b'); opnieuw(); },
-  sleutel: function(v){ const t = v('sleutel'); if (!t) return; try { localStorage.setItem(TOKEN_KEY, t); } catch (e) { return toonToast('Dit toestel kan de sleutel niet bewaren.'); } opnieuw(); toonToast('Sleutel bewaard. Ik haal je werk op.'); syncAlles().then(render); }
+  sleutel: async function(v){ const t = v('sleutel').replace(/\s/g, ''); if (!t) return; toonToast('Ik kijk de sleutel na…'); const mis = await keurSleutel(t); sleutelZegt = mis; if (mis) { opnieuw(); return toonToast(mis, { duur: 9000 }); } try { localStorage.setItem(TOKEN_KEY, t); } catch (e) { return toonToast('Dit toestel kan de sleutel niet bewaren.'); } sleutelMis = ''; opnieuw(); toonToast('Sleutel bewaard. Ik haal je werk op.'); syncAlles().then(render); }
 };
 document.addEventListener('submit', function(e){
   const f = e.target, F = FORM[f.dataset.form]; if (!F) return; e.preventDefault();
