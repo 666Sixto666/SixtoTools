@@ -25,7 +25,7 @@ h1,h2{font-stretch:118%;font-weight:800;line-height:1.02;letter-spacing:-.015em;
 .beeld div::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 62% at 50% 30%,transparent 42%,color-mix(in srgb,var(--d) 55%,transparent) 74%,var(--d) 100%),linear-gradient(transparent 34%,color-mix(in srgb,var(--d) 78%,transparent) 54%,var(--d) 70%)}
 .voor{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 22px 104px}
 .naam{position:absolute;top:calc(14px + var(--vt));left:22px;font-weight:700;font-size:20px;display:flex;align-items:center;text-shadow:0 1px 10px #0009}
-.voor h1{font-size:clamp(38px,11.6vw,50px)}
+:root{--ruim:calc(min(100vw,900px) - 44px)}.voor h1{font-size:min(clamp(38px,11.6vw,50px),var(--ruim)/var(--w,1)/.76)}
 .voor .zin{font-size:19px;margin-top:12px;line-height:1.35;max-width:22em}
 .knop{background:#fff;color:var(--d);font-weight:750;font-size:18px;border-radius:99px;padding:0 28px;min-height:56px;display:inline-flex;align-items:center}
 .stil{font-weight:650;padding:0 8px;min-height:56px}
@@ -63,7 +63,7 @@ h1,h2{font-stretch:118%;font-weight:800;line-height:1.02;letter-spacing:-.015em;
 .held::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0002 30%,color-mix(in srgb,var(--d) 80%,transparent) 52%,var(--d) 88%)}
 .held>div{position:relative;z-index:1;padding:calc(12px + var(--vt)) 22px 22px;min-height:clamp(330px,52vh,430px);display:flex;flex-direction:column}
 .held time{font-size:20px;font-weight:700;margin-bottom:auto;text-shadow:0 1px 10px #000c}
-.held .wan{margin-bottom:4px}.held h1{font-size:clamp(34px,10.4vw,46px)}.held p{font-size:17px;margin-top:8px;line-height:1.35}.held .doe{margin-top:16px}
+.held .wan{margin-bottom:4px}.held h1{font-size:min(clamp(34px,10.4vw,46px),(min(100vw,420px) - 44px)/var(--w,1)/.76)}.held p{font-size:17px;margin-top:8px;line-height:1.35}.held .doe{margin-top:16px}
 .strook{display:flex;width:100%;align-items:center;gap:12px;background:var(--k);padding:12px 22px;min-height:78px}
 .strook div{flex:1}.strook b{display:block;font-size:20px;font-weight:750;font-stretch:110%;line-height:1.15}.strook b{text-wrap:balance}.strook span{display:block;font-size:16px;line-height:1.3;margin-top:3px}
 .strook i,.pr i{font-style:normal;font-size:26px;font-weight:600;flex:none}
@@ -79,7 +79,7 @@ details.fase{border-top:1px solid #ffffff40}.fase summary{min-height:58px;font-s
 #blad{background:#1c1a18;overflow-y:auto}#blad .posts-in{padding-top:100px}#blad h2{font-size:38px;margin-bottom:18px}#blad .n{margin:20px 0;color:#d8d3cc;font-size:16px}
 .dichtk{position:fixed;top:calc(14px + var(--vt));left:14px;z-index:4;padding:0 16px;border-radius:99px;background:#fff;color:#1a1a1a;font-weight:700}
 /* bezig */
-.bezig .beeld img{height:calc(100% - 420px);min-height:180px;-webkit-mask-image:linear-gradient(#000 25%,transparent 96%);mask-image:linear-gradient(#000 25%,transparent 96%);filter:brightness(.72)}@media(max-width:360px){.bezig .voor h1{font-size:42px!important}.bezig .stil{padding:0 4px;font-size:15px;min-width:44px}.bezig .doe{gap:8px;flex-wrap:nowrap}.bezig .doe .knop{padding-left:20px;padding-right:20px}}.bezig .voor h1{font-size:clamp(48px,15vw,64px)}
+.bezig .beeld img{height:calc(100% - 420px);min-height:180px;-webkit-mask-image:linear-gradient(#000 25%,transparent 96%);mask-image:linear-gradient(#000 25%,transparent 96%);filter:brightness(.72)}@media(max-width:360px){.bezig .voor h1{font-size:min(42px,var(--ruim)/var(--w,1)/.76)!important}.bezig .stil{padding:0 4px;font-size:15px;min-width:44px}.bezig .doe{gap:8px;flex-wrap:nowrap}.bezig .doe .knop{padding-left:20px;padding-right:20px}}.bezig .voor h1{font-size:min(clamp(48px,15vw,64px),var(--ruim)/var(--w,1)/.76)}
 .bezig .voor .zin,.bezig .meer h3{font-size:24px}
 .klok{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:10px}
 /* levensloop */
@@ -90,7 +90,7 @@ details.fase{border-top:1px solid #ffffff40}.fase summary{min-height:58px;font-s
 .mo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mo.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(#0007,transparent 22%,transparent 48%,#000c 84%)}
 .mo>*:not(img){position:relative;z-index:1}
-.mo time{font-size:18px;font-weight:650;margin-bottom:6px}.mo h2{font-size:clamp(32px,9.6vw,42px)}.mo p{margin-top:10px;font-size:18px}
+.mo time{font-size:18px;font-weight:650;margin-bottom:6px}.mo h2{font-size:min(clamp(32px,9.6vw,42px),(min(100vw,420px) - 84px)/var(--w,1)/.76)}.mo p{margin-top:10px;font-size:18px}
 .mo.les{justify-content:center}.mo.les h2{font-size:clamp(34px,10vw,44px)}
 .mo.lijst{height:auto;min-height:100%;justify-content:flex-start;background:var(--k);scroll-snap-stop:normal}
 .lijst ul{list-style:none;padding:0;margin:14px 0 26px}.lijst li{padding:9px 0;font-size:18px;border-top:1px solid #ffffff59}
@@ -109,7 +109,7 @@ body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .beeld .geen{height:74%;background:radial-gradient(90% 70% at 30% 20%,color-mix(in srgb,var(--k) 85%,#fff),var(--k) 45%,var(--d))}
 .held.kaal{background:radial-gradient(90% 70% at 30% 0,var(--k),var(--d))}
 .wp{text-align:right}.voor h1,.held h1{overflow-wrap:anywhere;hyphens:auto}
-.voor h1.lang{font-size:clamp(30px,8.6vw,38px)}.bezig .voor h1.lang{font-size:clamp(32px,10vw,44px)}
+.voor h1.lang{font-size:min(clamp(30px,8.6vw,38px),var(--ruim)/var(--w,1)/.76)}.bezig .voor h1.lang{font-size:min(clamp(32px,10vw,44px),var(--ruim)/var(--w,1)/.76)}
 .meer .pr>button,.meer .vink{border-color:#ffffff59}.meer .vink span,.meer .pr span{color:#fff}
 .meer p+p{margin-top:8px}.wit{white-space:pre-line;overflow-wrap:anywhere}
 .stand{font-size:15px;font-weight:600;margin-top:2px;display:block;text-shadow:0 1px 10px #000c}
@@ -1861,9 +1861,9 @@ function htmlBlad(g, i){
   const nm = g.k === 'b' ? '<button class="naam" data-a="leven" data-d="' + g.id + '">' + esc(naamG(g)) + '&nbsp; ›</button>' : '<h2 class="naam">' + esc(naamG(g)) + '</h2>';
   const l = hoofdVan(g), blok = l ? l.blok : g.blok;
   const doe = z ? knop('klaar', '', 'Klaar') + knop('stop', '', 'Stop', 'stil') + knop('noteer', '', 'Notitie of foto', 'stil')
-    : (blok && blok !== 'opzij' ? knop('begin', g.id, 'Toch beginnen', 'licht') : knop('begin', g.id, 'Begin')) + (vol ? knop('ga', vol.id, 'Of ' + esc(naamG(vol)) + ' ›', 'stil') : knop('ga', 'ov', 'Naar het overzicht', 'stil'));
+    : (blok && blok !== 'opzij' ? knop('begin', g.id, 'Toch beginnen', 'licht') : knop('begin', g.id, 'Begin')) + (vol ? knop('ga', vol.id, 'Liever ' + esc(naamG(vol)) + ' ›', 'stil') : knop('ga', 'ov', 'Naar het overzicht', 'stil'));
   return '<div class="beeld"><div>' + (beeld || '<div class="geen">' + LOGO + '</div>') + '</div></div><div class="voor">' + nm + knop('ga', 'ov', 'Overzicht', 'wp') + (z ? klokHtml() : '') +
-    '<h1' + (h1.length > 26 ? ' class="lang"' : '') + '>' + tk(h1) + '</h1><p class="zin">' + tk(redenG(g)) + (l ? ' ' + esc(duurZin(l)) + '.' : g.taken[0].duur ? ' ' + esc(g.taken[0].duur) + '.' : '') + '</p><div class="doe">' + doe + '</div></div><div class="meer">' + (g.k === 'w' ? meerW(g) : meerG(g, l)) + '</div>';
+    '<h1' + (h1.length > 26 ? ' class="lang"' : '') + pas(h1) + '>' + tk(h1) + '</h1><p class="zin">' + tk(redenG(g)) + (l ? ' ' + esc(duurZin(l)) + '.' : g.taken[0].duur ? ' ' + esc(g.taken[0].duur) + '.' : '') + '</p><div class="doe">' + doe + '</div></div><div class="meer">' + (g.k === 'w' ? meerW(g) : meerG(g, l)) + '</div>';
 }
 const p_ = function(t){ return '<p class="wit">' + tk(punt(t)) + '</p>'; };
 function meerG(g, l){
@@ -1914,7 +1914,7 @@ function vandaagZin(){
   return (n ? aantalTekst(n, 'stap', 'stappen') + ' afgevinkt' + (Object.keys(g).length ? ' aan ' + Object.keys(g).join(' en ') : '') + ', ± ' + duurTekst(m) + ' werk.' : 'Vandaag is er nog niets afgevinkt. Dat hoeft ook niet.') + (gepost ? ' ' + hoofdl(aantalTekst(gepost, 'post', 'posts')) + ' geplaatst.' : '');
 }
 function heldHtml(g, tijd, wan, h1, zin, doe){
-  const b = g && beeldHtml(g); return '<div class="held' + (b ? '' : ' kaal') + '" style="' + stijl(g ? kleurG(g) : NEUTRAAL) + '">' + (b || LOGO) + '<button class="merk" data-a="blad" data-d="tonen" aria-label="Je site en Forma">' + LOGO + '</button><div><time>' + tijd + '<span class="stand"></span></time>' + (wan ? '<p class="wan">' + wan + '</p>' : '') + '<h1>' + h1 + '</h1><p>' + zin + '</p><div class="doe">' + doe + '</div></div></div>';
+  const b = g && beeldHtml(g); return '<div class="held' + (b ? '' : ' kaal') + '" style="' + stijl(g ? kleurG(g) : NEUTRAAL) + '">' + (b || LOGO) + '<button class="merk" data-a="blad" data-d="tonen" aria-label="Je site en Forma">' + LOGO + '</button><div><time>' + tijd + '<span class="stand"></span></time>' + (wan ? '<p class="wan">' + wan + '</p>' : '') + '<h1' + pas(String(h1).replace(/<[^>]*>/g, '')) + '>' + h1 + '</h1><p>' + zin + '</p><div class="doe">' + doe + '</div></div></div>';
 }
 /* Iets om bij stil te staan: vandaag af, of een rond getal gehaald (drie dagen zichtbaar). */
 function feestHtml(){
@@ -1977,6 +1977,8 @@ const BLAD = {
     return ['Alle gitaren', (G('in_progress') || '<p>Er staat niets op de bank.</p>') + (stil ? '<h3>Even weggezet</h3>' + stil : '') + (af ? '<h3>Af</h3>' + af : '') + '<div class="rijk">' + knop('gitaarform', '', 'Nieuwe gitaar') + '</div>']; },
   kennis: function(){ return ['Lessen', '<p>Je krijgt een les ook te zien bij de stap waar ze telt.</p>' + lt(fb.lessen.map(function(x){ return '<li><b>' + tk((x.stappen || []).join(', ')) + '</b>' + tk(x.zin) + '</li>'; }))]; }
 };
+/* Het langste woord bepaalt hoe groot een titel mag: een woord breekt nooit midden in een lettergreep (Tom, 22/12: "fijnschure-n"). */
+function pas(t){ return ' style="--w:' + Math.max.apply(null, String(t).split(/[\s-]+/).map(function(x){ return x.length; })) + '"'; }
 const bladHtml = function(t, h){ return '<button class="dichtk" data-a="dicht">Terug</button><div class="posts-in"><h2>' + esc(t) + '</h2>' + h + '</div>'; };
 /* Bladen stapelen: Terug gaat naar het vorige blad, en van daar naar de bank. */
 let stapel = [];
@@ -2058,7 +2060,7 @@ function momenten(b){
 function leven(id, eind){
   const b = getBuild(id); if (!b) return; const k = kleurVan(b), M = momenten(b), S = [];
   M.forEach(function(m){ const t = m.d === '0' ? '' : DF_DJ.format(new Date(m.d + 'T12:00')), stappen = m.s.length ? '<ul class="dagl">' + m.s.slice(0, 7).map(function(s){ return '<li>' + tk(s.text) + '</li>'; }).join('') + (m.s.length > 7 ? '<li>en nog ' + (m.s.length - 7) + '</li>' : '') + '</ul>' : '';
-    m.f.forEach(function(p, i){ const u = foto(p); S.push({ f: u, h: '<time>' + t + '</time><h2>' + tk(zonderDag(p.caption) || kortNaam(b)) + '</h2>' + (i === m.f.length - 1 && m.s.length ? '<p>' + tk(m.s.slice(0, 3).map(function(s){ return s.text; }).join('. ')) + (m.s.length > 3 ? ' en nog ' + (m.s.length - 3) : '') + '.</p>' : '') }); });
+    m.f.forEach(function(p, i){ const u = foto(p); S.push({ f: u, h: '<time>' + t + '</time><h2' + pas(zonderDag(p.caption) || kortNaam(b)) + '>' + tk(zonderDag(p.caption) || kortNaam(b)) + '</h2>' + (i === m.f.length - 1 && m.s.length ? '<p>' + tk(m.s.slice(0, 3).map(function(s){ return s.text; }).join('. ')) + (m.s.length > 3 ? ' en nog ' + (m.s.length - 3) : '') + '.</p>' : '') }); });
     if (!m.f.length) { const g = MIJLPAAL_STAP.map(function(x){ return m.s.some(function(s){ return x[0].test(s.text); }) && x[1]; }).find(Boolean), noot = m.s.length === 1 && m.s[0].note; S.push({ h: '<time>' + t + '</time><h2>' + tk(g || (m.s.length === 1 ? m.s[0].text : m.s.length + ' stappen')) + '</h2>' + (m.s.length === 1 && !g ? '' : stappen) + (noot ? '<p class="noot">' + tk(noot) + '</p>' : '') }); } });
   fb.lessen.filter(function(x){ return x.build === id; }).forEach(function(x){ S.push({ h: '<time>Geleerd</time><h2>' + tk(x.zin) + '</h2>' }); });
   const nuL = lijnenVan(b, nu()), open = alleStappen(b).filter(function(s){ return !s.checked && !nuL.some(function(l){ return l.s.id === s.id; }); }), n = S.length || 1;
@@ -2177,7 +2179,7 @@ function draadHtml(x){
   const s = function(kop, t, extra){ return '<div class="zg sp"><b>' + esc(kop) + '</b><p class="wit">' + tk(t) + '</p>' + (extra || '') + '</div>'; }, tom = function(t, sub){ return '<div class="zg tom"><p class="wit">' + esc(t) + '</p>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>'; };
   const onder = state.rij.some(function(o){ return o.id === x.id; }) ? 'Bewaard, wordt verstuurd' : '';
   let h = '';
-  if (x.soort !== 'bericht') h += s(x.kop + (x.auto ? ', ziet de app' : x.tijd && x.soort !== 'koers' ? ', ' + dagv(x.tijd) : '') + (x.zeker && x.zeker !== 'feit' ? ' (' + x.zeker + ')' : ''), x.tekst,
+  if (x.soort !== 'bericht') h += s(x.kop + (x.auto ? ', ziet de app' : x.tijd && x.soort !== 'koers' ? ', ' + dagv(x.tijd) : '') + (x.zeker && x.zeker !== 'feit' ? ' (' + (x.zeker === 'oordeel' ? 'mijn oordeel' : x.zeker) + ')' : ''), x.tekst,
     x.waarom ? '<details data-f="w' + esc(x.id) + '"' + (openF['w' + x.id] ? ' open' : '') + '><summary>Waarom</summary><p class="wit">' + tk(x.waarom) + '</p></details>' : '');
   if (x.r && x.r.tekst) h += tom(x.r.tekst, onder || wanneer(x.r.tijd));
   if (x.a) h += s('Spaan, ' + wanneer(x.a.tijd).toLowerCase(), x.a.tekst);
@@ -2343,7 +2345,7 @@ function cijferBlad(){
 /* ---------- instellingen en back-up ---------- */
 function menuBlad(){
   const f = state.feeds, v = (function(){ try { return !!localStorage.getItem(VORIGE_KEY); } catch (e) { return false; } })();
-  return ['Instellingen', '<h3>Gelijk zetten</h3><p class="stand"></p><p>Laatst gelezen: ' + (f.opgehaald ? esc(datumKort(Date.parse(f.opgehaald))) : 'nog niet') + '. Status van ' + esc((f.status || {}).stand || 'onbekend') + '.</p>' + knop('sync', '', 'Nu gelijk zetten') +
+  return ['Instellingen', '<h3>Gelijk zetten</h3><p class="stand"></p><p>Laatst gelezen: ' + (f.opgehaald ? esc(datumKort(Date.parse(f.opgehaald))) : 'nog niet') + '. Status van ' + esc(((f.status || {}).stand || 'onbekend').replace(/^(\d{4}-\d\d-\d\d), /, function(x, d){ return (d === dagStr() ? 'vandaag' : dagv(d)) + ' '; })) + '.</p>' + knop('sync', '', 'Nu gelijk zetten') +
     '<h3>Standaardlijsten</h3>' + pr('sjabloon', 'b', 'Voor een nieuwe gitaar', state.template.length + ' fasen') + pr('sjabloon', 's', 'Voor herstellingen', aantalTekst(state.serviceTemplates.length, 'lijst', 'lijsten')) +
     '<h3>Back-up</h3><p>Alles van dit toestel in één bestand, met de foto’s.</p><div class="rijk los">' + knop('export', '', 'Bewaar een back-up') + knop('importeer', '', 'Zet een back-up terug', 'licht') + (v ? knop('vorige', '', 'Zet de vorige stand terug', 'licht') : '') + '</div>' +
     '<h3>Sleutel</h3>' + (PC ? '<p>Dit venster werkt via je laptop. Er is geen sleutel nodig.</p>' : heeftToken() && !sleutelMis ? '<p>Dit toestel heeft een sleutel.</p>' + knop('sleutelweg', '', 'Haal de sleutel weg', 'licht') : sleutelForm()) +
