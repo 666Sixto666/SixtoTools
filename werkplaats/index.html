@@ -2322,7 +2322,7 @@ function bewaarSyncMeta(){ try { localStorage.setItem(SYNC_KEY, JSON.stringify(s
 function meta(naam){ if (!syncMeta[naam]) syncMeta[naam] = { sha: null, sinds: null, vuil: false, fout: null, laatst: null }; return syncMeta[naam]; }
 const syncTimers = {};
 function markeerVuil(naam){
-  const m = meta(naam); m.vuil = true; bewaarSyncMeta();
+  const m = meta(naam); m.vuil = true; m.rev = (m.rev || 0) + 1; bewaarSyncMeta();
   if (!heeftToken() || state.voorbeeld) return;
   clearTimeout(syncTimers[naam]);
   syncTimers[naam] = setTimeout(function(){ syncBestand(naam); }, 3500);
@@ -2428,7 +2428,6 @@ async function syncBestand(naam){
   let veranderd = false;
   try {
     for (let poging = 0; poging < 3; poging++) {
-      const startVuil = m.vuil;
       const res = await gh(B.repo + '/contents/' + B.pad + '?ref=main');
       let sha = null;
       if (res.status === 404) sha = null;
@@ -2444,7 +2443,8 @@ async function syncBestand(naam){
         bewaar(true);
       }
       if (!m.vuil) break;   // niets veranderd hier: niets versturen (ook geen leeg nieuw bestand)
-      /* Iets te versturen. */
+      /* Iets te versturen. Wat Tom aantikt terwijl dit onderweg is, zit er niet in: dat blijft staan voor de volgende keer. */
+      const rev = m.rev, vanaf = iso(nu());
       const body = { message: B.bericht, branch: 'main', content: b64(JSON.stringify(B.payload())) };
       if (sha) body.sha = sha;
       const put = await gh(B.repo + '/contents/' + B.pad, { method: 'PUT', body: JSON.stringify(body) });
@@ -2452,8 +2452,8 @@ async function syncBestand(naam){
       if (!put.ok) { const j = await put.json().catch(function(){ return {}; }); throw new Error(j.message || 'HTTP ' + put.status); }
       const j = await put.json();
       m.sha = j.content && j.content.sha || null;
-      if (m.vuil === startVuil) m.vuil = false;
-      m.sinds = iso(nu());
+      if (m.rev === rev) m.vuil = false;
+      m.sinds = vanaf;
       break;
     }
     m.fout = null; m.laatst = iso(nu());
