@@ -186,6 +186,8 @@ details[data-f] b{display:block}#blad p{margin-bottom:14px}
 }
 #blad .rijk+details,#blad .rijk+h3{margin-top:18px}.vink b em,.vink b i,.vink b .lbl{margin-left:8px}
 .pv~*{color:#1a1a1a}
+/* pijltje bij elke klap: omlaag = kan open, omhoog = kan dicht */
+details.fase>summary::after{content:'';flex:none;width:9px;height:9px;margin:-5px 3px 0 14px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:.75}details.fase[open]>summary::after{transform:rotate(-135deg);margin-top:5px}.fase summary span{margin-left:auto}
 
 </style></head><body>
 <!-- Het vaste logo, De Jaarring (bron: 01_Merk & Strategie/Logo) -->
@@ -1782,7 +1784,9 @@ const alleStappen = function(b){ return b.name !== undefined ? [].concat.apply([
 
 /* ---------- toestand van het scherm ---------- */
 let R = null, plek = 'ov', bezig = null, klokT = null, meldF = null, meldT = null, laagOp = null, bladNu = null, vinger = false, wachtTeken = false;
-const kies = {}, openF = {}, KEN = {};      // KEN: korte sleutels voor lange teksten in knoppen
+/* KEN: korte sleutels voor lange teksten in knoppen */
+const kies = {}, openF = (function(){ try { return JSON.parse(localStorage.getItem('klankbord-klap')) || {}; } catch (e) { return {}; } })(), KEN = {};   // de klappen bij de cijfers (c-…) blijven onthouden
+const klapBewaar = function(){ const o = {}; Object.keys(openF).forEach(function(k){ if (k.indexOf('c-') === 0) o[k] = openF[k]; }); try { localStorage.setItem('klankbord-klap', JSON.stringify(o)); } catch (e) {} };
 /* Een sleutel hangt aan de inhoud, niet aan de plaats: wat op het scherm staat, blijft kloppen als er elders iets bijkomt. */
 let kn = 0; const KENN = {}, ken = function(x){ const t = x.x ? 'v|' + (x.stap ? x.stap.id : '') + '|' + x.x.txt : x.soort === 'nv' ? 'n|' + x.id : 's|' + x.txt, k = KENN[t] || (KENN[t] = 'k' + (++kn)); KEN[k] = x; return k; };
 const knop = function(a, d, t, cls){ return '<button class="' + (cls || 'knop') + '" data-a="' + a + '"' + (d !== '' && d != null ? ' data-d="' + esc(d) + '"' : '') + '>' + t + '</button>'; };
@@ -2126,7 +2130,7 @@ const DOE_A = {
 };
 function bewaarNoot(){ const t = $('#n-tekst'), x = bezig && maakIndex().stappen[bezig.s]; if (t && x && t.value.trim() !== (x.s.note || '')) { x.s.note = t.value.trim(); raak(x.s); bewaar(false, deelVan(x)); } }
 document.addEventListener('click', function(e){ const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (SCHRIJFT[a] && !MAG) return toonToast('Alleen kijken: afvinken en versturen staan nog uit.'); if (SCHRIJFT[a] && laadBlokkade) return toonToast(standTekst()); DOE_A[a](b.dataset.d || ''); });
-document.addEventListener('toggle', function(e){ const f = e.target.dataset && e.target.dataset.f; if (f) openF[f] = e.target.open; }, true);
+document.addEventListener('toggle', function(e){ const f = e.target.dataset && e.target.dataset.f; if (f) { openF[f] = e.target.open; if (f.indexOf('c-') === 0) klapBewaar(); } }, true);
 $('#meld button').onclick = function(){ const f = meldF; verbergToast(); if (f) f(); };
 $('#rij').addEventListener('scroll', function(){ if (breed()) return; const w = this.clientWidth, p = this.scrollLeft / w; if (!rust) [].forEach.call(this.children, function(c, i){ const m = c.querySelector('.beeld img'); if (m) m.style.setProperty('--x', ((p - i) * 34) + '%'); }); const c = this.children[Math.round(p)]; if (c && c.dataset.g !== plek && Math.abs(p - Math.round(p)) < .5) { plek = c.dataset.g; kleur(); } }, { passive: true });
 ['touchstart', 'touchend', 'touchcancel'].forEach(function(n){ document.addEventListener(n, function(){ vinger = n === 'touchstart'; if (!vinger && wachtTeken) { wachtTeken = false; setTimeout(render, 450); } }, { passive: true }); });
@@ -2322,9 +2326,9 @@ const sjBewaard = function(k, stil){ state[k === 'b' ? 'templateGewijzigd' : 'se
 /* ---------- cijfers ---------- */
 function bezoekersH(){
   const b = state.feeds.bezoekers, k = ui.bezDagen === 7 ? 'd7' : 'd30', d = isObj(b) && !b.wacht_op && isObj(b[k]) ? b[k] : null, n = function(x){ return getal(typeof x === 'number' ? x : 0); };
-  if (!d) return '<h3>Bezoekers</h3><p>' + (isObj(b) && b.wacht_op ? 'De teller gaf nog geen antwoord. Spaan probeert het bij de volgende meting opnieuw.' : 'Nog geen cijfers. Spaan zet ze hier na de volgende meting.') + '</p>';
+  if (!d) return '<p>' + (isObj(b) && b.wacht_op ? 'De teller gaf nog geen antwoord. Spaan probeert het bij de volgende meting opnieuw.' : 'Nog geen cijfers. Spaan zet ze hier na de volgende meting.') + '</p>';
   const s = d.sites || {}, e = d.events || {}, br = d.bronnen || {}, R = [['tag', 'Tag'], ['flyer', 'Flyer'], ['affiche', 'Affiche'], ['reel', 'Reel'], ['instagram', 'Instagram'], ['youtube', 'YouTube']].map(function(x){ return [x[1], br[x[0]] || 0]; }).concat([['Andere', d.andere_bronnen || 0]]), mx = Math.max.apply(null, [1].concat(R.map(function(x){ return x[1]; })));
-  return '<h3>Bezoekers</h3><div class="kz">' + [7, 30].map(function(x){ return '<button data-a="bezdagen" data-d="' + x + '" aria-pressed="' + (k === 'd' + x) + '">' + x + ' dagen</button>'; }).join('') + '</div>' + lt([['Alle pagina’s samen', d.bezoeken], ['Forma', s.forma], ['Site in het Nederlands', s.nl], ['Site in het Engels', s.en], ['Ontwerp verstuurd uit Forma', e.versturen], ['Tik op STL kopen', e.stl_kopen]].map(function(r){ return '<li class="cr"><span>' + r[0] + '</span><b>' + n(r[1]) + '</b></li>'; })) +
+  return '<div class="kz">' + [7, 30].map(function(x){ return '<button data-a="bezdagen" data-d="' + x + '" aria-pressed="' + (k === 'd' + x) + '">' + x + ' dagen</button>'; }).join('') + '</div>' + lt([['Alle pagina’s samen', d.bezoeken], ['Forma', s.forma], ['Site in het Nederlands', s.nl], ['Site in het Engels', s.en], ['Ontwerp verstuurd uit Forma', e.versturen], ['Tik op STL kopen', e.stl_kopen]].map(function(r){ return '<li class="cr"><span>' + r[0] + '</span><b>' + n(r[1]) + '</b></li>'; })) +
     '<h3>Waar ze vandaan komen</h3><ul class="balk">' + R.map(function(x){ return '<li><span>' + x[0] + '</span><i style="width:' + Math.round(x[1] / mx * 100) + '%"></i><b>' + n(x[1]) + '</b></li>'; }).join('') + '</ul>' + (b.bijgewerkt ? '<p class="n">Gemeten ' + esc(dagKort(b.bijgewerkt)) + ', zonder cookies.</p>' : '');
 }
 function cijferBlad(){
@@ -2332,9 +2336,9 @@ function cijferBlad(){
   const kan = function(p, k, n){ const v = p[k], g = med(p, k); return v == null ? '' : n + ' ' + getal(v) + (leeftijd(p) < 3 ? ' (nog vers)' : g && v >= g * 1.5 ? ' (boven gewoon)' : g && v <= g * .67 ? ' (onder gewoon)' : ''); };
   const maandag = []; if (r.length) for (let d = dagPlus(r[0].d, 1); d <= dagStr(); d = dagPlus(d, 1)) if (new Date(d + 'T12:00').getDay() === 1) { const x = r.filter(function(y){ return y.d <= d && y.d > dagPlus(d, -4); }).pop(); if (x && maandag.indexOf(x) < 0) maandag.push(x); }
   const kv = function(l, f){ return lt((l || []).map(function(x){ const y = f(x); return '<li><b>' + tk(y[0]) + '</b>' + y.slice(1).filter(Boolean).map(function(z){ return '<span class="wit">' + tk(z) + '</span>'; }).join('') + '</li>'; })); };
-  return ['Shop en cijfers', (K.samenvatting ? '<p>' + tk(K.samenvatting) + '</p>' : '') + (M.length ? '<div class="tegels">' + M.map(function(m){ const x = reeks(r, m[0]), n = x[x.length - 1], o = x.filter(function(y){ return y.d <= dagPlus(n.d, -7); }).pop() || x[0]; return '<button data-a="maat" data-d="' + m[0] + '" aria-pressed="' + (m === maat) + '"><b>' + getal(n.v) + '</b>' + esc(hoofdl(naam(m))) + '<span>' + metTeken(n.v - o.v) + ' sinds ' + kortDM(o.d) + '</span></button>'; }).join('') + '</div>' + htmlGrafiek(r, P, maat) : '<p>Er zijn nog te weinig metingen voor een grafiek.</p>') +
-    (c.length ? '<h3>Wat Spaan ziet</h3>' + lt(c.map(li)) : '') + (draad().some(function(x){ return x.soort === 'koers' && x.open; }) ? pr('vertel', '', 'Spaan heeft een voorstel voor je', 'Je kiest in het gesprek.') : '') +
-    ((K.tests || []).length ? '<h3>Loopt als proef</h3>' + kv(K.tests, function(t){ return [t.naam, [t.sinds && 'Sinds ' + t.sinds, t.tot && 'tot ' + t.tot].filter(Boolean).join(', '), t.meet && 'Meet: ' + t.meet, t.stand]; }) : '') + bezoekersH() + '<h3>Meer</h3>' +
+  return ['Shop en cijfers', (K.samenvatting ? vouw('c-kort', 'Kort gezegd', '', '<p>' + tk(K.samenvatting) + '</p>', true) : '') + vouw('c-verloop', 'Verloop', '', M.length ? '<div class="tegels">' + M.map(function(m){ const x = reeks(r, m[0]), n = x[x.length - 1], o = x.filter(function(y){ return y.d <= dagPlus(n.d, -7); }).pop() || x[0]; return '<button data-a="maat" data-d="' + m[0] + '" aria-pressed="' + (m === maat) + '"><b>' + getal(n.v) + '</b>' + esc(hoofdl(naam(m))) + '<span>' + metTeken(n.v - o.v) + ' sinds ' + kortDM(o.d) + '</span></button>'; }).join('') + '</div>' + htmlGrafiek(r, P, maat) : '<p>Er zijn nog te weinig metingen voor een grafiek.</p>', true) +
+    (c.length ? vouw('c-ziet', 'Wat Spaan ziet', c.length, lt(c.map(li))) : '') + (draad().some(function(x){ return x.soort === 'koers' && x.open; }) ? pr('vertel', '', 'Spaan heeft een voorstel voor je', 'Je kiest in het gesprek.') : '') +
+    ((K.tests || []).length ? vouw('c-proef', 'Loopt als proef', K.tests.length, kv(K.tests, function(t){ return [t.naam, [t.sinds && 'Sinds ' + t.sinds, t.tot && 'tot ' + t.tot].filter(Boolean).join(', '), t.meet && 'Meet: ' + t.meet, t.stand]; })) : '') + vouw('c-bez', 'Bezoekers', '', bezoekersH()) +
     (maandag.length ? vouw('c-ma', 'Elke maandag', maandag.length, '<table><tr><th>Dag</th><th>Klik</th><th>Profiel</th><th>Volg</th><th>Abo</th></tr>' + maandag.reverse().map(function(x){ return '<tr><td>' + kortDM(x.d) + '</td>' + ['linkklikken_30d', 'profielbezoeken_30d', 'insta_volgers', 'yt_abonnees'].map(function(k){ return '<td>' + getal(x[k]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>') : '') +
     (P.length ? vouw('c-po', 'Per post', P.length, '<p class="n">Wat na een post stijgt, is samenloop en geen bewijs.</p>' + kv(P, function(p){ const n = naPost(r, P, p); return [p.t, hoofdl(dagKort(p.d)) + '. ' + ([kan(p, 'ig', 'Instagram'), kan(p, 'yt', 'YouTube')].filter(Boolean).join(', ') || 'Weergaven nog niet gelezen') + '.', r.length && p.d > r[0].d ? n.tekst + (n.samen ? ' ' + n.samen : '') : '']; })) : '') +
     ((K.cijfers || []).length ? vouw('c-ko', 'Wat de cijfers zeggen', K.cijfers.length, kv(K.cijfers, function(x){ return [x.titel, x.cijfer, x.tekst, [x.zekerheid && hoofdl(x.zekerheid), x.gemeten].filter(Boolean).join(', ')]; })) : '') +
