@@ -117,7 +117,7 @@ body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .nootveld{width:100%;min-height:150px;border:0;border-radius:18px;background:#fff;color:#1a1a1a;padding:14px 16px;font:inherit;font-size:17px;margin-top:6px;resize:vertical}
 .rijk{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .licht{border:2px solid #fff;border-radius:99px;padding:0 20px;min-height:48px;font-weight:700}
-.hoe{margin:0 0 6px 42px}
+.hoe{margin:0 0 6px 46px}
 #blad a,#ov a,.meer a,#posts a{color:#fff;text-decoration:underline;text-underline-offset:4px}
 .trap a{background:#fff;color:#1a1a1a!important;border-radius:99px;padding:0 18px;font-weight:700;font-size:16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none!important}
 .prent{height:56vh;background:radial-gradient(90% 70% at 30% 20%,var(--k),var(--d));display:block}.eerst .prent{height:34vh}.eerst.zonder::before{display:none}.eerst.zonder>div{margin-top:-60px}
@@ -129,7 +129,7 @@ body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .wp{display:flex;align-items:center;top:calc(14px + var(--vt))!important;min-height:44px}.naam{min-height:44px}
 #meld{pointer-events:none}#meld button{pointer-events:auto}
 #blad .posts-in a,#blad p a,.lijst a{display:inline-flex;align-items:center;min-height:44px}
-#meld span{min-width:0;flex:1}#meld button{flex:none;white-space:nowrap}
+#meld div{min-width:0;flex:1}#meld span{display:block;font-weight:600;line-height:1.3}#meld small{display:block;font-size:15px;line-height:1.3;margin-top:3px;color:#55504a}#meld small:empty{display:none}#meld button{flex:none;white-space:nowrap}
 .naam{max-width:calc(100% - 150px);text-align:left;line-height:1.15}.bezig .naam{max-width:calc(100% - 44px)}
 details[data-f] b{display:block}#blad p{margin-bottom:14px}
 
@@ -191,6 +191,17 @@ details[data-f] b{display:block}#blad p{margin-bottom:14px}
 .pv~*{color:#1a1a1a}
 /* pijltje bij elke klap: omlaag = kan open, omhoog = kan dicht */
 details.fase>summary::after{content:'';flex:none;width:9px;height:9px;margin:-5px 3px 0 14px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:.75}details.fase[open]>summary::after{transform:rotate(-135deg);margin-top:5px}.fase summary span{margin-left:auto}
+#ov{overflow-anchor:none}.kaartje h4+.pr{border-top:0}
+/* Afgevinkt */
+#ov .uitleg{font-size:16px;color:#d8d3cc;margin:0 0 10px}#ov h4{font-size:18px;font-weight:750;margin:18px 0 6px}
+/* onder Voor jou: de drie vormen */
+.rijtje{display:flex;gap:4px;height:92px;border-radius:14px;overflow:hidden;margin-bottom:12px}.rijtje img,.rijtje i{flex:1 1 0;min-width:0;height:100%;object-fit:cover;object-position:50% 60%;background:var(--k)}
+.deuren{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.deuren button,.kaartje{background:#37312b;border-radius:20px}.deuren button{padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-start}
+.deuren b,.kaartje.gitaren b{display:block;font-size:18px;font-weight:700;line-height:1.2}.deuren span,.kaartje.gitaren span{display:block;font-size:15px;line-height:1.3;color:#d8d3cc;margin-top:4px}
+.rond{margin-top:30px}.rond .lt li{font-size:17px;padding:10px 0}
+.kaartje{display:block;width:100%;padding:4px 16px;margin-top:10px}.kaartje.gitaren{padding:12px 16px 16px;display:block}.kaartje.gitaren .rijtje{margin:0 -4px 12px}.kaartje>.pr:first-child,.kaartje>.lt:first-child li:first-child,.kaartje h4+.lt li:first-child{border-top:0}#ov .kaartje h4{margin:14px 0 0}.kaartje .pr:first-child>button>img{width:84px;height:104px}
+.rond>.pr:last-child{border-top:0;margin-top:14px}
 
 </style></head><body>
 <!-- Het vaste logo, De Jaarring (bron: 01_Merk & Strategie/Logo) -->
@@ -200,7 +211,7 @@ details.fase>summary::after{content:'';flex:none;width:9px;height:9px;margin:-5p
 <section id="leven" class="vlak laag" aria-label="Levensloop"><button id="dicht" data-a="dicht">Terug</button><div id="film"></div><div id="schuif" aria-hidden="true"></div></section>
 <section id="posts" class="vlak laag" aria-label="Posts"><button id="pdicht" data-a="dicht">Terug</button><div id="pbalk"></div><div id="plijst"></div></section>
 <section id="blad" class="vlak laag" aria-label="Meer"></section>
-<div id="meld" role="status"><span></span><button>Terug</button></div>
+<div id="meld" role="status"><div><span></span><small></small></div><button>Ongedaan</button></div>
 <input id="photo-input" type="file" accept="image/*" capture="environment" hidden><input id="photo-pick" type="file" accept="image/*" multiple hidden><input id="import-input" type="file" accept="application/json,.json" hidden>
 <script>
 /* Valt de app om, dan zegt ze het zelf in plaats van een leeg scherm te tonen. De oude app blijft dan bereikbaar. */
@@ -1551,7 +1562,7 @@ async function syncBestand(naam){
 /* ----- Vinkjes op wat Spaan schrijft (status, Niet vergeten, posts). Ze staan in een rij tot ze echt verstuurd zijn, ook zonder internet. ----- */
 const RIJ = {
   done: { pad: 'sixto-private/contents/requests/done.json', leeg: { done: [] }, bericht: 'Tom vinkt af', feed: function(f){ return f; },
-    doe: function(d, o){ const had = (d.done || []).find(function(x){ return x.text === o.id; }); d.done = (d.done || []).filter(function(x){ return x.text !== o.id; }); if (o.aan) d.done.push(had || { text: o.id, at: o.at }); } },
+    doe: function(d, o){ const had = (d.done || []).find(function(x){ return x.text === o.id; }); d.done = (d.done || []).filter(function(x){ return x.text !== o.id; }); if (o.aan) d.done.push(had || (o.antwoord ? { text: o.id, at: o.at, antwoord: o.antwoord } : { text: o.id, at: o.at })); } },
   nv: { pad: 'sixto-private/contents/niet-vergeten.json', leeg: { items: [] }, bericht: 'Tom vinkt af', feed: function(f){ return { items: f.nv }; },
     doe: function(d, o){ const x = (d.items || []).find(function(y){ return y.id === o.id; }); if (o.item) { if (!x) (d.items = d.items || []).push(o.item); } else if (o.weg) d.items = (d.items || []).filter(function(y){ return y.id !== o.id; }); else if (x) x.gedaan = o.aan ? x.gedaan || o.at.slice(0, 10) : null; } },
   post: { pad: 'SixtoTools/contents/data/posts-queue.json', leeg: { posts: [] }, bericht: 'Tom vinkt een post af', feed: function(f){ return f.posts; },
@@ -1574,6 +1585,7 @@ function zetInRij(o){
   o.at = o.at || iso(nu()); o.n = uid();
   if (o.s !== 'vraag') state.rij = state.rij.filter(function(x){ return !(x.s === o.s && x.id === o.id && x.k === o.k); });
   state.rij.push(o); if (RIJ[o.s].feed) RIJ[o.s].doe(RIJ[o.s].feed(state.feeds), o);
+  if (o.s === 'done' || o.s === 'nv') werkAfLog();
   bewaar(true); render(); stuurRij();
 }
 let rijBezig = false;
@@ -1633,7 +1645,7 @@ async function haalFeeds(){
   } catch (e) { f.fout = e instanceof TypeError ? 'geen internet' : e.message; }
   if (snelGezien >= sinds) delete straks.kaartjes;      // het gesprek las intussen iets verser
   /* In één keer: anders lijkt een vers bericht of een keuze heel even weg. */
-  Object.assign(f, straks); pasRijToe(sinds); feedBezig = false; bewaar(true); pasKaartjesToe();
+  Object.assign(f, straks); pasRijToe(sinds); feedBezig = false; werkAfLog(); bewaar(true); pasKaartjesToe();
   const na = JSON.stringify([Object.assign({}, f, { opgehaald: 0 }), fb.afspraken, fb.lessen, state.rij]);
   if (na !== haalFeeds.vorig || voor === null) { haalFeeds.vorig = na; render(); } else updateBewaard();
 }
@@ -1643,7 +1655,7 @@ function laadState(){
   try { state = ruw ? normaliseer(JSON.parse(ruw)) : leegState(); }
   catch (e) { try { state = normaliseer(JSON.parse(localStorage.getItem(BACKUP_KEY))); } catch (e2) { laadBlokkade = { ruw: ruw }; state = leegState(); } }
   state = normaliseer(state);
-  if (!Array.isArray(state.rij)) state.rij = []; ['eigenVink', 'weerOpen', 'nietNu'].forEach(function(k){ if (!state[k] || typeof state[k] !== 'object') state[k] = {}; });
+  if (!Array.isArray(state.rij)) state.rij = []; ['eigenVink', 'weerOpen', 'nietNu', 'afLog'].forEach(function(k){ if (!state[k] || typeof state[k] !== 'object') state[k] = {}; });
   const f = state.feeds, ding = function(k, leeg){ if (!isObj(f[k])) f[k] = leeg; }; ding('reacties', {}); ding('antwoorden', {}); ding('koersKeuzes', {}); ding('leerzin', {}); ding('kaartKeuzes', {}); if (!isObj(f.kaartKeuzes.keuzes)) f.kaartKeuzes.keuzes = {}; if (!isObj(f.koersKeuzes.besluiten)) f.koersKeuzes.besluiten = {}; if (!isObj(f.leerzin.zinnen)) f.leerzin.zinnen = {};
   if (!Array.isArray(f.notities) || typeof f.notities[0] === 'string') f.notities = []; fb.reacties = f.reacties;
   fb.afspraken = state.feeds.afspraken || []; fb.lessen = state.feeds.lessen || [];
@@ -1746,8 +1758,9 @@ function vragenVan(b){
   return voorJou().lijst.filter(function(x){ return x.soort === 'spaan' && !x.af && /afvinken\?/.test(x.body) && x.body.toLowerCase().indexOf(naam) >= 0; }).map(function(x){
     const m = /["“”‘']([^"“”’']{3,60})["“”’']/.exec(x.body), z = m ? m[1].toLowerCase() : null;
     const s = z && [].concat.apply([], b.checklist.map(function(p){ return p.steps; })).find(function(q){ return !q.checked && q.text.toLowerCase().indexOf(z) === 0; });
-    return { x: x, stap: s || null };
-  });
+    const af = !s && z && alleStappen(b).some(function(q){ return q.checked && q.text.toLowerCase().indexOf(z) === 0; });      // zelf al afgevinkt: de vraag is beantwoord
+    return af ? null : { x: x, stap: s || null };
+  }).filter(Boolean);
 }
 /* Welke gitaar hoort bij deze regel van Spaan? */
 function buildBij(x){ const t = (x.kop + ' ' + x.body).toLowerCase(); return state.builds.find(function(b){ const n = kortNaam(b).toLowerCase(); return n.length > 2 && t.indexOf(n) >= 0; }); }
@@ -1792,7 +1805,7 @@ function voorFoto(b){ const l = (b && b.photos || []).filter(function(p){ return
 const alleStappen = function(b){ return b.name !== undefined ? [].concat.apply([], b.checklist.map(function(p){ return p.steps; })) : b.checklist; };
 
 /* ---------- toestand van het scherm ---------- */
-let R = null, plek = 'ov', bezig = null, klokT = null, meldF = null, meldT = null, laagOp = null, bladNu = null, vinger = false, wachtTeken = false;
+let R = null, plek = 'ov', bezig = null, klokT = null, meldF = null, meldTerug = true, meldT = null, laagOp = null, bladNu = null, vinger = false, wachtTeken = false;
 /* KEN: korte sleutels voor lange teksten in knoppen */
 const kies = {}, openF = (function(){ try { return JSON.parse(localStorage.getItem('klankbord-klap')) || {}; } catch (e) { return {}; } })(), KEN = {};   // de klappen bij de cijfers (c-…) blijven onthouden
 const klapBewaar = function(){ const o = {}; Object.keys(openF).forEach(function(k){ if (k.indexOf('c-') === 0) o[k] = openF[k]; }); try { localStorage.setItem('klankbord-klap', JSON.stringify(o)); } catch (e) {} };
@@ -1802,12 +1815,18 @@ const knop = function(a, d, t, cls){ return '<button class="' + (cls || 'knop') 
 
 /* De oude app gebruikt deze namen; hier wijzen ze naar het nieuwe scherm. */
 function toonToast(t, o){
-  o = o || {}; const f = o.f || (o.actie === 'undo' ? ongedaan : o.actie === 'foto-na' ? function(){ const x = maakIndex().stappen[o.id]; if (x) kiesFoto(x.o.id, o.id, true); }
+  o = o || {}; const f = o.f || (o.actie === 'undo' ? stapTerug : o.actie === 'foto-na' ? function(){ const x = maakIndex().stappen[o.id]; if (x) kiesFoto(x.o.id, o.id, true); }
     : o.actie === 'later-terug' ? function(){ const z = state.instellingen; String(ui.laatstLater).split(';').forEach(function(x){ delete z.uitgesteld[x]; if (z.later[x]) z.later[x]--; }); bewaar(true); render(); } : null);
-  meldF = f; $('#meld span').textContent = t; const b = $('#meld button'); b.hidden = !f; b.textContent = o.label || 'Terug';
+  meldF = f; meldTerug = o.actie !== 'foto-na'; $('#meld span').textContent = t; $('#meld small').textContent = o.sub || ui.sub || ''; ui.sub = ''; const b = $('#meld button'); b.hidden = !f; b.textContent = o.label || 'Ongedaan';
   $('#meld').classList.add('op'); clearTimeout(meldT); meldT = setTimeout(verbergToast, o.duur || 6000);
 }
-function verbergToast(){ $('#meld').classList.remove('op'); }
+/* Een stap terug zoals ze was: ook haar gemeten minuten, en of het vinkje van dit toestel kwam. */
+function stapTerug(){
+  const a = ui.laatstActie, x = a && a.id && maakIndex().stappen[a.id];
+  if (x) { if (a.vorig.checked && a.min) x.s.min = a.min; if (a.eigen) state.eigenVink[a.id] = a.eigen; else delete state.eigenVink[a.id]; houd('st|' + a.id); }
+  ongedaan();
+}
+function verbergToast(){ $('#meld').classList.remove('op'); if (Object.keys(vers).length) { vers = {}; render(); } }
 function sluitSheet(){} function renderSheet(){} function renderWerkbank(){} function updateWakeIndicatie(){}
 function standTekst(){
   if (laadBlokkade) return 'De bewaarde gegevens zijn onleesbaar. Er wordt niets overschreven.';
@@ -1823,7 +1842,27 @@ function standTekst(){
 function updateBewaard(){ const t = standTekst(); $$('.stand').forEach(function(e){ e.textContent = t; }); }
 
 /* ---------- tekenen ---------- */
-const zet = function(el, html){ if (el._h !== html) { el._h = html; el.innerHTML = html; return true; } return false; };
+/* Op het overzicht, de gitaarbladen en Posts wordt enkel vervangen wat verandert: de foto en de rest blijven staan (geen flits, geen sprong). */
+const ruwVan = function(n){ return n.outerHTML === undefined ? n.data : n.outerHTML; }, isIn = function(n){ return n && n.className === 'posts-in'; };
+function merkRuw(x, r){ x._r = r || ruwVan(x); if (isIn(x)) [].forEach.call(x.childNodes, function(y){ merkRuw(y); }); }
+function wissel(el, bron){
+  const N = [].slice.call(bron.childNodes), O = [].slice.call(el.childNodes); let na = null;
+  if (isIn(O[O.length - 1]) && isIn(N[N.length - 1])) { na = O.pop(); const x = N.pop(), w = ruwVan(x); if (na._r !== w) { na._r = w; wissel(na, x); } }
+  const o = O.map(function(x){ return x._r; }), n = N.map(ruwVan); let a = 0, z = 0;
+  while (a < n.length && a < o.length && n[a] === o[a]) a++;
+  while (z < n.length - a && z < o.length - a && n[n.length - 1 - z] === o[o.length - 1 - z]) z++;
+  if (z) na = O[O.length - z];
+  const mO = O.slice(a, O.length - z), mN = N.slice(a, N.length - z);
+  if (mO.length === mN.length && mO.some(isIn)) return mO.forEach(function(x, i){ const y = mN[i], w = n[a + i]; if (x._r === w) return; if (isIn(x) && isIn(y)) { x._r = w; wissel(x, y); } else { merkRuw(y, w); x.replaceWith(y); } });
+  O.slice(a, O.length - z).forEach(function(x){ x.remove(); }); N.slice(a, N.length - z).forEach(function(x, i){ merkRuw(x, n[a + i]); el.insertBefore(x, na); });
+}
+/* Wat nu in beeld staat, met zijn plaats: verdwijnt er erboven een regel, dan blijft dit staan. Een iPhone doet dat niet vanzelf. */
+const inBeeld = function(el){ const uit = []; [].forEach.call(el.children, function(c){ (isIn(c) ? [].slice.call(c.children) : [c]).forEach(function(x){ const r = x.getBoundingClientRect(); if (r.height && r.bottom > 0 && r.top < innerHeight) uit.push([x, r.top]); }); }); return uit; };
+const zet = function(el, html){
+  if (el._h === html) return false;
+  if (el.id === 'blad') el.innerHTML = html; else { const t = document.createElement('template'); t.innerHTML = html; if (el._h == null) el.textContent = ''; const vast = el.id === 'ov' && el.scrollTop > 0 ? inBeeld(el) : []; wissel(el, t.content); const p = vast.find(function(v){ return v[0].isConnected; }); if (p) el.scrollTop += Math.round(p[0].getBoundingClientRect().top - p[1]); }
+  el._h = html; return true;
+};
 function render(){
   if (!state) return;
   if (vinger) { wachtTeken = true; return; }
@@ -1840,6 +1879,7 @@ function render(){
   R.rij.forEach(function(g, i){ const a = document.getElementById('g-' + g.id), k = kleurG(g); a.setAttribute('style', stijl(k)); a.setAttribute('aria-label', naamG(g)); a.classList.toggle('bezig', !!bezig && bezig.g === g.id); zet(a, htmlBlad(g, i)); });
   if (laagOp === 'posts') zet($('#plijst'), htmlPosts());
   if (laagOp === 'blad') toonBlad();
+  if (laagOp === 'leven' && levenNu) leven(levenNu, false, true);
   const n = telNieuw(); $('#naarV').innerHTML = 'Vertel aan Spaan…' + (n ? '<b aria-label="' + n + ' nieuw">' + n + '</b>' : '');
   kleur(); updateBewaard(); klok();
 }
@@ -1855,13 +1895,57 @@ function redenG(g){ if (g.k === 'w') return reden(g, R); const l = hoofdVan(g); 
 function redenL(g, l){ return l === g.hoofd ? reden(g, R) : reden({ k: g.k, o: g.o, hoofd: l, blok: l.blok }, R); }
 function kleur(){ const g = R && R.rij.find(function(x){ return x.id === plek; }), k = g ? kleurG(g) : NEUTRAAL; document.body.style.setProperty('--k', k[0]); document.body.style.setProperty('--d', k[1]); }
 function beeldHtml(g){ const p = g.k === 'b' && voorFoto(g.o), u = p && foto(p); return u ? '<img src="' + u + '" alt="' + esc(naamG(g)) + '">' : ''; }
+/* ---------- afvinken: één gedrag voor alles ----------
+   1. De regel blijft met haar vinkje op haar plaats zolang de melding er staat (vers). 2. Daarna staat ze bij Afgevinkt, zeven dagen lang. 3. Een tik daar zet ze terug. */
+let vers = {}, stond = { eerst: [], meer: [] }, afStond = [];
+const sleutelX = function(x){ return x.soort === 'nv' ? 'n|' + x.id : 's|' + x.txt; }, nogTeZien = function(x){ return !x.af || !!vers[sleutelX(x)]; };
+function houd(k, rij){ let i = stond.eerst.indexOf(k), meer = false; if (i < 0) { i = stond.meer.indexOf(k); meer = i >= 0; } const a = afStond.findIndex(function(x){ return x.k === k; }); vers[k] = { i: i, meer: meer, af: a >= 0 ? { i: a, x: afStond[a] } : null }; }
+/* Wat Spaan of Niet vergeten vroeg en af is. De app onthoudt het zelf, want Spaan haalt het bij zijn ronde uit de status. */
+function werkAfLog(){
+  const L = state.afLog, f = state.feeds, D = spaanDelen(), er = {}, nog = {}; if (!D.length) return;
+  D.forEach(function(d){ regelsVan(d).forEach(function(x){ nog[x.txt] = x; }); });
+  const wb = {}, film = {}; werkplaatsTaken().forEach(function(x){ wb[x.txt] = 1; }); filmRegels().forEach(function(x){ film[x.txt] = 1; });
+  (f.done || []).forEach(function(d){ const k = 's|' + d.text; if (d.antwoord || /afvinken\?/.test(d.text)) { delete L[k]; er[k] = 1; return; }
+    if (!nog[d.text] && !L[k]) return;      // al verwerkt voor deze app het zag
+    er[k] = 1; if (!L[k]) L[k] = { txt: d.text, soort: film[d.text] ? 'film' : wb[d.text] ? 'werkplaats' : 'jou' }; L[k].at = d.at || L[k].at || iso(nu()); L[k].weg = !nog[d.text]; });
+  (f.nv || []).forEach(function(x){ const k = 'n|' + x.id; if (!x.gedaan) { if (L[k] && L[k].datum === x.datum) delete L[k]; return; }
+    er[k] = 1; if (!L[k] || L[k].datum !== x.datum) L[k] = { id: x.id, datum: x.datum, tekst: x.tekst, soort: 'nv', at: x.gedaan === dagStr() ? iso(nu()) : x.gedaan + 'T12:00:00' }; L[k].weg = false; });
+  Object.keys(L).forEach(function(k){ const x = L[k]; if (!er[k]) { if (x.txt && nog[x.txt]) delete L[k]; else x.weg = true; } if (L[k] && !(nu() - Date.parse(x.at) < 7 * 24 * UUR)) delete L[k]; });
+}
+function afLijst(){
+  const t0 = nu() - 7 * 24 * UUR, uit = [], st = function(s, sub){ const ms = s.checked && vinkMoment(s); if (ms >= t0) uit.push({ k: 'st|' + s.id, ms: ms, a: 'stap', d: s.id, kop: s.text, sub: sub }); };
+  state.builds.forEach(function(b){ alleStappen(b).forEach(function(s){ st(s, kortNaam(b)); }); });
+  state.jobs.forEach(function(j){ j.checklist.forEach(function(s){ st(s, wieVan(j)); }); });
+  state.mallen.forEach(function(q){ if (q.stand === 'te_printen' || !(q.geprintDatum || q.geprintOp)) return; const b = getBuild(q.buildId), ms = q.geprintOp ? Date.parse(q.geprintOp) : new Date(q.geprintDatum + 'T12:00').getTime(); if (ms >= t0) uit.push({ k: 'st|' + q.id, ms: ms, a: 'mal', d: q.id, kop: q.naam, sub: 'Print' + (b ? ' voor ' + kortNaam(b) : '') }); });
+  Object.keys(state.afLog).forEach(function(k){
+    const x = state.afLog[k], nv = x.soort === 'nv', r = nv ? { kop: '', body: x.tekst } : regelsVan({ regels: ['- ' + x.txt] })[0] || { kop: '', body: x.txt }, kop = r.kop ? r.kop + ': ' + r.body : r.body;
+    uit.push({ k: k, ms: Date.parse(x.at), weg: x.weg, a: nv ? 'nv' : 'spaan', d: x.weg ? '' : ken(nv ? { soort: 'nv', id: x.id } : { soort: 'spaan', txt: x.txt }), kop: hoofdl(kop), sub: x.weg ? 'Spaan haalde het van je lijst.' : nv ? 'Niet vergeten' : x.soort === 'film' ? 'Gefilmd. Spaan zoekt het beeld.' : 'Spaan ziet het bij zijn volgende ronde.' });
+  });
+  state.feeds.posts.posts.forEach(function(p){ const ps = isAf(p) && postStempels(p).pop(); if (ps && Date.parse(ps) >= t0) uit.push({ k: 'p|' + p.id, ms: Date.parse(ps), a: 'postaf', d: p.id, kop: korteTitel(p.title), sub: 'Geplaatst', door: 1 }); });
+  uit.sort(function(a, b){ return b.ms - a.ms; });
+  const L = uit.filter(function(x){ return !(vers[x.k] && vers[x.k].i >= 0); });      // staat nog even op haar gewone plaats
+  Object.keys(vers).map(function(k){ return vers[k].af; }).filter(function(v){ return v && !L.some(function(y){ return y.k === v.x.k; }); }).sort(function(a, b){ return a.i - b.i; }).forEach(function(v){ L.splice(v.i, 0, Object.assign({}, v.x, { open: true })); });
+  afStond = L; return L;
+}
+function afHtml(){
+  const L = afLijst(), v = dagStr(), nuL = L.filter(function(x){ return dagStr(new Date(x.ms)) === v; }), eer = L.filter(function(x){ return nuL.indexOf(x) < 0; });
+  const rij = function(x){ return x.weg ? pr('vertel', '"' + kaal(x.kop) + '" is toch nog niet klaar: ', x.kop, x.sub + ' Toch niet klaar? Vertel het.') : x.door ? pr(x.a, x.d, x.kop, x.sub) :
+    '<button class="vink" data-a="' + x.a + '" data-d="' + esc(x.d) + '" aria-pressed="' + !x.open + '"><div class="t">' + tk(x.kop) + '<span>' + tk(x.sub) + '</span></div></button>'; };
+  return '<details class="fase" data-f="af"' + (openF.af ? ' open' : '') + '><summary>Afgevinkt<span>' + (nuL.length ? nuL.length + ' vandaag' : eer.length ? 'deze week ' + eer.length : 'nog niets') + '</span></summary>' +
+    (L.length ? '<p class="uitleg">Wat je de laatste zeven dagen afvinkte. Tik op een vakje om het terug te zetten.</p>' : '<p class="uitleg">Wat je afvinkt, vind je hier zeven dagen terug.</p>') + nuL.map(rij).join('') + (eer.length ? (nuL.length ? '<h4>Eerder</h4>' : '') + eer.map(rij).join('') : '') + '</details>';
+}
+/* Waar iets naartoe gaat, in één zin onder de melding. */
+function waarStap(x, af){
+  if (x.s.mal) return af ? 'Staat bij Prints onder Klaar, en bij Afgevinkt.' : 'Staat weer bij Te printen.';
+  const w = x.k === 'b' ? 'bij ' + kortNaam(x.o) : 'bij deze klus'; return af ? 'Staat af ' + w + ', en bij Afgevinkt.' : 'Je vindt ze weer ' + w + '.';
+}
 function vraagBlok(g){
   if (g.k !== 'b') return '';
   let h = '';
   alleStappen(g.o).filter(function(s){ return state.weerOpen[s.id] && !s.checked; }).forEach(function(s){
     h += '<h3>Even vragen</h3><p>Je vinkte "' + tk(s.text) + '" hier af, maar elders staat ze weer open. Is ze af?</p>' + knop('weeraf', s.id, 'Ja, ze is af') + knop('weeropen', s.id, 'Nee, nog open', 'stil'); });
   vragenVan(g.o).forEach(function(v){
-    h += '<h3>Even vragen</h3><p>' + tk(punt((v.x.kop ? v.x.kop + ': ' : '') + v.x.body)) + '</p>' + (v.stap ? knop('ja', ken(v), 'Ja, afvinken') : knop('stappen', g.id, 'Kies de stap')) + knop('spaan', ken(v.x), v.stap ? 'Nog niet' : 'Beantwoord', 'stil'); });
+    h += '<h3>Even vragen</h3><p>' + tk(punt((v.x.kop ? v.x.kop + ': ' : '') + v.x.body)) + '</p>' + (v.stap ? knop('ja', ken(v), 'Ja, afvinken') : knop('stappen', g.id, 'Kies de stap')) + (v.stap ? knop('nogniet', ken(v.x), 'Nog niet', 'stil') : knop('spaan', ken(v.x), 'Beantwoord', 'stil')); });
   const l = hoofdVan(g), n = state.instellingen.later[l.s.id] || 0;
   if (n >= 3) h += '<h3>Even vragen</h3><p>Je legde "' + tk(doeKort(l.s.text)) + '" al ' + n + ' keer opzij. Klopt deze stap nog?</p>' + knop('klopt', l.s.id, 'Ja, komt nog') + knop('vertel', kort(g.o) + ', stap "' + kaal(l.s.text) + '" klopt niet meer: ', 'Nee, vertel', 'stil');
   return h;
@@ -1886,11 +1970,11 @@ function meerG(g, l){
   if (l.info.rust) w.push('Daarna ' + duurTekst(l.info.rust * 60) + ' laten rusten.');
   if (l.mal && nodigTekst(o, l.mal)) w.push('Nodig voor: ' + nodigTekst(o, l.mal));
   if (les) w.push('Vorige keer: ' + les.zin);
-  const film = b ? filmVoor(o, s) : [], beeld = film.length ? [] : ((state.feeds.beeld || {})[s.id] || {}).nog || [];
+  const film = b ? filmVoor(o, s).concat(filmRegels().filter(function(f){ return f.af && vers[sleutelX(f)] && kort(o).toLowerCase().indexOf(f.bouw) >= 0; })) : [], beeld = film.length ? [] : ((state.feeds.beeld || {})[s.id] || {}).nog || [];
   const na = alle.filter(function(x){ return !x.checked && x !== s; }).filter(function(x){ return alle.indexOf(x) > alle.findIndex(function(y){ return y.id === s.id; }); }).slice(0, 4);
   const maten = b ? SPEC.filter(function(k){ return o.specs[k[0]] && String(o.specs[k[0]]).length < 12; }) : [];
   const mee = l.blok ? [] : combineer(l, null, R.plan).filter(function(x){ return !x.blok; });      // zelfde gereedschap, andere gitaar
-  const ook = g.lijnen.filter(function(x){ return x !== l; }), van = b ? voorJou().lijst.filter(function(x){ return !x.af && !/afvinken\?/.test(x.body) && buildBij(x) === o; }) : [];
+  const ook = g.lijnen.filter(function(x){ return x !== l; }), van = b ? voorJou().lijst.filter(function(x){ return nogTeZien(x) && !/afvinken\?/.test(x.body) && buildBij(x) === o; }) : [];
   return vraagBlok(g) + (w.length ? '<h3>Goed om te weten</h3>' + w.map(p_).join('') : '') +
     (film.length || beeld.length ? '<h3>Film dit mee</h3>' + film.map(vinkRegel).join('') + beeld.map(p_).join('') : '') +
     (ook.length ? '<h3>Kan ook bij ' + esc(kort(o)) + '</h3>' + ook.map(function(x){ return '<div class="pr"><button data-a="kies" data-d="' + g.id + '|' + x.s.id + '"><div>' + tk(hoofdl(doeKort(x.s.text))) + '<span>' + tk(x.blok ? reden({ k: g.k, o: o, hoofd: x, blok: x.blok }, R) : x.vroeger ? 'Bleef open in een eerdere fase. ' + duurZin(x) : duurZin(x)) + '</span></div><i aria-hidden="true">›</i></button></div>'; }).join('') : '') +
@@ -1902,15 +1986,15 @@ function meerG(g, l){
     (b ? knop('leven', g.id, 'Haar levensloop') : '') + knop('stappen', g.id, 'Alle stappen') + (l.blok ? '' : knop('later', g.id, 'Later', 'stil'));
 }
 function meerW(g){
-  const x = g.taken[0], mat = state.materiaal.filter(function(m){ return m && !m.gedaan; }), los = losseMallen();
-  return '<h3>Goed om te weten</h3>' + p_(x.body) + (g.taken.length > 1 ? '<h3>Ook in de werkplaats</h3>' + g.taken.slice(1).map(vinkRegel).join('') : '') +
+  const x = g.taken[0], ook = werkplaatsTaken().filter(function(y){ return y.txt !== x.txt && nogTeZien(y); }), mat = state.materiaal.filter(function(m){ return m && !m.gedaan; }), los = losseMallen();
+  return '<h3>Goed om te weten</h3>' + p_(x.body) + (ook.length ? '<h3>Ook in de werkplaats</h3>' + ook.map(vinkRegel).join('') : '') +
     (los.length ? '<h3>Te printen</h3>' + los.map(function(m){ return p_(m.naam); }).join('') : '') + (mat.length ? '<h3>Materiaal</h3><p>' + aantalTekst(mat.length, 'ding', 'dingen') + ' op je lijst.</p>' : '') +
     '<p class="bron">Bron: de status van ' + esc((state.feeds.status || {}).stand || 'Spaan') + '.</p>' + knop('blad', 'voorraad', 'Prints, mallen en materiaal') + (g.blok ? '' : knop('later', g.id, 'Later', 'stil'));
 }
 const losseMallen = function(){ return state.mallen.filter(function(m){ return m.stand === 'te_printen' && !getBuild(m.buildId); }); };
 /* Eén regel met vakje, voor alles wat Spaan of Niet vergeten vraagt. */
 function vinkRegel(x){
-  const nv = x.soort === 'nv', kop = nv ? x.kopKort : x.kop || (x.bouw ? hoofdl(x.bouw) : ''), sub = x.duur || '';
+  const nv = x.soort === 'nv', kop = nv ? x.kopKort : x.kop || (x.bouw ? hoofdl(x.bouw) : ''), sub = (x.duur || '').replace(/ /g, '\u00a0');
   return '<button class="vink" data-a="' + (nv ? 'nv' : 'spaan') + '" data-d="' + ken(x) + '" aria-pressed="' + !!x.af + '"><div class="t">' + tk(kop || hoofdl(x.body)) + (kop ? '<span>' + tk(hoofdl(punt(x.body))) + (sub ? ' ' + esc(sub) + '.' : '') + '</span>' : sub ? '<span>' + esc(sub) + '</span>' : '') +
     (nv && !x.af ? '<em>' + esc(/te laat/.test(x.wanneer) ? 'Mag nu' : x.wanneer) + '</em>' : '') + '</div></button>' + (nv && x.uitleg && !x.af ? '<details class="hoe"><summary>Hoe</summary><p class="wit">' + tk(x.uitleg) + '</p></details>' : '');
 }
@@ -1951,34 +2035,47 @@ function htmlOv(){
     stroken = rij.filter(function(x){ return x !== g; });
   } else { h = heldHtml(null, tijd, '', rij.length ? 'Alles rust even' : 'Niets op de bank', rij.length ? 'Wat droogt of opzij ligt, zie je hieronder.' : 'Er staat geen open stap.', ''); stroken = rij; }
   const KL = klantLijst().filter(function(k){ return !k.af; }), kr = regelsVan(vindDeel(delen, /^Klanten/)), gezegd = KL.map(function(k){ return statusKlant(k.naam)[0]; }), losK = kr.filter(function(r){ return !gezegd.some(function(s){ return s && s.txt === r.txt; }) && !klantLijst().some(function(k){ return k.af && kopPast(r, k.naam) && statusKlant(k.naam).length; }); }), nK = KL.length + losK.length;
-  const klantenH = nK ? '<h3>Klanten</h3>' + KL.map(function(k, i){ return pr('klant', k.id, k.naam, gezegd[i] ? hoofdl(punt(gezegd[i].body)) : k.wacht ? 'Wacht op ' + punt(k.wacht) : ''); }).join('') + (losK.length ? lt(losK.map(li)) : '') : '';
+  const klantRij = KL.map(function(k, i){ return pr('klant', k.id, k.naam, gezegd[i] ? hoofdl(punt(gezegd[i].body)) : k.wacht ? 'Wacht op ' + punt(k.wacht) : ''); }).join('') + (losK.length ? lt(losK.map(li)) : '');
   const D = draad().filter(function(x){ return x.open || x.nieuw; }), spaanH = D.length ? pr('vertel', '', D[0].nieuw ? 'Spaan antwoordde' : D.length > 1 ? 'Spaan heeft ' + D.length + ' dingen voor je' : 'Spaan zegt iets', punt(String(D[0].nieuw ? D[0].a.tekst : D[0].tekst).slice(0, 110).replace(/\s+\S*$/, function(m){ return String(D[0].nieuw ? D[0].a.tekst : D[0].tekst).length > 110 ? '…' : m; }))) : '';
   /* Een kaartje toont zijn eigen vraag. Geen getal, geen verwijt: enkel het eerste, de rest zie je als je tikt. */
   const kaartH = openKaarten()[0] ? pr('vertel', '', kaartTitel(openKaarten()[0]), 'Spaan vraagt je keuze.') : '';
   /* Voor jou: hoogstens vijf, de rest achter één tik. Werkplaatstaken staan op hun eigen blad. */
-  const jou = V.lijst.filter(function(x){ return !(x.soort === 'spaan' && wb[x.txt]) && !(x.soort === 'spaan' && /afvinken\?/.test(x.body) && buildBij(x)); }).sort(function(a, b){ return a.af - b.af; });
-  const eerst = jou.slice(0, 5), meer = jou.slice(5).concat(V.later);
+  const jou = V.lijst.filter(function(x){ return !(x.soort === 'spaan' && wb[x.txt]) && !(x.soort === 'spaan' && /afvinken\?/.test(x.body) && buildBij(x)); });
+  /* Wat af is, gaat naar Afgevinkt en nooit naar Later. */
+  const open = jou.filter(function(x){ return !x.af; }), V5 = [], VM = [], af = {}; jou.forEach(function(x){ if (x.af) af[sleutelX(x)] = x; });
+  Object.keys(vers).forEach(function(k){ const v = vers[k]; if (af[k] && v.i >= 0) (v.meer ? VM : V5).push([v.i, af[k]]); });
+  const steek = function(L, S){ L = L.slice(); S.sort(function(a, b){ return a[0] - b[0]; }).forEach(function(p){ L.splice(p[0], 0, p[1]); }); return L; };
+  const n5 = Math.max(0, 5 - V5.length), eerst = steek(open.slice(0, n5), V5), meer = steek(open.slice(n5).concat(V.later), VM);
+  stond = { eerst: eerst.map(sleutelX), meer: meer.map(sleutelX) };
   const jouH = '<h3>Voor jou</h3>' + spaanH + kaartH + (eerst.length ? eerst.map(vinkRegel).join('') : spaanH || kaartH ? '' : '<p>Niets. Alles staat op de bank.</p>') +
-    (meer.length ? '<details class="fase" data-f="meer"' + (openF.meer ? ' open' : '') + '><summary>Later<span>' + meer.length + '</span></summary>' + meer.map(vinkRegel).join('') + '</details>' : '');
+    (meer.length ? '<details class="fase" data-f="meer"' + (openF.meer ? ' open' : '') + '><summary>Later<span>' + meer.length + '</span></summary>' + meer.map(vinkRegel).join('') + '</details>' : '') + afHtml();
   let morgen = '';
   if (avond) { const w = volgendWerkmoment(), M = rangschik(w), x = M.rij.find(function(q){ return !q.blok; }), oudR = R; R = M; if (x) morgen = '<h3 class="tussen">' + eerstLabel() + '</h3>' + strook(x); R = oudR; }
-  const P = postRijen(), eersteP = P.klaar[0], druk = R.nat || rij.some(function(x){ return x.blok === 'droogt'; });
+  const P = postRijen();
   const wacht = rij.filter(function(x){ return x.blok === 'droogt'; }).map(function(x){ return '<li><b>' + esc(naamG(x)) + '</b>' + tk(redenG(x)) + '</li>'; });
   if (R.nat && !rij.some(function(x){ return x.o === R.nat.o && x.blok === 'droogt'; })) wacht.push('<li><b>' + esc(kort(R.nat.o)) + '</b>De lak droogt nog tot ' + esc(totTekst(R.nat.tot)) + '.</li>');
   const bekend = /^(Nu\b|Spaan wacht op Tom|Voorstel voor|Te filmen|Klanten|Content|Spaan volgt op|Deze week|Builds|Cijfers)/, spaan = regelsVan(vindDeel(delen, /^Spaan volgt op/)).map(li);
   delen.filter(function(d){ return !bekend.test(d.titel); }).forEach(function(d){ regelsVan(d).forEach(function(r){ spaan.push(li(Object.assign({}, r, { kop: d.titel + (r.kop ? ': ' + r.kop : '') }))); }); });
-  const wk = vindDeel(delen, /^Deze week/), week = [li({ body: weekRegel() })].concat(regelsVan(wk).map(li)), weekH = '<h3>' + (st === 'maandag' ? 'De week' : 'Wat je deed') + '</h3>' + lt(week);
+  const wk = vindDeel(delen, /^Deze week/), week = [li({ body: weekRegel() })].concat(regelsVan(wk).map(li));
   return h + feestHtml() + (avond ? '<div class="posts-in" style="padding-bottom:30px">' + jouH + '</div>' + morgen + (stroken.length ? '<h3 class="tussen">Kan nog stil vanavond</h3>' : '') : '') +
     stroken.map(function(x){ return strook(x, vraagt(x)); }).join('') +
-    '<div class="posts-in">' + (st === 'maandag' ? weekH : '') + (avond ? '' : jouH) +
-    '<h3>Posts</h3>' + (eersteP ? pr('posts', '', korteTitel(eersteP.title), hoofdl(eersteP.date ? dagv(eersteP.date) : 'zonder dag') + '. Klaar om te posten.', postPrent(eersteP)) : pr('posts', '', 'Alles wat klaarstaat is geplaatst')) +
-    '<p>' + (P.klaar.length > 1 ? 'Daarna ' + (P.klaar.length === 2 ? 'staat er nog 1' : 'staan er nog ' + (P.klaar.length - 1)) + ' klaar. ' : '') + (P.wacht.length ? (P.wacht.length === 1 ? '1 wacht' : P.wacht.length + ' wachten') + ' nog op beeld of tekst.' : '') + '</p>' +
-    '<h3>Nu even wachten</h3>' + lt((wacht.length ? wacht : ['<li>Er droogt nu niets.</li>'])) + klantenH +
-    (spaan.length ? '<h3>Spaan volgt op</h3>' + lt(spaan) : '') + (st === 'maandag' ? '' : weekH) +
-    '<h3>Al de rest</h3>' + pr('blad', 'gitaren', 'Alle gitaren', aantalTekst(state.builds.length, 'gitaar', 'gitaren') + ', nieuwe gitaar, paspoort') +
-    pr('blad', 'klanten', 'Klanten en herstellingen', (nK ? aantalTekst(nK, 'klant', 'klanten') : 'Geen klanten') + ', ' + (state.jobs.length ? aantalTekst(state.jobs.length, 'herstelling', 'herstellingen') : 'geen herstellingen')) +
-    pr('blad', 'voorraad', 'Prints, mallen en materiaal', state.mallen.filter(function(m){ return m.stand === 'te_printen'; }).length + ' te printen, ' + state.materiaal.length + ' materiaal') +
-    pr('blad', 'shop', 'Shop en cijfers', cijferKort()) + pr('blad', 'kennis', 'Lessen en kennis', aantalTekst(fb.lessen.length, 'les', 'lessen')) + pr('blad', 'tonen', 'Je site en Forma', 'Om te tonen of na te kijken') + pr('blad', 'menu', 'Instellingen', 'Standaardlijsten, back-up, sleutel') + '</div>';
+    '<div class="posts-in">' + (st === 'maandag' ? '<h3>De week</h3>' + lt(week) : '') + (avond ? '' : jouH) + restHtml({ P: P, klant: klantRij, nK: nK, wacht: wacht, spaan: spaan, week: st === 'maandag' ? [] : week }) + '</div>';
+}
+/* Onder Voor jou: elk nieuws in zijn eigen kader, zonder titel erboven (keuze Tom 22/12/2026). */
+function restHtml(x){
+  const P = x.P, p = P.klaar[0], n = state.mallen.filter(function(q){ return q.stand === 'te_printen'; }).length, J = state.jobs.length;
+  const daarna = [P.klaar.length > 1 ? 'Daarna ' + (P.klaar.length === 2 ? 'staat er nog 1' : 'staan er nog ' + (P.klaar.length - 1)) + ' klaar.' : '', P.wacht.length ? (P.wacht.length === 1 ? '1 wacht' : P.wacht.length + ' wachten') + ' nog op beeld of tekst.' : ''].filter(Boolean).join(' ');
+  const wanneer = p ? hoofdl(p.date ? dagv(p.date) : 'zonder dag') + '. Klaar om te posten.' : '', G = ['gitaren', 'Alle gitaren', aantalTekst(state.builds.length, 'gitaar', 'gitaren') + ', nieuwe gitaar, paspoort'], K = ['klanten', 'Klanten en herstellingen', (x.nK ? aantalTekst(x.nK, 'klant', 'klanten') : 'Geen klanten') + ', ' + (J ? aantalTekst(J, 'herstelling', 'herstellingen') : 'geen herstellingen')];
+  const vier = [['voorraad', 'Prints, mallen en materiaal', n + ' te printen, ' + state.materiaal.length + ' materiaal', KLEUR.werkplaats], ['shop', 'Shop en cijfers', cijferKort(), HOUT[0]], ['kennis', 'Lessen en kennis', aantalTekst(fb.lessen.length, 'les', 'lessen'), HOUT[3]], ['tonen', 'Je site en Forma', 'Om te tonen', HOUT[4]]], I = ['menu', 'Instellingen', 'Standaardlijsten, back-up, sleutel', NEUTRAAL];
+  const tegel = function(d){ return '<button data-a="blad" data-d="' + d[0] + '"><b>' + d[1] + '</b><span>' + tk(d[2]) + '</span></button>'; };
+  const fotos = '<div class="rijtje">' + state.builds.map(function(b){ const f = voorFoto(b), u = f && foto(f); return u ? '<img src="' + u + '" alt="">' : '<i style="' + stijl(kleurVan(b)) + '"></i>'; }).join('') + '</div>';
+  const nogK = P.klaar.length - 1, kortna = [nogK > 0 ? 'Daarna nog ' + nogK + ' klaar.' : '', P.wacht.length ? P.wacht.length + (P.wacht.length === 1 ? ' wacht nog.' : ' wachten nog.') : ''].filter(Boolean).join(' ');
+  return '<div class="rond">' + (x.wacht.length ? '<div class="kaartje"><h4>Nu even wachten</h4>' + lt(x.wacht) + '</div>' : '') +
+    '<div class="kaartje"><h4>Posts</h4>' + (p ? pr('posts', '', korteTitel(p.title), hoofdl(p.date ? dagv(p.date) : 'zonder dag') + '. ' + kortna, postPrent(p)) : pr('posts', '', 'Alles wat klaarstaat is geplaatst', kortna)) + '</div>' +
+    '<button class="kaartje gitaren" data-a="blad" data-d="gitaren">' + fotos + '<b>' + G[1] + '</b><span>' + G[2] + '</span></button>' +
+    '<div class="kaartje">' + pr('blad', K[0], K[1], x.nK && !J ? '' : K[2]) + x.klant + '</div>' +
+    '<div class="deuren">' + vier.map(function(d){ return tegel(d.slice(0, 3)); }).join('') + '</div>' +
+    (x.spaan.length || x.week.length ? '<div class="kaartje">' + (x.spaan.length ? '<h4>Spaan volgt op</h4>' + lt(x.spaan) : '') + (x.week.length ? '<h4>Deze week</h4>' + lt(x.week) : '') + '</div>' : '') + pr('blad', I[0], I[1], I[2]) + '</div>';
 }
 /* ---------- bladen ---------- */
 function cijferKort(){ const r = leesCijfers(), v = reeks(r, 'insta_volgers').pop(), k = reeks(r, 'linkklikken_30d').pop(); return v && k ? getal(v.v) + ' volgers, ' + getal(k.v) + ' klikken in 30 dagen' : 'Nog geen cijfers'; }
@@ -2049,7 +2146,7 @@ function trapHtml(p){
     '</li><li><b>3. Vink af als het erop staat</b>' + ['instagram', 'youtube'].map(function(x){ return '<button data-a="gepost" data-d="' + esc(p.id) + '|' + x + '" aria-pressed="' + !!ps[x] + '">' + (ps[x] ? '✓ ' : '') + (x === 'instagram' ? 'Instagram' : 'YouTube') + '</button>'; }).join('') + '</li></ol>' + knop('vertel', 'Post "' + korteTitel(p.title) + '": ', 'Iets aanpassen of verschuiven', 'stil');
 }
 function htmlPosts(){
-  const P = postRijen(), alle = P.klaar.concat(P.wacht, P.zonder, P.af), p = alle.find(function(x){ return x.id === voorop; }) || P.klaar[0], d = function(q){ return q.date ? hoofdl(dagv(q.date)) : 'Nog zonder dag'; }, f = filmRegels().filter(function(x){ return !x.af; });
+  const P = postRijen(), alle = P.klaar.concat(P.wacht, P.zonder, P.af), p = alle.find(function(x){ return x.id === voorop; }) || P.klaar[0], d = function(q){ return q.date ? hoofdl(dagv(q.date)) : 'Nog zonder dag'; }, f = filmRegels().filter(nogTeZien);
   const rij = function(q){ return '<div class="pr"><button data-a="post" data-d="' + esc(q.id) + '">' + postPrent(q) + '<div>' + esc(korteTitel(q.title)) + '<span>' + esc(d(q)) + (postStaat(q)[1] !== 'klaar' && postStaat(q)[1] !== 'wacht' ? ': ' + postStaat(q)[1] : '') + (q.info ? '. ' + esc(punt(q.info)) : '') + '</span></div></button></div>'; };
   const laat = function(q){ return q.date && q.date < dagStr() && !isAf(q); }, c = regelsVan(vindDeel(spaanDelen(), /^Content/));
   if (p) laadFotos(p);
@@ -2072,16 +2169,19 @@ function momenten(b){
   alleStappen(b).concat(printsVan(b).map(printStap)).forEach(function(s){ if (s.checked && (s.date || s.at)) dag(s.date || dagStr(new Date(s.at))).s.push(s); });
   return Object.keys(D).sort().map(function(k){ return D[k]; });
 }
-function leven(id, eind){
+let levenNu = null;
+function leven(id, eind, stil){
   const b = getBuild(id); if (!b) return; const k = kleurVan(b), M = momenten(b), S = [];
   M.forEach(function(m){ const t = m.d === '0' ? '' : DF_DJ.format(new Date(m.d + 'T12:00')), stappen = m.s.length ? '<ul class="dagl">' + m.s.slice(0, 7).map(function(s){ return '<li>' + tk(s.text) + '</li>'; }).join('') + (m.s.length > 7 ? '<li>en nog ' + (m.s.length - 7) + '</li>' : '') + '</ul>' : '';
     m.f.forEach(function(p, i){ const u = foto(p); S.push({ f: u, h: '<time>' + t + '</time><h2' + pas(zonderDag(p.caption) || kortNaam(b)) + '>' + tk(zonderDag(p.caption) || kortNaam(b)) + '</h2>' + (i === m.f.length - 1 && m.s.length ? '<p>' + tk(m.s.slice(0, 3).map(function(s){ return s.text; }).join('. ')) + (m.s.length > 3 ? ' en nog ' + (m.s.length - 3) : '') + '.</p>' : '') }); });
     if (!m.f.length) { const g = MIJLPAAL_STAP.map(function(x){ return m.s.some(function(s){ return x[0].test(s.text); }) && x[1]; }).find(Boolean), noot = m.s.length === 1 && m.s[0].note; S.push({ h: '<time>' + t + '</time><h2>' + tk(g || (m.s.length === 1 ? m.s[0].text : m.s.length + ' stappen')) + '</h2>' + (m.s.length === 1 && !g ? '' : stappen) + (noot ? '<p class="noot">' + tk(noot) + '</p>' : '') }); } });
   fb.lessen.filter(function(x){ return x.build === id; }).forEach(function(x){ S.push({ h: '<time>Geleerd</time><h2>' + tk(x.zin) + '</h2>' }); });
   const nuL = lijnenVan(b, nu()), open = alleStappen(b).filter(function(s){ return !s.checked && !nuL.some(function(l){ return l.s.id === s.id; }); }), n = S.length || 1;
-  $('#leven').setAttribute('style', stijl(k)); $('#film').innerHTML = S.map(function(m, i){ return '<article class="mo ' + (m.f ? 'foto' : 'les') + '" style="--c:color-mix(in oklab,' + k[0] + ' ' + Math.round(i / n * 100) + '%,#8a6238)">' + (m.f ? '<img loading="' + (i > n - 3 || i < 2 ? 'eager' : 'lazy') + '" src="' + m.f + '" alt="">' : '') + m.h + '</article>'; }).join('') +
+  const filmH = S.map(function(m, i){ return '<article class="mo ' + (m.f ? 'foto' : 'les') + '" style="--c:color-mix(in oklab,' + k[0] + ' ' + Math.round(i / n * 100) + '%,#8a6238)">' + (m.f ? '<img loading="' + (i > n - 3 || i < 2 ? 'eager' : 'lazy') + '" src="' + m.f + '" alt="">' : '') + m.h + '</article>'; }).join('') +
     '<article class="mo lijst"><h2>' + (nuL.length ? 'Nu: ' + tk(doeKort(nuL[0].s.text)) : b.status === 'on_hold' ? 'Ligt even stil' : 'Alles is af') + '</h2>' + (nuL.length > 1 ? '<h3 style="margin-top:26px">Kan ook nu</h3><ul>' + nuL.slice(1).map(function(l){ return '<li>' + tk(hoofdl(doeKort(l.s.text))) + '</li>'; }).join('') + '</ul>' : '') + (open.length ? '<h3 style="margin-top:26px">Dan nog</h3><ul>' + open.map(function(s){ return '<li>' + tk(s.text) + '</li>'; }).join('') + '</ul>' : '') + '<button class="knop" data-a="stappen" data-d="' + id + '" style="align-self:flex-start">Alle stappen</button></article>';
+  const F = $('#film'), hier = F.scrollTop; levenNu = id; if (stil && F._h === filmH) return; $('#leven').setAttribute('style', stijl(k)); F.innerHTML = F._h = filmH;
   const A = $$('#film .mo'), sch = $('#schuif'); sch.innerHTML = [].map.call(A, function(_, i){ return '<i style="top:' + (A.length > 1 ? i / (A.length - 1) * 100 : 0) + '%"></i>'; }).join('');
+  if (stil) { F.scrollTop = hier; return merk(); }
   laag('leven'); const film = $('#film'); film.scrollTop = 0; requestAnimationFrame(function(){ film.scrollTop = (eind ? Math.max(0, S.length - 1) : 0) * film.clientHeight; merk(); });
 }
 function merk(){ const f = $('#film'), c = $('#schuif').children, i = Math.min(c.length - 1, Math.round(f.scrollTop / f.clientHeight)); [].forEach.call(c, function(x, j){ x.classList.toggle('nu', i === j); }); }
@@ -2090,12 +2190,13 @@ function laag(n){ laagOp = n; ['leven', 'posts', 'blad'].forEach(function(x){ co
 /* Op een breed scherm staat het overzicht vast links en de gitaren ernaast. Zelfde app, zelfde inhoud. */
 const breed = function(){ return innerWidth >= 1000; };
 function links(id){ const el = $('#rij'), i = [].findIndex.call(el.children, function(c){ return c.dataset.g === id; }); return i < 0 ? null : !breed() ? i * el.clientWidth : i < 2 ? 0 : (i - 1) * el.children[1].offsetWidth; }
+const bovenaan = function(id){ const e = document.getElementById(id === 'ov' ? 'ov' : 'g-' + id); if (e && id !== 'ov') e.scrollTop = 0; };
 function ga(id, meteen){ const x = links(id); if (x === null) return; if (breed()) { plek = id; kleur(); } $('#rij').scrollTo({ left: x, behavior: rust || meteen ? 'auto' : 'smooth' }); }
 function schuifBlad(){ const v = this.querySelector('.voor'); if (!v) return; v.style.opacity = Math.max(0, 1 - this.scrollTop / 260); v.style.pointerEvents = this.scrollTop > 200 ? 'none' : ''; }
 function klok(){ const k = $('.klok'); if (k && bezig) { const m = Math.floor((nu() - bezig.t) / 60000); k.textContent = m >= 60 ? Math.floor(m / 60) + ' u ' + pad(m % 60) + ' bezig' : m + ' min bezig'; } }
 function zetBezig(x){ bezig = x; try { x ? localStorage.setItem('klankbord-bezig', JSON.stringify(x)) : localStorage.removeItem('klankbord-bezig'); } catch (e) {} $('#rij').style.overflowX = x ? 'hidden' : ''; $('.onder').style.transform = x ? 'translateY(140px)' : ''; clearInterval(klokT); if (x) { klokT = setInterval(klok, 5000); requestWake(); } else releaseWake(); }
 function begin(id){ const g = R.rij.find(function(x){ return x.id === id; }); if (!g) return; if (bezig && bezig.g === id) return ga(id); if (bezig) return toonToast('Je bent nog bezig aan iets anders. Tik daar eerst op Klaar of Stop.');
-  zetBezig({ g: id, s: g.k === 'w' ? null : hoofdVan(g).s.id, x: g.k === 'w' ? g.taken[0].txt : null, t: nu() }); render(); document.getElementById('g-' + id).scrollTop = 0; plek = id; ga(id, true); }
+  zetBezig({ g: id, s: g.k === 'w' ? null : hoofdVan(g).s.id, x: g.k === 'w' ? g.taken[0].txt : null, t: nu() }); render(); document.getElementById('g-' + id).scrollTop = 0; plek = id; ga(id); }
 function stop(stil){ zetBezig(null); if (!stil) render(); }
 function klaar(){
   const b = bezig; if (!b) return; zetBezig(null);
@@ -2106,22 +2207,28 @@ function klaar(){
   tik(b.s); if (x.k === 'b') leven(x.o.id, true);
 }
 /* Afvinken of terugzetten; onthoudt dat het hier gebeurde, zodat een oude kopie elders het niet stil ongedaan maakt. */
-function tik(id){ const x = maakIndex().stappen[id]; if (!x) return; delete kies[x.o.id]; delete state.weerOpen[id]; if (x.s.checked) delete state.eigenVink[id]; else state.eigenVink[id] = iso(nu()); vink(id); }
+function tik(id){ const x = maakIndex().stappen[id]; if (!x) return; delete kies[x.o.id]; delete state.weerOpen[id]; const min = x.s.min, eigen = state.eigenVink[id]; if (x.s.checked) delete state.eigenVink[id]; else state.eigenVink[id] = iso(nu()); houd('st|' + id); ui.sub = waarStap(x, !x.s.checked); vink(id); if (ui.laatstActie && ui.laatstActie.id === id) Object.assign(ui.laatstActie, { min: min, eigen: eigen }); }
 function doeSpaan(x){
   const k = x.txt, was = klaarSet().has(k), m = !was && k.match(MERK), b = m && getBuild(m[1]), s = b && alleStappen(b).find(function(q){ return q.id === m[2]; });
-  if (s && !s.checked) { s.checked = true; s.at = iso(nu()); s.date = dagStr(); raak(s); state.eigenVink[s.id] = s.at; bewaar(false, 'builds'); }
-  zetInRij({ s: 'done', id: k, aan: !was }); toonToast(was ? 'Staat weer open.' : lijstZin(false), { f: function(){ zetInRij({ s: 'done', id: k, aan: was }); } });
+  const mee = s && !s.checked, toen = was && ((state.feeds.done || []).find(function(d){ return d.text === k; }) || {}).at, vraag = /afvinken\?/.test(k);
+  if (mee) { s.checked = true; s.at = iso(nu()); s.date = dagStr(); raak(s); state.eigenVink[s.id] = s.at; bewaar(false, 'builds'); }
+  const film = filmRegels().some(function(q){ return q.txt === k; }), wb = werkplaatsTaken().some(function(q){ return q.txt === k; });
+  houd('s|' + k); zetInRij({ s: 'done', id: k, aan: !was }); toonToast(was ? 'Staat weer open.' : lijstMeld(false, 's|' + k), { sub: was ? 'Je vindt het weer bij ' + (film ? 'Posts, onder Te filmen.' : wb ? 'Werkplaats.' : bijJou('s|' + k)) : vraag ? 'De vraag gaat weg. Spaan leest het bij zijn volgende ronde.' : 'Gaat naar Afgevinkt. ' + (film ? 'Spaan zoekt het beeld.' : 'Spaan haalt het bij zijn volgende ronde van je lijst.'), f: function(){ const q = mee && maakIndex().stappen[s.id]; if (q && q.s.checked) { q.s.checked = false; q.s.date = null; delete q.s.at; raak(q.s); delete state.eigenVink[s.id]; bewaar(false, 'builds'); } zetInRij(Object.assign({ s: 'done', id: k, aan: was }, toen ? { at: toen } : {})); } });
 }
-function doeNv(x){ const y = state.feeds.nv.find(function(z){ return z.id === x.id; }); if (!y) return; const was = !!y.gedaan; zetInRij({ s: 'nv', id: x.id, aan: !was }); toonToast(was ? 'Staat weer open.' : lijstZin(y.datum && y.datum < dagStr()), { f: function(){ zetInRij({ s: 'nv', id: x.id, aan: was }); } }); }
+/* Voor jou toont er vijf; de rest zit onder Later. */
+const bijJou = function(k){ return 'Voor jou' + (stond.meer.indexOf(k) >= 0 ? ', onder Later.' : '.'); };
+/* 'Niets meer dat dringt' enkel als er ook morgen niets op Tom wacht. */
+function lijstMeld(laat, k){ const m = dagStr(new Date(nu() + 864e5)), nog = state.feeds.nv.some(function(y){ return !y.gedaan && 'n|' + y.id !== k && y.datum && y.datum <= m; }), z = lijstZin(laat); return nog ? z.replace(' Niets meer dat dringt.', '') : z; }
+function doeNv(x){ const y = state.feeds.nv.find(function(z){ return z.id === x.id; }); if (!y) return; const was = !!y.gedaan, toen = y.gedaan; houd('n|' + x.id); zetInRij({ s: 'nv', id: x.id, aan: !was }); toonToast(was ? 'Staat weer open.' : lijstMeld(y.datum && y.datum < dagStr(), 'n|' + x.id), { sub: was ? 'Je vindt het weer bij ' + bijJou('n|' + x.id) : 'Gaat naar Afgevinkt.', f: function(){ zetInRij(Object.assign({ s: 'nv', id: x.id, aan: was }, was ? { at: toen + 'T12:00:00' } : {})); } }); }
 function later(id){
   const g = R.rij.find(function(x){ return x.id === id; }); if (!g) return;
-  if (g.k !== 'w') { const s = hoofdVan(g).s.id; delete kies[id]; legLater(s); return toonToast(naamG(g) + ' ligt opzij tot ' + tijdOfDag(state.instellingen.uitgesteld[s]) + '.', { actie: 'later-terug', label: 'Toch nu' }); }
+  if (g.k !== 'w') { const s = hoofdVan(g).s.id; delete kies[id]; legLater(s); return toonToast(naamG(g) + ' ligt opzij tot ' + tijdOfDag(state.instellingen.uitgesteld[s]) + '.', { actie: 'later-terug', sub: 'Ze blijft gewoon in haar stappenlijst.' }); }
   const e = planContext(), d = new Date(); d.setHours(Math.floor(e.eind), 0, 0, 0); const tot = Math.max(d.getTime(), nu() + 2 * UUR), t = g.taken.map(function(x){ return x.txt; });
-  t.forEach(function(x){ state.instellingen.uitgesteld[x] = tot; }); bewaar(true); render(); toonToast('Werkplaats ligt opzij tot ' + tijdOfDag(tot) + '.', { label: 'Toch nu', f: function(){ t.forEach(function(x){ delete state.instellingen.uitgesteld[x]; }); bewaar(true); render(); } });
+  t.forEach(function(x){ state.instellingen.uitgesteld[x] = tot; }); bewaar(true); render(); toonToast('Werkplaats ligt opzij tot ' + tijdOfDag(tot) + '.', { f: function(){ t.forEach(function(x){ delete state.instellingen.uitgesteld[x]; }); bewaar(true); render(); } });
 }
-const SCHRIJFT = { klaar: 1, stap: 1, spaan: 1, nv: 1, gepost: 1, ja: 1, weeraf: 1, foto: 1, fotokies: 1, nootweg: 1, vertelweg: 1 };
+const SCHRIJFT = { klaar: 1, stap: 1, spaan: 1, nv: 1, nogniet: 1, gepost: 1, ja: 1, weeraf: 1, foto: 1, fotokies: 1, nootweg: 1, vertelweg: 1 };
 const DOE_A = {
-  ga: function(d){ if (laagOp) laag(null); ga(d); }, dicht: function(){ terug(); }, posts: function(){ voorop = null; laag('posts'); render(); $('#posts').scrollTop = 0; },
+  ga: function(d){ if (laagOp) laag(null); bovenaan(d); ga(d); }, dicht: function(){ terug(); }, posts: function(){ voorop = null; laag('posts'); render(); $('#posts').scrollTop = 0; },
   blad: function(d){ openBlad(function(){ const r = BLAD[d](); return bladHtml(r[0], r[1]); }); }, stappen: function(d){ openBlad(function(){ return stappenBlad(d); }); }, leven: function(d){ leven(d); },
   begin: begin, stop: function(){ stop(); }, klaar: klaar, later: later, noteer: function(){ if (!bezig.s) { const g = R.rij.find(function(x){ return x.id === bezig.g; }); return openGesprek((g && g.taken[0].kop || 'Werkplaats') + ': '); } openBlad(noteerBlad); bladNu.noteer = true; },
   nootweg: function(d){ const x = maakIndex().stappen[d]; if (!x) return; x.s.note = $('#n-tekst').value.trim(); raak(x.s); bewaar(false, deelVan(x)); $('#n-tekst').defaultValue = x.s.note; terug(); toonToast('Notitie bewaard.'); },
@@ -2130,10 +2237,12 @@ const DOE_A = {
   herstel: function(){ if (!zeker('Wat er nu staat, wordt eerst als bestand bewaard. Daarna haalt dit toestel alles opnieuw op. Doorgaan?')) return; download('werkbank-onleesbaar-' + dagStr() + '.txt', laadBlokkade.ruw || ''); setTimeout(function(){ try { [KEY, BACKUP_KEY, SYNC_KEY].forEach(function(k){ localStorage.removeItem(k); }); } catch (e) {} location.reload(); }, 1500); },
   kies: function(d){ const p = d.split('|'); kies[p[0]] = p[1]; render(); document.getElementById('g-' + p[0]).scrollTo({ top: 0, behavior: rust ? 'auto' : 'smooth' }); },
   stap: tik, spaan: function(d){ doeSpaan(KEN[d]); }, nv: function(d){ doeNv(KEN[d]); },
-  ja: function(d){ const v = KEN[d]; if (v.stap && !v.stap.checked) tik(v.stap.id); zetInRij({ s: 'done', id: v.x.txt, aan: true }); toonToast(kaal(v.stap.text) + ': afgevinkt.', { f: function(){ ongedaan(); delete state.eigenVink[v.stap.id]; zetInRij({ s: 'done', id: v.x.txt, aan: false }); } }); },
-  weeraf: function(d){ const x = maakIndex().stappen[d]; if (x && !x.s.checked) tik(d); }, weeropen: function(d){ delete state.weerOpen[d]; delete state.eigenVink[d]; bewaar(true); render(); }, klopt: function(d){ delete state.instellingen.later[d]; bewaar(true); render(); toonToast('Goed, ze blijft staan.'); },
+  ja: function(d){ const v = KEN[d]; if (v.stap && !v.stap.checked) tik(v.stap.id); zetInRij({ s: 'done', id: v.x.txt, aan: true }); toonToast(kaal(v.stap.text) + ': afgevinkt.', { sub: waarStap(maakIndex().stappen[v.stap.id], true), f: function(){ stapTerug(); zetInRij({ s: 'done', id: v.x.txt, aan: false }); } }); },
+  nogniet: function(d){ const x = KEN[d]; zetInRij({ s: 'done', id: x.txt, aan: true, antwoord: 'nog niet' }); toonToast('Goed, de stap blijft open.', { f: function(){ zetInRij({ s: 'done', id: x.txt, aan: false }); } }); },
+  postaf: function(d){ voorop = d; laag('posts'); render(); $('#posts').scrollTop = 0; },
+  weeraf: function(d){ const x = maakIndex().stappen[d]; if (x && !x.s.checked) tik(d); }, weeropen: function(d){ delete state.weerOpen[d]; delete state.eigenVink[d]; bewaar(true); render(); }, klopt: function(d){ const oud = state.instellingen.later[d]; delete state.instellingen.later[d]; bewaar(true); render(); toonToast('Goed, ze blijft staan.', { f: function(){ state.instellingen.later[d] = oud; bewaar(true); render(); } }); },
   post: function(d){ voorop = d; render(); $('#posts').scrollTop = 0; },
-  gepost: function(d){ const p = d.split('|'), q = postMetId(p[0]), was = !!(q && q.posted && q.posted[p[1]]); voorop = p[0]; zetInRij({ s: 'post', id: p[0], k: p[1], aan: !was }); toonToast(was ? 'Teruggezet.' : 'Genoteerd.', { f: function(){ zetInRij({ s: 'post', id: p[0], k: p[1], aan: was }); } }); },
+  gepost: function(d){ const p = d.split('|'), q = postMetId(p[0]), toen = q && q.posted && q.posted[p[1]], was = !!toen; voorop = p[0]; zetInRij({ s: 'post', id: p[0], k: p[1], aan: !was }); const nog = postMetId(p[0]), ander = p[1] === 'instagram' ? 'YouTube' : 'Instagram'; toonToast(was ? 'Staat weer open.' : 'Genoteerd.', { sub: was ? '' : nog && isAf(nog) ? 'Staat bij Geplaatst, en bij Afgevinkt.' : 'Nog ' + ander + ', dan gaat ze naar Geplaatst.', f: function(){ zetInRij(Object.assign({ s: 'post', id: p[0], k: p[1], aan: was }, was ? { at: toen } : {})); } }); },
   kopie: async function(d){ const p = d.split('|'); toonToast(await kopieer(teksten(postMetId(p[0]))[p[1]]) ? 'Tekst gekopieerd.' : 'Kopiëren lukte niet. Open "Lees de teksten".'); },
   fotos: function(d){ const f = (fotoPakket[pakketSleutel(postMetId(d))] || {}).files; if (!f) return; if (navigator.canShare && navigator.canShare({ files: f })) navigator.share({ files: f }).catch(function(e){ if (e && e.name !== 'AbortError') toonToast('Delen lukte niet.'); }); else f.forEach(function(x){ const a = document.createElement('a'); a.href = URL.createObjectURL(x); a.download = x.name; a.click(); }); },
   sync: function(){ if (!heeftToken()) return toonToast('Zet eerst je sleutel, hieronder bij Sleutel.'); toonToast('Bezig…'); syncAlles().then(function(){ toonToast(standTekst() || 'Alles staat gelijk.'); }); },
@@ -2142,7 +2251,8 @@ const DOE_A = {
 function bewaarNoot(){ const t = $('#n-tekst'), x = bezig && maakIndex().stappen[bezig.s]; if (t && x && t.value.trim() !== (x.s.note || '')) { x.s.note = t.value.trim(); raak(x.s); bewaar(false, deelVan(x)); } }
 document.addEventListener('click', function(e){ const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (SCHRIJFT[a] && !MAG) return toonToast('Alleen kijken: afvinken en versturen staan nog uit.'); if (SCHRIJFT[a] && laadBlokkade) return toonToast(standTekst()); DOE_A[a](b.dataset.d || ''); });
 document.addEventListener('toggle', function(e){ const f = e.target.dataset && e.target.dataset.f; if (f) { openF[f] = e.target.open; if (f.indexOf('c-') === 0) klapBewaar(); } }, true);
-$('#meld button').onclick = function(){ const f = meldF; verbergToast(); if (f) f(); };
+/* Terugdraaien werkt overal hetzelfde: één knop, en ze zegt dat het gebeurd is. */
+$('#meld button').onclick = function(){ const f = meldF, t = meldTerug; verbergToast(); if (!f) return; f(); if (t && !$('#meld').classList.contains('op')) toonToast('Teruggedraaid.'); };
 $('#rij').addEventListener('scroll', function(){ if (breed()) return; const w = this.clientWidth, p = this.scrollLeft / w; if (!rust) [].forEach.call(this.children, function(c, i){ const m = c.querySelector('.beeld img'); if (m) m.style.setProperty('--x', ((p - i) * 34) + '%'); }); const c = this.children[Math.round(p)]; if (c && c.dataset.g !== plek && Math.abs(p - Math.round(p)) < .5) { plek = c.dataset.g; kleur(); } }, { passive: true });
 ['touchstart', 'touchend', 'touchcancel'].forEach(function(n){ document.addEventListener(n, function(){ vinger = n === 'touchstart'; if (!vinger && wachtTeken) { wachtTeken = false; setTimeout(render, 450); } }, { passive: true }); });
 $('#film').addEventListener('scroll', merk, { passive: true });
@@ -2410,6 +2520,8 @@ function leesBackup(tekst, zin){
 
 /* ---------- wat de knoppen en formulieren doen ---------- */
 const opnieuw = function(){ if (bladNu) toonBlad(true); render(); };
+/* Een stand die Tom verzet, kan altijd één tik terug. Wat niet terug kan (verwijderen), vraagt eerst of hij zeker is. */
+const zetTerugIn = function(id, oud, deel){ return function(){ const x = getBuild(id) || getJob(id) || state.mallen.concat(state.materiaal).find(function(y){ return y.id === id; }); if (!x) return; Object.assign(x, oud); raak(x); bewaar(false, deel); opnieuw(); }; };
 const naarBlad = function(f){ stapel = []; laag(null); openBlad(f); };
 Object.assign(BLAD, { klanten: klantenBlad, voorraad: voorraadBlad, shop: cijferBlad, menu: menuBlad, tonen: tonenBlad });
 Object.assign(DOE_A, {
@@ -2421,8 +2533,8 @@ Object.assign(DOE_A, {
   klant: function(d){ openBlad(function(){ return klantBlad(d); }); },
   gitaarform: function(d){ openBlad(function(){ return gitaarForm(d); }); }, afform: function(d){ openBlad(function(){ return afForm(d); }); }, fotosb: function(d){ openBlad(function(){ return fotosBlad(d); }); }, fotob: function(d){ openBlad(function(){ return fotoBlad(d); }); }, paspoort: function(d){ openBlad(function(){ return paspoortBlad(d); }); }, print: function(){ window.print(); },
   stapb: function(d){ openBlad(function(){ return stapBlad(d); }); }, klusform: function(d){ openBlad(function(){ return klusForm(d); }); }, sjabloon: function(d){ openBlad(function(){ return sjabloonBlad(d); }); },
-  stilleg: function(d){ const b = getBuild(d), stil = b.status !== 'on_hold'; b.status = stil ? 'on_hold' : 'in_progress'; raak(b); bewaar(false, 'builds'); opnieuw(); toonToast(stil ? kortNaam(b) + ' staat even weg. Er gaat niets verloren.' : kortNaam(b) + ' is terug. Kijk eerst na wat ze nodig heeft.'); },
-  heropen: function(d){ const b = getBuild(d); b.status = 'in_progress'; b.completedDate = null; raak(b); bewaar(false, 'builds'); opnieuw(); toonToast(kortNaam(b) + ' staat weer in bouw.'); },
+  stilleg: function(d){ const b = getBuild(d), stil = b.status !== 'on_hold'; b.status = stil ? 'on_hold' : 'in_progress'; raak(b); bewaar(false, 'builds'); opnieuw(); toonToast(stil ? kortNaam(b) + ' staat even weg. Er gaat niets verloren.' : kortNaam(b) + ' is terug. Kijk eerst na wat ze nodig heeft.', { f: zetTerugIn(d, { status: stil ? 'in_progress' : 'on_hold' }, 'builds') }); },
+  heropen: function(d){ const b = getBuild(d), dag = b.completedDate; b.status = 'in_progress'; b.completedDate = null; raak(b); bewaar(false, 'builds'); opnieuw(); toonToast(kortNaam(b) + ' staat weer in bouw.', { f: zetTerugIn(d, { status: 'completed', completedDate: dag }, 'builds') }); },
   gitaarweg: function(d){ const b = getBuild(d); if (!b || !zeker(b.name + ' en haar foto’s verwijderen? Dit verdwijnt ook van je andere toestellen.')) return; b.photos.forEach(function(p){ fotoWeg(p.id); state.verwijderd[p.id] = iso(nu()); }); state.verwijderd[d] = iso(nu()); state.builds = state.builds.filter(function(x){ return x !== b; }); bewaar(false, 'builds'); render(); naarBlad(function(){ const r = BLAD.gitaren(); return bladHtml(r[0], r[1]); }); toonToast('Verwijderd.'); },
   alsstandaard: function(d){ const b = getBuild(d); if (!zeker('De stappen van ' + kortNaam(b) + ' worden de standaardlijst voor nieuwe gitaren. Doorgaan?')) return; state.template = b.checklist.map(function(p){ return { phase: p.phase, steps: p.steps.map(function(s){ return s.photoPrompt ? { text: s.text, photoPrompt: true } : s.text; }) }; }); sjBewaard('b'); toonToast('Bewaard als standaardlijst.'); },
   stapweg: function(d){ const x = maakIndex().stappen[d]; if (!x || !zeker('De stap "' + kaal(x.s.text) + '" verwijderen?')) return; if (bezig && bezig.s === d) stop(true); const L = x.k === 'b' ? x.ph.steps : x.o.checklist; L.splice(L.indexOf(x.s), 1); state.verwijderd[d] = iso(nu()); raak(x.o); bewaar(false, deelVan(x)); terug(); toonToast('Stap verwijderd.'); },
@@ -2430,11 +2542,11 @@ Object.assign(DOE_A, {
   fotozet: function(d){ const p = d.split('|'), x = vindFoto(p[0]); if (!x) return; x.p[p[1]] = p[1] === 'gebruikt' ? (x.p.gebruikt ? null : iso(nu())) : !x.p[p[1]]; raak(x.p); bewaar(false, 'builds'); render(); },
   fotonieuw: function(d){ ui.vervang = d; $('#photo-pick').click(); },
   fotoweg: function(d){ const x = vindFoto(d); if (!x || !zeker('Deze foto verwijderen?')) return; x.b.photos = x.b.photos.filter(function(p){ return p !== x.p; }); fotoWeg(d); state.verwijderd[d] = iso(nu()); raak(x.b); bewaar(false, 'builds'); terug(); toonToast('Foto verwijderd.'); },
-  klusstand: function(d){ const p = d.split('|'), j = getJob(p[0]); j.status = p[1]; if (p[1] === 'opgehaald' && !j.dateOut) j.dateOut = dagStr(); raak(j); bewaar(false, 'service'); opnieuw(); },
+  klusstand: function(d){ const p = d.split('|'), j = getJob(p[0]), oud = { status: j.status, dateOut: j.dateOut }; if (j.status === p[1]) return; j.status = p[1]; if (p[1] === 'opgehaald' && !j.dateOut) j.dateOut = dagStr(); raak(j); bewaar(false, 'service'); opnieuw(); toonToast(JOB_STATUS[p[1]] + '.', { f: zetTerugIn(p[0], oud, 'service') }); },
   klusweg: function(d){ const j = getJob(d); if (!j || !zeker('De herstelling van ' + (j.clientName || 'deze klant') + ' verwijderen?')) return; state.verwijderd[d] = iso(nu()); state.jobs = state.jobs.filter(function(x){ return x !== j; }); bewaar(false, 'service'); render(); naarBlad(function(){ const r = klantenBlad(); return bladHtml(r[0], r[1]); }); toonToast('Verwijderd.'); },
-  mal: function(d){ const m = state.mallen.find(function(x){ return x.id === d; }); if (!m) return; if (maakIndex().stappen[d]) return tik(d); const te = m.stand === 'te_printen'; m.stand = te ? 'klaar' : 'te_printen'; m.geprintDatum = te ? dagStr() : null; raak(m); bewaar(false, 'werkplaats'); render(); toonToast(te ? kaal(m.naam) + ' is klaar.' : 'Staat weer bij Te printen.'); },
+  mal: function(d){ const m = state.mallen.find(function(x){ return x.id === d; }); if (!m) return; if (maakIndex().stappen[d]) return tik(d); const oud = { stand: m.stand, geprintDatum: m.geprintDatum || null }, te = m.stand === 'te_printen'; m.stand = te ? 'klaar' : 'te_printen'; m.geprintDatum = te ? dagStr() : null; raak(m); houd('st|' + d); bewaar(false, 'werkplaats'); render(); toonToast(te ? kaal(m.naam) + ' is klaar.' : 'Staat weer open.', { sub: te ? 'Staat bij Prints onder Klaar, en bij Afgevinkt.' : 'Je vindt het bij Te printen.', f: zetTerugIn(d, oud, 'werkplaats') }); },
   malweg: function(d){ const m = state.mallen.find(function(x){ return x.id === d; }); if (!m || !zeker(m.naam + ' verwijderen?')) return; state.verwijderd[d] = iso(nu()); state.mallen = state.mallen.filter(function(x){ return x !== m; }); bewaar(false, 'werkplaats'); render(); toonToast('Verwijderd.'); },
-  matna: function(d){ const m = state.materiaal.find(function(x){ return x.id === d; }), n = m && MAT_NA[m.status]; if (!n) return; m.status = n[0]; m.sinds = iso(nu()); raak(m); bewaar(false, 'werkplaats'); render(); toonToast(kaal(m.naam) + ': ' + MAT_NAAM[n[0]].toLowerCase() + '.'); },
+  matna: function(d){ const m = state.materiaal.find(function(x){ return x.id === d; }), n = m && MAT_NA[m.status]; if (!n) return; const oud = { status: m.status, sinds: m.sinds }; m.status = n[0]; m.sinds = iso(nu()); raak(m); bewaar(false, 'werkplaats'); render(); toonToast(kaal(m.naam) + ': ' + MAT_NAAM[n[0]].toLowerCase() + '.', { f: zetTerugIn(d, oud, 'werkplaats') }); },
   matweg: function(d){ const m = state.materiaal.find(function(x){ return x.id === d; }); if (!m || !zeker(m.naam + ' verwijderen?')) return; state.verwijderd[d] = iso(nu()); state.materiaal = state.materiaal.filter(function(x){ return x !== m; }); bewaar(false, 'werkplaats'); render(); toonToast('Verwijderd.'); },
   sjweg: function(d){ const p = d.split('|'); (p[0] === 'b' ? state.template : state.serviceTemplates)[+p[1]].steps.splice(+p[2], 1); sjBewaard(p[0]); opnieuw(); },
   sjherstel: function(d){ if (!zeker('De oorspronkelijke lijst terugzetten? Je eigen aanpassingen aan de lijst gaan weg.')) return; if (d === 'b') state.template = kloon(BUILD_SJABLOON); else state.serviceTemplates = kloon(SERVICE_SJABLONEN); sjBewaard(d); opnieuw(); toonToast('Hersteld.'); },
@@ -2559,9 +2671,9 @@ function kiesKaart(id, keuze, tekst){
   const k = vindKaart(id); if (!k || (k.r && keuze !== 'terug')) return;
   if (keuze === 'terug') { kaartTerug(k); noteerK(k, meteenK(k) ? { keuze: 'laat' } : null); return toonToast('Teruggezet.'); }     // wat vanzelf gebeurde, gebeurt na Terug niet opnieuw
   if (keuze === 'aanpassen') { noteerK(k, { keuze: 'aanpassen', tekst: tekst }); if (!k.raad) stuurBericht('Over "' + kaartTitel(k) + '": ' + tekst); else toonToast('Genoteerd. Spaan doet het op jouw manier.', { f: function(){ noteerK(k, null); } }); return; }
-  let zin = '', r = { keuze: keuze };
-  if (keuze === 'goed' && !k.raad && k.soort !== 'werk') { const g = doeKaart(k); if (g) Object.assign(r, g); else r.al = true; zin = k.soort === 'stap_af' && g ? $('#meld span').textContent : g ? 'Gedaan.' : 'Dat stond al zo.'; }
-  noteerK(k, r); toonToast(zin || (keuze === 'goed' ? 'Goed. Spaan werkt het uit.' : 'Goed, dan niet.'), { f: function(){ const n = vindKaart(id); if (n && n.r) { if (keuze === 'goed' && !n.r.al) kaartTerug(n); noteerK(n, null); } } });
+  let zin = '', sub = '', r = { keuze: keuze };
+  if (keuze === 'goed' && !k.raad && k.soort !== 'werk') { const g = doeKaart(k); if (g) Object.assign(r, g); else r.al = true; zin = k.soort === 'stap_af' && g ? $('#meld span').textContent : g ? 'Gedaan.' : 'Dat stond al zo.'; if (k.soort === 'stap_af' && g) sub = $('#meld small').textContent; }
+  noteerK(k, r); toonToast(zin || (keuze === 'goed' ? 'Goed. Spaan werkt het uit.' : 'Goed, dan niet.'), { sub: sub, f: function(){ const n = vindKaart(id); if (n && n.r) { if (keuze === 'goed' && !n.r.al) kaartTerug(n); noteerK(n, null); } } });
 }
 /* Wat vanzelf mag, gebeurt op het toestel waar Tom het zei. Is dat toestel al dicht, dan gebeurt het bij de volgende keer openen. */
 function pasKaartjesToe(){
