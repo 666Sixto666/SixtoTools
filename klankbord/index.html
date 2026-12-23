@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8"><title>Sixto Werkbank</title>
+<html lang="nl"><head><meta charset="utf-8"><title>Sixto Werkplaats</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1c1a18">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Werkbank">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Werkplaats">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <style>
@@ -2235,7 +2235,7 @@ const DOE_A = {
   nootweg: function(d){ const x = maakIndex().stappen[d]; if (!x) return; x.s.note = $('#n-tekst').value.trim(); raak(x.s); bewaar(false, deelVan(x)); $('#n-tekst').defaultValue = x.s.note; terug(); toonToast('Notitie bewaard.'); },
   foto: function(d){ const x = maakIndex().stappen[d]; bewaarNoot(); kiesFoto(x.o.id, d, true); }, fotokies: function(d){ const x = maakIndex().stappen[d]; bewaarNoot(); kiesFoto(x.o.id, d, false); },
   mee: function(d){ const p = d.split('|'); kies[p[0]] = p[1]; render(); ga(p[0]); document.getElementById('g-' + p[0]).scrollTop = 0; },
-  herstel: function(){ if (!zeker('Wat er nu staat, wordt eerst als bestand bewaard. Daarna haalt dit toestel alles opnieuw op. Doorgaan?')) return; download('werkbank-onleesbaar-' + dagStr() + '.txt', laadBlokkade.ruw || ''); setTimeout(function(){ try { [KEY, BACKUP_KEY, SYNC_KEY].forEach(function(k){ localStorage.removeItem(k); }); } catch (e) {} location.reload(); }, 1500); },
+  herstel: function(){ if (!zeker('Wat er nu staat, wordt eerst als bestand bewaard. Daarna haalt dit toestel alles opnieuw op. Doorgaan?')) return; download('werkplaats-onleesbaar-' + dagStr() + '.txt', laadBlokkade.ruw || ''); setTimeout(function(){ try { [KEY, BACKUP_KEY, SYNC_KEY].forEach(function(k){ localStorage.removeItem(k); }); } catch (e) {} location.reload(); }, 1500); },
   kies: function(d){ const p = d.split('|'); kies[p[0]] = p[1]; render(); document.getElementById('g-' + p[0]).scrollTo({ top: 0, behavior: rust ? 'auto' : 'smooth' }); },
   stap: tik, spaan: function(d){ doeSpaan(KEN[d]); }, nv: function(d){ doeNv(KEN[d]); },
   ja: function(d){ const v = KEN[d]; if (v.stap && !v.stap.checked) tik(v.stap.id); zetInRij({ s: 'done', id: v.x.txt, aan: true }); toonToast(kaal(v.stap.text) + ': afgevinkt.', { sub: waarStap(maakIndex().stappen[v.stap.id], true), f: function(){ stapTerug(); zetInRij({ s: 'done', id: v.x.txt, aan: false }); } }); },
