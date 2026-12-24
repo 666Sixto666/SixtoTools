@@ -1,5 +1,5 @@
 /* Opent altijd, ook zonder internet. Eigen voorvoegsel: raakt de bewaring van de oude app niet. */
-const P = 'klankbord-app-', C = P + '8bcabf8c64', LETTER = 'klankbord-letters';
+const P = 'klankbord-app-', C = P + 'f6efba9215', LETTER = 'klankbord-letters';
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'])).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith(P) && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
