@@ -325,7 +325,7 @@ const STAP_SOORT = [
   [/^(Frets vlakken|Frets kronen)/, 120, 0, '', 0, 0, 'fretwerk'],
   [/^(Radius schuren|Hals fijnschuren|Body fijnschuren|Toets bijschuren)/, 60, 0, '', 0, 0, 'schuren'],
   [/^Kleur aanbrengen/, 45, 2, 'de beits', 0, 0, 'kleur'],
-  [/^(Blank lakken|Kop kleuren of lakken|Headstock lakken)/, 45, 72, 'de lak', 0, 0, 'lakken'],
+  [/^(Blank lakken|Kop kleuren of lakken|Headstock lakken)/, 45, 24, 'de lak', 0, 0, 'lakken'],
   [/^Bijenwas/, 45, 1, 'de was', 0, 0, ''], [/^Polijsten/, 45, 0, '', 0, 0, ''],
   [/^(Pickups monteren en bedraden|Nieuwe onderdelen plaatsen)/, 90, 0, '', 0, 0, 'solderen'], [/^Defect onderdeel/, 45, 0, '', 0, 0, 'solderen'],
   [/^Snaren opleggen/, 20, 0, '', 0, 0, 'afstellen'], [/^Afstellen:/, 60, 0, '', 0, 0, 'afstellen'],
@@ -378,7 +378,7 @@ function stapInfoTekst(s){
   if (/geschuurd|schuurronde|eindkorrel/.test(t)) duur = 60;
   if (/action ingesteld|intonatie|pickuphoogte|halskromming|besnaring|nieuwe snaren/.test(t)) duur = 20;
   if (/verlijmd|gelijmd|lijmen|vastgezet \(lijm/.test(t)) { rust = /(multi-lam|halsblank).*verlijm/.test(t) ? 24 : 12; rw = 'de lijm'; }
-  if (/blanke lak|shellac|lak lagen|herafwerken/.test(t)) { rust = 72; rw = 'de lak'; duur = 45; }
+  if (/blanke lak|shellac|lak lagen|herafwerken/.test(t)) { rust = 24; rw = 'de lak'; duur = 45; }
   if (/kleur aangebracht|beits/.test(t)) { rust = 2; rw = 'de beits'; }
   if (/bijenwas/.test(t)) { rust = 1; rw = 'de was'; }
   if (/uitharding afgewacht/.test(t)) duur = 5;
