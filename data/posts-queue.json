@@ -86,23 +86,6 @@
       "date": "2027-01-02"
     },
     {
-      "id": "horreum-hals-erin",
-      "title": "Horreum: the neck goes in",
-      "note": "ma 4/1 · wacht op beeld: droogpassen en lijmen",
-      "readyAt": "2026-12-07T14:31:20+00:00",
-      "videoUrl": null,
-      "igCaption": "",
-      "igCaptionLong": "",
-      "ytTitle": "",
-      "ytDescription": "",
-      "posted": {
-        "instagram": null,
-        "youtube": null
-      },
-      "info": "wacht op beeld: droogpassen en lijmen",
-      "date": "2027-01-04"
-    },
-    {
       "id": "vormen-wachten",
       "title": "Shapes waiting their turn",
       "note": "wo 6/1",
@@ -220,6 +203,23 @@
       },
       "info": "wacht op beeld: wat eerst af is",
       "date": "2027-01-15"
+    },
+    {
+      "id": "horreum-hals-erin",
+      "title": "Horreum: the neck goes in",
+      "note": "Geen datum · wacht op beeld: droogpassen en lijmen",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "wacht op beeld: droogpassen en lijmen",
+      "date": null
     },
     {
       "id": "voor-en-achter",
