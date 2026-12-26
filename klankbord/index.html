@@ -2029,9 +2029,16 @@ const li = function(r){ return '<li>' + (r.kop ? '<b>' + tk(r.kop) + '</b>' : ''
 const lt = function(rij, cls){ return '<ul class="lt ' + (cls === undefined ? 'zacht' : cls) + '">' + rij.join('') + '</ul>'; };
 function sleutelBlok(){ return heeftToken() && !sleutelMis ? '' : '<div class="posts-in"><h3>Nog geen gegevens</h3>' + (sleutelMis ? '' : '<p>Dit toestel heeft nog geen sleutel.</p>') + sleutelForm() + '</div>'; }
 function standVan(){ const n = new Date(), u = n.getHours(); return u >= 23 || u < RITME.ochtend ? 'avond' : u >= 18 ? 'avond' : n.getDay() === 1 ? 'maandag' : 'dag'; }
+/* Na middernacht loopt de avond van gisteren nog: tot RITME.ochtend hoort alles bij die dag. */
+const isNacht = function(){ return new Date().getHours() < RITME.ochtend; };
+const werkdag = function(){ const n = new Date(); if (isNacht()) n.setDate(n.getDate() - 1); return n; };
 function vandaagZin(){
-  const n = vandaagAf(), m = minutenVandaag(), g = {}; state.builds.forEach(function(b){ if (alleStappen(b).some(function(s){ return s.checked && s.date === dagStr(); })) g[kortNaam(b)] = 1; });
-  const gepost = state.feeds.posts.posts.filter(function(p){ return postStempels(p).some(function(x){ return dagStr(new Date(x)) === dagStr(); }); }).length;
+  const dagen = [dagStr(werkdag()), dagStr()], nu_ = function(d){ return dagen.indexOf(d) >= 0; }, g = {}; let n = 0, m = 0;
+  const tel = function(s){ if (s.checked && nu_(s.date)) { n++; m += stapInfo(s).duur; return true; } return false; };
+  state.builds.forEach(function(b){ alleStappen(b).forEach(function(s){ if (tel(s)) g[kortNaam(b)] = 1; }); });
+  state.jobs.forEach(function(j){ j.checklist.forEach(tel); });
+  (state.mallen || []).forEach(function(x){ if (x.stand !== 'te_printen' && nu_(x.geprintDatum)) m += 15; });
+  const gepost = state.feeds.posts.posts.filter(function(p){ return postStempels(p).some(function(x){ return nu_(dagStr(new Date(x))); }); }).length;
   return (n ? aantalTekst(n, 'stap', 'stappen') + ' afgevinkt' + (Object.keys(g).length ? ' aan ' + Object.keys(g).join(' en ') : '') + ', ± ' + duurTekst(m) + ' werk.' : 'Vandaag is er nog niets afgevinkt. Dat hoeft ook niet.') + (gepost ? ' ' + hoofdl(aantalTekst(gepost, 'post', 'posts')) + ' geplaatst.' : '');
 }
 function heldHtml(g, tijd, wan, h1, zin, doe){
@@ -2045,7 +2052,7 @@ function feestHtml(){
   return m ? '<button class="strook feest" style="' + stijl(NEUTRAAL) + '" data-a="blad" data-d="shop">' + LOGO + '<div><b>' + esc(m.kop.replace(/\.$/, '')) + '</b><span>' + esc(m.sub.replace('de Werkplaats', 'je werkplaats')) + ' Proficiat.</span></div><i aria-hidden="true">›</i></button>' : '';
 }
 function htmlOv(){
-  const st = standVan(), avond = st === 'avond', V = voorJou(), delen = spaanDelen(), rij = R.rij, g = rij.find(function(x){ return !x.blok; }), tijd = hoofdl(DF_VOL.format(new Date())) + (avond ? ', avond' : '');
+  const st = standVan(), avond = st === 'avond', V = voorJou(), delen = spaanDelen(), rij = R.rij, g = rij.find(function(x){ return !x.blok; }), tijd = hoofdl(DF_VOL.format(werkdag())) + (isNacht() ? ', nacht' : avond ? ', avond' : '');
   if (laadBlokkade) return heldHtml(null, tijd, '', 'Dit toestel leest niet meer', 'De gegevens op dit toestel zijn beschadigd. Online staat alles nog.', knop('herstel', '', 'Haal alles opnieuw op'));
   if (!state.builds.length && (!heeftToken() || sleutelMis)) return heldHtml(null, tijd, '', 'Welkom', 'Hier komt je werk.', '') + sleutelBlok();
   if (!state.builds.length) return state.feeds.opgehaald ? heldHtml(null, tijd, '', 'Nog geen gitaren', 'Er staat nog niets in je lijst.', '') : heldHtml(null, tijd, '', 'Even ophalen', 'Je gitaren komen zo binnen.', '');
