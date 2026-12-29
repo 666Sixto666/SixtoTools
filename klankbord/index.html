@@ -2116,7 +2116,8 @@ const blokKop = function(t, sub){ return '<h3>' + t + (sub ? '<small>' + sub + '
 /* Wat na deze stap komt: wat bij dezelfde gitaar ook nog moet, anders de volgende stappen van haar lijst. */
 function daarnaG(g){
   const l = g.hoofd, afst = g.lijnen.some(function(x){ return x.laatst; }), fase = l.ph && l.ph.steps.length ? l.ph.steps : g.k === 'b' ? [] : g.o.checklist, n = fase.findIndex(function(x){ return x.id === l.s.id; });
-  const uit = g.lijnen.filter(function(x){ return x !== l && (!x.vroeger || afst); }).map(function(x){ return x.s; }).concat(n < 0 ? [] : fase.slice(n + 1).filter(function(x){ return !x.checked; })), T = [];
+  const w = l.mal && g.k === 'b' ? printNodigVoor(l.mal) : null, eerst = w ? alleStappen(g.o).filter(function(x){ return !x.checked && w.test(x.text); }).slice(0, 1) : [];      // na de print komt eerst het monteren ervan
+  const uit = eerst.concat(g.lijnen.filter(function(x){ return x !== l && (!x.vroeger || afst); }).map(function(x){ return x.s; })).concat(n < 0 ? [] : fase.slice(n + 1).filter(function(x){ return !x.checked; })), T = [];
   uit.forEach(function(x){ const t = kortDoe(x.text); if (T.indexOf(t) < 0 && T.length < 2) T.push(t); });
   return T.map(function(t, i){ return i ? t.charAt(0).toLowerCase() + t.slice(1) : t; }).join(', dan ');
 }
