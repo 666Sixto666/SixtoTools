@@ -148,7 +148,7 @@ details[data-f] b{display:block}#blad p{margin-bottom:14px}
 .kz{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.kz button{border:2px solid #ffffff80;border-radius:99px;padding:0 16px;min-height:46px;font-weight:650;font-size:16px}.kz button[aria-pressed=true]{background:#fff;color:#1c1a18;border-color:#fff}
 .ka{margin:12px 0 0}.ka>b{display:block;font-size:19px;font-weight:600;line-height:1.35}#blad .ka p{margin:6px 0 0;font-size:16px}.ka .kz{gap:8px}.ka .kz button:first-child{background:#fff;color:#1c1a18;border-color:#fff}.gs>.ka:first-child{margin-top:0}
 .kd{display:flex;gap:10px;align-items:center;min-height:44px}.kd .st{flex:none;width:12px;height:12px;border-radius:99px;background:var(--k,#d8d3cc);box-shadow:0 0 0 1px #ffffff59;align-self:flex-start;margin-top:15px}.kd>div{flex:1;min-width:0;padding:10px 0}.kd b{display:block;font-size:16px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}.kd span{display:block;font-size:15px;line-height:1.35;color:#d8d3cc}.kd.uit b{color:#d8d3cc}.kd .mini.br{border:0;padding:0 0 0 10px;font-size:16px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
-.vraagr{border-top:1px solid #ffffff40;padding:14px 0 6px}.vraagr .t{font-size:18px;font-weight:650;line-height:1.3}.vraagr .t span{display:block;font-size:16px;font-weight:400;color:#d8d3cc}.vraagr .kz{margin:10px 0 6px}.vraagr .knop{min-height:48px}
+.vraagr{border-top:1px solid #ffffff40;padding:14px 0 6px}.vraagr .t{font-size:18px;font-weight:650;line-height:1.3}.vraagr .t span{display:block;font-size:16px;font-weight:400;color:#d8d3cc}.vraagr .kz{margin:10px 0 6px}.vraagr .knop{min-height:48px}.agenda>.dz:first-child{border-top:0;padding-top:20px}
 .gfoto{display:block;max-width:62%;max-height:260px;border-radius:14px;margin:0 0 10px}.gklad{display:flex;gap:14px;align-items:center;margin:0 0 10px}.gklad img{height:72px;border-radius:12px}
 .fm{display:block;margin:6px 0 10px}.fm .knop{margin-top:14px}.fv{display:block;margin-bottom:14px}.fv>span{display:block;font-weight:650;font-size:16px;margin-bottom:5px}
 .fv input,.fv select,.fv textarea,.erbij input,.sj input{width:100%;min-height:52px;border:0;border-radius:14px;background:#fff;color:#1a1a1a;padding:0 14px;font:inherit;font-size:17px;color-scheme:light}.fv textarea{min-height:110px;padding:12px 14px;resize:vertical}
@@ -1661,7 +1661,8 @@ async function haalFeeds(){
       lees(P + 'cijfers.csv', function(t){ f.cijfers = t; }),
       lees(P + 'koers.json', function(j){ f.proeven = (j.tests || []).map(function(t){ return { naam: t.naam, tot: t.tot, stand: t.stand }; }); f.koers = j.voorstellen || []; f.koersDag = j.bijgewerkt || ''; f.koersData = { samenvatting: j.samenvatting, tests: j.tests, cijfers: j.cijfers, onderzoek: j.onderzoek, gaten: j.gaten, afgewerkt: j.afgewerkt }; }),
       lees(P + 'requests/koers.json', function(j){ f.koersKeuzes = { besluiten: j.besluiten || {} }; }, function(){ f.koersKeuzes = { besluiten: {} }; }),
-      lees(P + 'feedback.json', function(j){ fb.data = j; fb.afspraken = f.afspraken = j.afspraken || []; fb.lessen = f.lessen = j.lessen || []; f.notities = j.notities || []; f.antwoorden = j.antwoorden || {}; f.verwerkt = j.verwerkt || {}; }),
+      lees(P + 'feedback.json', function(j){ fb.data = j; fb.afspraken = f.afspraken = j.afspraken || []; fb.lessen = f.lessen = j.lessen || []; f.notities = j.notities || []; f.antwoorden = j.antwoorden || {}; f.verwerkt = j.verwerkt || {}; f.beloftes = j.beloftes || {}; }),
+      lees(P + 'mee.json', function(j){ f.mee = j; }, function(){ f.mee = null; }),
       lees(P + 'kaartjes.json', function(j){ straks.kaartjes = j; }, function(){ straks.kaartjes = null; }).then(function(){ return straks.kaartjes ? lees(P + 'requests/kaartjes.json', function(j){ straks.kaartKeuzes = { keuzes: j.keuzes || {} }; }, function(){ straks.kaartKeuzes = { keuzes: {} }; }) : null; }),
       lees(P + 'requests/feedback.json', function(j){ straks.reacties = j.reacties || {}; }, function(){ straks.reacties = {}; }),
       lees(P + 'requests/gezien.json', function(j){ straks.samen = { gezien: j.gezien || {}, later: j.later || {} }; }, function(){ straks.samen = { gezien: {}, later: {} }; }),
@@ -1677,7 +1678,7 @@ async function haalFeeds(){
   } catch (e) { f.fout = e instanceof TypeError ? 'geen internet' : e.message; }
   if (snelGezien >= sinds) delete straks.kaartjes;      // het gesprek las intussen iets verser
   /* In één keer: anders lijkt een vers bericht of een keuze heel even weg. */
-  Object.assign(f, straks); pasRijToe(sinds); laterGelijk(); feedBezig = false; werkAfLog(); bewaar(true); pasKaartjesToe(true); if (!f.fout) deelGezien();
+  Object.assign(f, straks); pasRijToe(sinds); laterGelijk(); feedBezig = false; werkAfLog(); bewaar(true); pasKaartjesToe(true); if (!f.fout) { deelGezien(); setTimeout(function(){ if (!vinger) kiesDagZin(); }, 0); }
   const na = JSON.stringify([Object.assign({}, f, { opgehaald: 0 }), fb.afspraken, fb.lessen, state.rij]);
   if (na !== haalFeeds.vorig || voor === null) { haalFeeds.vorig = na; render(); } else updateBewaard();
 }
@@ -1935,7 +1936,7 @@ function render(){
   if (laagOp === 'blad') toonBlad();
   if (laagOp === 'leven' && levenNu) leven(levenNu, false, true);
   const n = telNieuw(); $('#naarV').innerHTML = 'Vertel aan Spaan…' + (n ? '<b aria-label="' + n + ' nieuw">' + n + '</b>' : '');
-  kleur(); updateBewaard(); klok();
+  kleur(); updateBewaard(); klok(); bezoekGezien();
 }
 const naamG = function(g){ return g.k === 'w' ? 'Werkplaats' : wieVan(g.o); };
 const kleurG = function(g){ return g.k === 'w' ? KLEUR.werkplaats : kleurVan(g.o); };
@@ -2065,15 +2066,6 @@ function standVan(){ const n = new Date(), u = n.getHours(); return u >= 23 || u
 /* Na middernacht loopt de avond van gisteren nog: tot RITME.ochtend hoort alles bij die dag. */
 const isNacht = function(){ return new Date().getHours() < RITME.ochtend; };
 const werkdag = function(){ const n = new Date(); if (isNacht()) n.setDate(n.getDate() - 1); return n; };
-function vandaagZin(){
-  const dagen = [dagStr(werkdag()), dagStr()], nu_ = function(d){ return dagen.indexOf(d) >= 0; }, g = {}; let n = 0, m = 0;
-  const tel = function(s){ if (s.checked && nu_(s.date)) { n++; m += stapInfo(s).duur; return true; } return false; };
-  state.builds.forEach(function(b){ alleStappen(b).forEach(function(s){ if (tel(s)) g[kortNaam(b)] = 1; }); });
-  state.jobs.forEach(function(j){ j.checklist.forEach(tel); });
-  (state.mallen || []).forEach(function(x){ if (x.stand !== 'te_printen' && nu_(x.geprintDatum)) m += 15; });
-  const gepost = state.feeds.posts.posts.filter(function(p){ return postStempels(p).some(function(x){ return nu_(dagStr(new Date(x))); }); }).length;
-  return (n ? aantalTekst(n, 'stap', 'stappen') + ' afgevinkt' + (Object.keys(g).length ? ' aan ' + Object.keys(g).join(' en ') : '') + ', ± ' + duurTekst(m) + ' werk.' : 'Vandaag is er nog niets afgevinkt. Dat hoeft ook niet.') + (gepost ? ' ' + hoofdl(aantalTekst(gepost, 'post', 'posts')) + ' geplaatst.' : '');
-}
 function heldHtml(g, tijd, wan, h1, zin, doe){
   const b = g && beeldHtml(g); return '<div class="held' + (b ? '' : ' kaal') + '" style="' + stijl(g ? kleurG(g) : NEUTRAAL) + '">' + (b || LOGO) + '<button class="merk" data-a="blad" data-d="tonen" aria-label="Je site en Forma">' + LOGO + '</button><div><time>' + tijd + '<span class="stand"></span></time>' + (wan ? '<p class="wan">' + wan + '</p>' : '') + '<h1' + pas(String(h1).replace(/<[^>]*>/g, '')) + '>' + h1 + '</h1><p>' + zin + '</p><div class="doe">' + doe + '</div></div></div>';
 }
@@ -2106,7 +2098,7 @@ function htmlOv(){
   const bekend = /^(Nu\b|Spaan wacht op Tom|Voorstel voor|Te filmen|Klanten|Content|Spaan volgt op|Deze week|Builds|Cijfers)/, spaan = regelsVan(vindDeel(delen, /^Spaan volgt op/)).map(li);
   delen.filter(function(d){ return !bekend.test(d.titel); }).forEach(function(d){ regelsVan(d).forEach(function(r){ spaan.push(li(Object.assign({}, r, { kop: d.titel + (r.kop ? ': ' + r.kop : '') }))); }); });
   const wk = vindDeel(delen, /^Deze week/), week = [li({ body: weekRegel() })].concat(regelsVan(wk).map(li));
-  return h + '<div class="posts-in agenda">' + A + afHtml() + restHtml({ P: P, spaan: spaan, week: week, maandag: st === 'maandag' }) + '</div>';
+  return h + '<div class="posts-in agenda">' + (d0 && d0.nieuw ? '' : dagZinHtml()) + sindsHtml() + A + afHtml() + restHtml({ P: P, spaan: spaan, week: week, maandag: st === 'maandag' }) + '</div>';
 }
 /* ---------- de agenda: vier blokken, elk in de volgorde van afhandelen (Tom koos vorm A op 24/12/2026) ----------
    Gitaren: vaste dagvolgorde uit rangschik(), want stappen hebben geen datum. Admin: op datum. Klanten: eerst wie op Tom wacht. Elk punt staat in één blok. */
@@ -2377,7 +2369,10 @@ const G_SOORT = { pluim: 'Goed bezig', eerlijk: 'Eerlijk gezegd', idee: 'Idee', 
 let klad = '', kladVoor = '', gezien = {}; try { gezien = JSON.parse(localStorage.getItem('klankbord-gezien') || '{}') || {}; } catch (e) {}
 const tijdVan = function(t){ return t ? Date.parse(String(t).length === 10 ? t + 'T08:00' : t) || 0 : 0; };
 /* Klaar (23/12, Tom): is een opdracht uitgevoerd, dan is dat een nieuw bericht van Spaan, met teller, niet enkel een woord op het oude kaartje. */
-const klaarVan = function(k){ const V = state.feeds.verwerkt || {}; return k.filter(function(c){ return c.soort === 'werk' && V['kaart:' + c.id]; }).map(function(c){ const t = String(V['kaart:' + c.id]), m = t.match(/^(\d{4}-\d{2}-\d{2}):\s*/); return { dag: m ? m[1] : '', tekst: hoofdl(m ? t.slice(m[0].length) : t) }; }); };
+const klaarTekst = function(s){ const v = (state.feeds.verwerkt || {})[s], m = v && String(v).match(/^(\d{4}-\d{2}-\d{2}):\s*([\s\S]*)$/); if (!v) return null; const t = String(m ? m[2] : v).replace(/^(later:?\s*)?terug \d{4}-\d{2}-\d{2}\s*[:,.]?\s*/i, '').trim(); return t ? { dag: m ? m[1] : '', tekst: hoofdl(t) } : null; };
+const klaarVan = function(k, id){ return k.filter(function(c){ return c.soort === 'werk'; }).map(function(c){ return klaarTekst('kaart:' + c.id); }).concat(klaarTekst('belofte:' + id)).filter(Boolean); };
+/* Belofte is belofte (30/12): zei Spaan "ik kijk vrijdag", dan staat zijn antwoord die dag onder hetzelfde bericht, met teller. Tot dan staat er wanneer. */
+const beloofd = function(id){ const b = (state.feeds.beloftes || {})[id]; return b && !klaarTekst('belofte:' + id) ? b.dag : ''; };
 /* Gelezen op één toestel is gelezen op elk toestel (29/12). Een antwoord van meer dan een week oud telt nooit als nieuw: een vers toestel begint dus niet met een berg meldingen. */
 const OUD_NA = 7 * 86400000;
 const alGelezen = function(id, v){ return [gezien[id], (state.feeds.samen.gezien || {})[id]].some(function(g){ return g !== undefined && (g === v || (id.indexOf('klaar:') !== 0 && tijdVan(g) >= tijdVan(v))); }); };
@@ -2396,7 +2391,7 @@ function draad(){
   U.forEach(function(x){
     if (x.a && !x.a.tekst) x.a = null;
     x.k = x.soort === 'bericht' ? kaartenBij(x.id) : []; x.kies = x.k.some(isOpen); x.wacht = !!(x.r && x.r.tekst && !x.a); x.open = x.soort === 'koers' ? !x.b : x.soort !== 'bericht' && !x.r; x.nieuw = !!(x.a && !alGelezen(x.id, x.a.tijd) && nu() - tijdVan(x.a.tijd) < OUD_NA);
-    x.klaar = klaarVan(x.k); x.kSleutel = x.klaar.map(function(c){ return c.dag + c.tekst; }).join('|'); x.pasKlaar = x.klaar.some(function(c){ return nu() - tijdVan(c.dag) < 3 * 86400000; }) && !alGelezen('klaar:' + x.id, x.kSleutel); if (x.pasKlaar) x.nieuw = true;
+    x.klaar = klaarVan(x.k, x.id); x.kSleutel = x.klaar.map(function(c){ return c.dag + c.tekst; }).join('|'); x.pasKlaar = x.klaar.some(function(c){ return nu() - tijdVan(c.dag) < 3 * 86400000; }) && !alGelezen('klaar:' + x.id, x.kSleutel); if (x.pasKlaar) x.nieuw = true;
     x.laatst = x.pasKlaar ? nu() : Math.max(tijdVan(x.tijd), tijdVan(x.r && x.r.tijd), tijdVan(x.a && x.a.tijd)); });
   return U.sort(function(a, b){ return b.laatst - a.laatst; });
 }
@@ -2424,7 +2419,7 @@ function draadHtml(x){
   if (!eigen) h += klein(x.kop + (x.auto ? ', ziet de app' : x.tijd && x.soort !== 'koers' ? ', ' + inZin(wanneer(x.tijd)) : '') + (x.zeker && x.zeker !== 'feit' ? ' (' + (x.zeker === 'oordeel' ? 'mijn oordeel' : x.zeker) + ')' : '')) + groot(x.tekst) +
     (x.waarom ? '<details data-f="w' + esc(x.id) + '"' + (openF['w' + x.id] ? ' open' : '') + '><summary>Waarom</summary><p class="wit">' + tk(x.waarom) + '</p></details>' : '');
   if (x.r && x.r.tekst) h += klein(wanneer(x.r.tijd) + (x.r.foto && !fotoSrc[x.r.foto] ? ', jij, met een foto:' : ', jij:'), x.r.tekst) + (x.r.foto && fotoSrc[x.r.foto] ? '<img class="gfoto" src="' + fotoSrc[x.r.foto] + '" alt="Je foto">' : '');
-  if (x.a) h += groot(x.a.tekst) + x.k.map(kaartHtml).join('') + x.klaar.map(function(c){ return '<div class="kd kl"><i class="st"></i><div><b>Klaar' + (c.dag ? ', ' + inZin(wanneer(c.dag)) : '') + '</b><span>' + tk(c.tekst) + '</span></div></div>'; }).join('');
+  if (x.a) h += groot(x.a.tekst) + x.k.map(kaartHtml).join('') + x.klaar.map(function(c){ return '<div class="kd kl"><i class="st"></i><div><b>Klaar' + (c.dag ? ', ' + inZin(wanneer(c.dag)) : '') + '</b><span>' + tk(c.tekst) + '</span></div></div>'; }).join('') + (beloofd(x.id) ? '<p class="n">Spaan komt hierop terug, ' + (beloofd(x.id) < dagStr() ? 'zo snel het kan' : dagv(beloofd(x.id))) + '.</p>' : '');
   else if (x.wacht) h += '<p class="n">' + wachtZin(x, onder) + '</p>';
   if (x.soort === 'koers') h += '<div class="kz">' + x.keuzes.map(function(k){ return '<button data-a="koers" data-d="' + esc(x.id + '|' + k) + '" aria-pressed="' + !!(x.b && x.b.keuze === k) + '">' + esc(k) + '</button>'; }).join('') + '</div>';
   else if (!eigen && !(x.r && x.r.tekst)) h += '<div class="kz">' + Object.keys(G_KEUZE).map(function(k){ return '<button data-a="reageer" data-d="' + esc(x.id + '|' + k) + '" aria-pressed="' + !!(x.r && x.r.keuze === k) + '">' + G_KEUZE[k] + '</button>'; }).join('') + '</div>' +
@@ -2843,7 +2838,7 @@ function kaartHtml(k){
     '<div class="kz">' + kn_('goed', 'Goed') + '<button data-a="kaartpas" data-d="' + esc(k.id) + '" aria-expanded="' + !!openF['k' + k.id] + '">Aanpassen</button>' + kn_('laat', 'Laat maar') + '</div>' +
     (openF['k' + k.id] ? '<form class="fm" data-form="kaart" data-d="' + esc(k.id) + '"><textarea class="nootveld laag2" id="k-' + esc(k.id) + '" name="tekst" maxlength="500" aria-label="Hoe wil je het anders?" placeholder="Hoe wil je het?"></textarea><button class="knop" type="submit">Stuur</button></form>' : '') + '</div>';
   const w = r && r.keuze, terugK = !k.raad && ((w === 'goed' || w === 'gedaan') && !r.al && !klaarW || (k.soort === 'werk' && k.meteen && !r && !klaarW));
-  const s = klaarW ? 'Uitgevoerd.' : w === 'laat' ? 'Laat maar.' : w === 'aanpassen' ? 'Aangepast: ' + r.tekst : r && r.al ? 'Stond al zo.' : k.raad || k.soort === 'werk' ? 'Spaan werkt het uit.' : w ? 'Gedaan.' : k.soort === 'foto' && !vanMij(k.bericht) ? 'Gebeurt op het toestel met de foto.' : k.soort === 'stap_af' ? 'Stond al af.' : meteenK(k) && kanKaart(k) ? 'Komt er zo bij.' : 'Stond al zo.';
+  const s = klaarW ? 'Uitgevoerd.' : w === 'laat' ? 'Laat maar.' : w === 'aanpassen' ? 'Aangepast: ' + r.tekst : r && r.al ? 'Stond al zo.' : k.dag && k.dag > dagStr() ? 'Spaan doet het ' + dagv(k.dag) + '.' : k.raad || k.soort === 'werk' ? 'Spaan werkt het uit.' : w ? 'Gedaan.' : k.soort === 'foto' && !vanMij(k.bericht) ? 'Gebeurt op het toestel met de foto.' : k.soort === 'stap_af' ? 'Stond al af.' : meteenK(k) && kanKaart(k) ? 'Komt er zo bij.' : 'Stond al zo.';
   const o = (vindK(k) || {}).o || bouwK(k), kl = o && o.name ? kleurVan(o) : null;
   return '<div class="kd' + (w === 'laat' ? ' uit' : '') + '"><i class="st"' + (kl ? ' style="--k:' + kl[0] + '"' : '') + '></i><div><b>' + n + '</b>' + (k.soort === 'notitie' && w !== 'laat' ? '<span>' + tk(k.tekst) + '</span>' : '') + (s === 'Gedaan.' ? '' : '<span>' + tk(s) + '</span>') + '</div>' + (terugK ? '<button class="mini br" data-a="kaart" data-d="' + esc(k.id + '|' + (r ? 'terug' : 'laat')) + '">' + (r ? 'Zet terug' : 'Toch niet') + '</button>' : '') + '</div>';
 }
@@ -2912,6 +2907,86 @@ Object.assign(DOE_A, {
 ['kaart', 'gfoto'].forEach(function(k){ SCHRIJFT[k] = 1; });
 FORM.kaart = function(v, d){ if (!v('tekst')) return toonToast('Schrijf eerst hoe je het wil.'); openF['k' + d] = false; kiesKaart(d, 'aanpassen', v('tekst')); opnieuw(); };
 
+/* ===== DE APP LEEFT MEE (30/12/2026, Toms keuze "Bouw 1 tot 4") =====
+   1. Eén zin per dag van Spaan, met een knop, en enkel als er iets veranderde. Niets te zeggen = stil. Zelf gerekend, geen Claude.
+   2. Wat er veranderde sinds je vorige keer: wat Spaan deed, ook vanuit een gesprek in de Claude-app. De pc schrijft dat in mee.json (app/mee.py).
+   3. De avondzin telt alles mee: stappen, prints, foto's, maten, notities, posts en wat van je lijst ging.
+   Gelezen of weggetikt geldt op elk toestel (requests/gezien.json): dz:<zin> = de dag waarop ze gekozen werd, dzweg = de dag waarop Tom ze wegtikte, bezoek = tot waar hij alles zag. */
+const ETMAAL = 86400000, meeDingen = function(){ const m = state.feeds.mee; return m && Array.isArray(m.dingen) ? m.dingen.filter(function(x){ return x && x.t && x.w; }) : []; };
+const samenG = function(){ return state.feeds.samen.gezien || {}; };
+const lidw = function(b){ return 'de ' + kortNaam(b); }, klein1 = function(t){ t = String(t || ''); return /^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; };
+const plaatsD = function(m){ const n = kaal(m.naam).split(/[,;:(]|\s+v\d/)[0].trim(), b = getBuild(m.buildId); return klein1(b ? n.replace(new RegExp('\\s*\\b(?:Sixto\\s+)?' + kortNaam(b) + '\\b\\s*', 'i'), ' ').replace(/^[\s–-]+|[\s–-]+$/g, '') || n : n); };
+/* De dag uit "vóór do 31/12 (post za 2/1)". Zonder jaar: de dichtste. */
+function dagUit(t, voor){ const m = new RegExp(voor + '\\s+(?:[a-z]{2}\\s+)?(\\d{1,2})/(\\d{1,2})', 'i').exec(t); if (!m) return ''; const n = new Date(), k = [0, 1, -1].map(function(j){ return new Date(n.getFullYear() + j, m[2] - 1, +m[1], 12); }).sort(function(a, b){ return Math.abs(a - n) - Math.abs(b - n); })[0]; return dagStr(k); }
+const opDag = function(d){ const n = dagenTot(d); return n === 0 ? 'vandaag' : n === 1 ? 'morgen' : new Intl.DateTimeFormat('nl-BE', { weekday: 'long' }).format(new Date(d + 'T12:00')); };
+/* Alles wat Spaan vandaag zou kunnen zeggen, het belangrijkste eerst. id hangt aan het feit: elk feit wordt één keer gezegd. */
+function dagZinnen(){
+  const U = [], t = nu(), vrij = function(id){ return R && R.rij.find(function(g){ return g.id === id && !g.blok; }); }, vol = R && R.rij.find(function(g){ return !g.blok; });
+  filmRegels().filter(function(f){ return !f.af; }).forEach(function(f){
+    const d = dagUit(f.body, 'v[oó][oó]r'), n = d ? dagenTot(d) : 99, b = f.bouw && state.builds.find(function(x){ return kort(x).toLowerCase().indexOf(f.bouw) >= 0; }); if (!b || n < 0 || n > 3) return;
+    const p = dagUit(f.body, 'post'), wat = klein1(f.kop.split(/\s+[·|–-]\s+/)[1] || ''), res = regelsVan(vindDeel(spaanDelen(), /^Spaan volgt op/)).some(function(r){ return /reserve/i.test(r.body) && r.body.toLowerCase().indexOf(f.bouw) >= 0; });
+    U.push({ id: 'film|' + b.id + '|' + d, zin: 'Lukt ' + (wat ? 'de opname van ' + lidw(b) + ' (' + wat + ')' : 'de opname van ' + lidw(b)) + (n ? ' tegen ' : ' ') + opDag(d) + '?', sub: (p ? 'Het is voor de post van ' + (dagenTot(p) > 6 ? fmtDatum(p) : opDag(p)) + '.' : '') + (res ? ' Anders neemt de reserve die plek in.' : ''), a: 'ga', d: b.id, k: 'Naar ' + lidw(b), kan: !!R && R.rij.some(function(g){ return g.id === b.id; }) }); });
+  state.builds.filter(function(b){ return b.status === 'in_progress'; }).forEach(function(b){
+    const g = vrij(b.id), S = alleStappen(b);
+    if (g && vol !== g) {
+      const lak = S.filter(function(s){ return s.checked && stapInfo(s).rustWoord === LAK; }).map(function(s){ return { s: s, tot: vinkMoment(s) + stapInfo(s).rust * UUR }; }).sort(function(x, y){ return y.tot - x.tot; })[0];
+      if (lak && lak.tot <= t && t - lak.tot < ETMAAL) U.push({ id: 'lak|' + lak.s.id, zin: 'De lak van ' + lidw(b) + ' is droog.', sub: hoofdl(klein1(stapNaam(g))) + ' kan nu.', a: 'ga', d: b.id, k: 'Naar ' + lidw(b), kan: true, dag: 1 });
+      const m = printsVan(b).filter(function(q){ return q.stand !== 'te_printen' && (q.geprintOp || q.geprintDatum) && t - (q.geprintOp ? Date.parse(q.geprintOp) : new Date(q.geprintDatum + 'T12:00').getTime()) < 1.5 * ETMAAL && printNodigVoor(q); }).find(function(q){ const w = printNodigVoor(q); return S.some(function(s){ return !s.checked && w.test(s.text); }); });
+      if (m && !printsVan(b).some(function(q){ return q.stand === 'te_printen' && printNodigVoor(q); })) U.push({ id: 'geprint|' + m.id, zin: hoofdl(plaatsD(m)) + ' is geprint.', sub: 'Bij ' + lidw(b) + ' kan nu: ' + klein1(stapNaam(g)) + '.', a: 'ga', d: b.id, k: 'Naar ' + lidw(b), kan: true, dag: 1 });
+    }
+    const w = R && R.rij.find(function(x){ return x.id === b.id && x.blok === 'print'; });
+    if (w) { const q = w.hoofd.print; U.push({ id: 'print|' + q.id, zin: hoofdl(lidw(b)) + ' wacht op een print.', sub: 'Zet je "' + kaal(q.naam) + '" aan, dan kan ze verder.', a: 'blad', d: 'voorraad', k: 'Naar de prints', kan: true }); }
+  });
+  return U.filter(function(x){ return x.kan; });
+}
+/* De zin van vandaag, op elk toestel dezelfde. Klopt ze niet meer (Tom deed het), dan verdwijnt ze en blijft het stil. */
+function dagZin(){
+  const v = dagStr(werkdag()), G = samenG(); if (G.dzweg === v) return null; const nuG = Object.keys(G).filter(function(k){ return k.indexOf('dz:') === 0 && G[k] === v; }).sort()[0]; if (!nuG) return null;
+  const x = dagZinnen().find(function(y){ return 'dz:' + y.id === nuG; }); return x && !(x.dag && standVan() === 'avond') ? x : null;
+}
+function kiesDagZin(){
+  if (!MAG || document.hidden || isNacht() || !R || !state.feeds.opgehaald) return; const v = dagStr(werkdag()), G = samenG(); if (Object.keys(G).some(function(k){ return k.indexOf('dz:') === 0 && G[k] === v; })) return;
+  const avond = standVan() === 'avond', x = dagZinnen().find(function(y){ return !G['dz:' + y.id] && !(y.dag && avond); }); if (!x) return; const w = {}; w['dz:' + x.id] = v; deelSamen('gezien', w); render();
+}
+function dagZinHtml(){ const x = dagZin(); return x ? '<div class="vraagr dz"><div class="t">' + tk(x.zin) + (x.sub ? '<span>' + tk(x.sub.trim()) + '</span>' : '') + '</div><div class="kz">' + knop('dzga', x.a + '|' + x.d, esc(x.k)) + knop('dzweg', '', 'Oké', 'stil') + '</div></div>' : ''; }
+const dagZinWeg = function(){ deelSamen('gezien', { dzweg: dagStr(werkdag()) }); };
+Object.assign(DOE_A, { dzga: function(d){ const i = d.indexOf('|'); dagZinWeg(); DOE_A[d.slice(0, i)](d.slice(i + 1)); render(); }, dzweg: function(){ dagZinWeg(); render(); } });
+
+/* ---------- sinds je vorige keer ---------- */
+let bezoekVan = null, bezoekWeg = 0;
+const bezoekNieuw = function(){ bezoekVan = null; };      // start.js: terug na meer dan een half uur weg = een nieuw bezoek
+function sindsLijst(){
+  if (bezoekVan === null) { if (!state.feeds.mee) return []; const b = Date.parse(samenG().bezoek || '') || 0; bezoekVan = Math.max(b, nu() - (b ? 7 : 1) * ETMAAL); }
+  const per = {}; meeDingen().filter(function(x){ return x.d === 'spaan' && Date.parse(x.t) > bezoekVan && x.s !== 'maat' && x.s !== 'noot'; }).forEach(function(x){ const k = x.s + '|' + x.g + '|' + (x.w.replace(/ (is af|staat weer open|is geprint|staat bij te printen|moet weer geprint worden)$/, '')); delete per[k]; per[k] = x; });
+  return Object.keys(per).map(function(k){ return per[k]; }).reverse();
+}
+function sindsHtml(){
+  const L = sindsLijst(); if (!L.length) return '';
+  const zin = function(x){ return x.s === 'punt' ? 'Nieuw op je lijst: ' + x.w : x.s === 'postklaar' ? 'Post klaar: ' + korteTitel(x.w) : (x.g ? x.g + ': ' : '') + x.w; };
+  return '<details class="fase" data-f="sinds"' + (openF.sinds ? ' open' : '') + '><summary>Sinds je vorige keer<span>' + (L.length === 1 ? tk(L[0].s === 'postklaar' ? 'post klaar' : L[0].g || L[0].w) : L.length + ' dingen') + '</span></summary>' + lt(L.slice(0, 12).map(function(x){ return '<li>' + tk(hoofdl(punt(zin(x)))) + '</li>'; })) + '</details>';
+}
+/* Gezien = het overzicht staat open, in beeld, en er zit iemand bij. Dit bezoek blijft het staan; de volgende keer niet meer. */
+function bezoekGezien(){
+  if (document.hidden || laagOp || plek !== 'ov' || !MAG || nu() - laatstTik > 3 * 60000 || !sindsLijst().length) return; const t = sindsLijst().map(function(x){ return x.t; }).sort().pop();
+  if (!(Date.parse(samenG().bezoek || '') >= Date.parse(t))) deelSamen('gezien', { bezoek: t });
+}
+
+/* ---------- 's avonds ---------- */
+const opsom = function(L){ return L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' en ' + L[L.length - 1]; };
+function vandaagZin(){
+  const dagen = [dagStr(werkdag()), dagStr()], op = function(d){ return !!d && dagen.indexOf(d) >= 0; }, opT = function(t){ return !!t && op(dagStr(new Date(t))); }, S = [], per = [], L = []; let m = 0;
+  const tel = function(o, naam){ const s = alleStappen(o).filter(function(q){ return q.checked && op(q.date); }); if (!s.length) return; s.forEach(function(q){ m += stapInfo(q).duur; }); per.push({ n: s.length, wat: s.length === 1 ? klein1(kortDoe(s[0].text)) : '', naam: naam }); };
+  state.builds.forEach(function(b){ tel(b, kortNaam(b)); }); state.jobs.forEach(function(j){ tel(j, 'een herstelling'); });
+  const n = per.reduce(function(a, x){ return a + x.n; }, 0);
+  if (n) L.push(per.length === 1 && per[0].wat && per[0].wat.length < 34 ? per[0].wat + ' (' + per[0].naam + ')' : aantalTekst(n, 'stap', 'stappen') + ' aan ' + opsom(per.map(function(x){ return x.naam; })));
+  const pr_ = state.mallen.filter(function(q){ return q.stand !== 'te_printen' && op(q.geprintDatum); }); m += pr_.length * 15; if (pr_.length) L.push(pr_.length === 1 ? plaatsD(pr_[0]) + ' geprint' : pr_.length + ' prints klaar');
+  let f = 0; state.builds.forEach(function(b){ (b.photos || []).forEach(function(p){ if (p.gemaakt && opT(p.gemaakt)) f++; }); }); if (f) L.push(aantalTekst(f, 'foto', "foto's"));
+  const M = meeDingen().filter(function(x){ return x.d === 'tom' && opT(x.t); }), uniek = function(s){ const o = {}; M.forEach(function(x){ if (x.s === s) o[x.g + (s === 'maat' ? x.w.split(':')[0] : x.w)] = 1; }); return Object.keys(o).length; }, ma = uniek('maat'), no = uniek('noot'); if (ma) L.push(aantalTekst(ma, 'maat', 'maten') + ' genoteerd'); if (no) L.push(aantalTekst(no, 'notitie', 'notities'));
+  const af = Object.keys(state.afLog).filter(function(k){ return opT(state.afLog[k].at); }).length; if (af) L.push(aantalTekst(af, 'ding', 'dingen') + ' van je lijst');
+  const gepost = state.feeds.posts.posts.filter(function(p){ return postStempels(p).some(opT); }).length; if (gepost) L.push(aantalTekst(gepost, 'post', 'posts') + ' geplaatst');
+  return L.length ? 'Vandaag: ' + opsom(L) + '.' + (n && m >= 10 ? ' ± ' + duurTekst(m) + ' werk.' : '') : 'Vandaag is er nog niets genoteerd. Dat hoeft ook niet.';
+}
+
 /* ---------- start ---------- */
 laadState(); laadSyncMeta(); fotosKlaar = startFotos();
 try { const z = JSON.parse(localStorage.getItem('klankbord-bezig')); if (z && nu() - z.t < 12 * UUR) { zetBezig(z); plek = z.g; } } catch (e) {}
@@ -2923,7 +2998,7 @@ addEventListener('resize', function(){ laag(laagOp); ga(plek, true); });
 if (window.visualViewport) ['resize', 'scroll'].forEach(function(e){ visualViewport.addEventListener(e, function(){ const v = visualViewport, el = $('#blad'), o = el.scrollHeight - el.scrollTop - el.clientHeight < 90; el.style.setProperty('--tb', Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)) + 'px'); if (o && bladNu && bladNu.gesprek) el.scrollTop = el.scrollHeight; }); });
 document.addEventListener('focusout', function(){ setTimeout(function(){ if (bladNu && bladNu.later && !vinger) toonBlad(); }, 400); });
 let laatsteKeer = nu();
-document.addEventListener('visibilitychange', function(){ if (document.hidden) return; if (bezig) requestWake(); render(); if (nu() - laatsteKeer > 20000) { laatsteKeer = nu(); syncAlles(); } });
+document.addEventListener('visibilitychange', function(){ if (document.hidden) { bezoekWeg = nu(); return; } if (bezoekWeg && nu() - bezoekWeg > 30 * 60000) bezoekNieuw(); if (bezig) requestWake(); render(); if (nu() - laatsteKeer > 20000) { laatsteKeer = nu(); syncAlles(); } });
 setInterval(function(){ if (!document.hidden) { render(); syncAlles(); } }, 4 * 60000);
 if ('serviceWorker' in navigator && !PC && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function(){});
 
