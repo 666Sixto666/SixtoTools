@@ -1730,6 +1730,21 @@ function houdtTegen(l){
 function terugVraag(x){ const b = x.soort === 'spaan' && /\bterug/i.test(x.body) && x.body.indexOf('?') >= 0 && buildBij(x); return b || null; }
 /* Staat de gitaar weer bij het lopende werk (knop, kaartje of Alle gitaren), dan is die vraag beantwoord. Terugdraaien zet ze ook terug. */
 function terugAf(b, aan){ voorJou().lijst.filter(function(x){ return !!x.af !== aan && terugVraag(x) === b; }).forEach(function(x){ zetInRij({ s: 'done', id: x.txt, aan: aan }); }); }
+/* ===== DE VOLGORDE BINNEN EEN GITAAR (Tom, 30/12/2026) =====
+   Eén plek voor wat vóór wat moet; blad, overzicht en levensloop lezen allemaal hieruit.
+   Snaren gaan er pas op als alles gemonteerd en afgewerkt is, afstellen komt na de snaren, speeltest en eindbeeld na het afstellen. */
+const MONTAGE = /monteren|overzetten|solderen|bedraden|afschermen|kam maken|hals vastzetten|neck vastge|frets (persen|vlakken)|^kleur|lakken|polijsten|bijenwas/i;
+const SNAREN = /snaren opleggen|nieuwe snaren/i, AFSTELLEN = /^afstellen/i, NADIEN = /^(speeltest|na 1.2 weken|geluidsdemo|eindfoto)/i;
+function trap(s){ const t = s.text; return NADIEN.test(t) ? 3 : AFSTELLEN.test(t) ? 2 : SNAREN.test(t) ? 1 : MONTAGE.test(t) ? 0 : null; }
+/* Zet de regels van één gitaar in een volgorde die klopt. Wat Tom opzij legde, houdt niets tegen. Een stap die wacht op werk dat nu niet kan, wacht mee. */
+function volgorde(g){
+  const L = g.lijnen;
+  L.forEach(function(l){ const n = l.mal ? null : trap(l.s); l.eerst = null; if (!n) return;
+    l.eerst = L.find(function(x){ const m = x.mal ? null : trap(x.s); return m !== null && m < n && x.blok !== 'opzij'; }) || null;
+    l.laatst = !!l.eerst;                           // de rest van de app leest dit als 'nog niet aan de beurt'
+    if (l.eerst && !l.blok && l.eerst.blok) l.blok = l.eerst.blok === 'print' ? 'print' : 'eerst'; if (l.eerst && l.blok === 'print') l.print = l.eerst.print; });
+  L.sort(function(a, b){ return !!a.blok - !!b.blok || !!a.eerst - !!b.eerst || (a.eerst && b.eerst ? trap(a.s) - trap(b.s) : 0) || !!a.vroeger - !!b.vroeger || !!a.mal - !!b.mal || b.score - a.score; });
+}
 /* De volgorde tussen de gitaren hangt niet van het uur af (Tom, 24/12/2026): zelfde punten, zonder wat met de klok verandert. Het uur bepaalt enkel nog welke stap past en wat 's avonds te luid is. */
 const hard = function(l){ return !!l.blok && l.blok !== 'luid'; };
 function dagKeuze(g, t0){
@@ -1755,10 +1770,7 @@ function rangschik(datum){
     if (stof && lak && lak.score >= stof.score) { stof.score = lak.score + 1; }
     if (stof && lak) stof.voorEigenLak = true;
     if (g.k === 'b') g.lijnen = g.lijnen.concat(vroeger(g, ctx, t, datum));
-    /* Afstellen komt als laatste: staat er eerder nog iets te monteren of te lakken, dan gaat dat voor. Legt Tom dat opzij, dan mag het afstellen toch. */
-    if (g.k === 'b') { const fase = function(l){ return g.o.checklist.findIndex(function(p){ return l.ph && p.phase === l.ph.phase; }); };
-      g.lijnen.forEach(function(l){ l.laatst = l.info.werk === 'afstellen' && g.lijnen.some(function(x){ return !x.blok && !x.mal && x.info.werk !== 'afstellen' && fase(x) < fase(l); }); }); }
-    g.lijnen.sort(function(a, b){ return !!a.laatst - !!b.laatst || !!a.vroeger - !!b.vroeger || !!a.blok - !!b.blok || !!a.mal - !!b.mal || b.score - a.score; });
+    volgorde(g);
     g.hoofd = g.lijnen[0]; g.blok = g.hoofd.blok; const d = dagKeuze(g, t0); g.dagL = d.l; g.dagP = d.p;
     g.groep = g.k === 'b' && afspraak(g.o, 'voorrang') ? 0 : g.k === 'b' && afspraak(g.o, 'geenHaast') ? 2 : 1;
   });
@@ -1798,8 +1810,10 @@ function reden(g, R){
   if (g.blok === 'stof') return 'Pas als de lak van ' + kort(R.nat.o) + ' droog is, anders komt er schuurstof in. Dat is ' + totTekst(R.nat.tot) + '.';
   if (g.blok === 'print') return 'Wacht op de print: ' + kaal(l.print.naam) + '.';
   if (g.blok === 'luid') return 'Met een machine, dus voor overdag.';
+  if (g.blok === 'eerst') return 'Eerst: ' + doeKort(l.eerst.s.text).toLowerCase() + '.';
   if (g.blok === 'opzij') return 'Je legde dit opzij tot ' + totTekst(state.instellingen.uitgesteld[l.s.id]) + '.';
-  if (l.vroeger && !g.voorLak && !g.naSchuren) return g.lijnen.some(function(x){ return x.laatst; }) ? 'Eerst dit, daarna pas afstellen.' : 'Bleef open in een eerdere fase.';
+  if (!g.voorLak && !g.naSchuren && g.lijnen.some(function(x){ return x.eerst === l; })) { const na = g.lijnen.find(function(x){ return x.eerst === l; }); return 'Eerst dit, daarna pas ' + (trap(na.s) === 1 ? 'snaren en afstellen.' : trap(na.s) === 2 ? 'afstellen.' : 'de speeltest.'); }
+  if (l.vroeger && !g.voorLak && !g.naSchuren) return 'Bleef open in een eerdere fase.';
   if (l.voorEigenLak && !g.voorLak) return 'Eerst schuren, dan pas lakken: in natte lak mag geen stof komen.';
   if (g.voorLak) return 'Eerst het schuurwerk, daarna pas lakken bij ' + kort(g.voorLak.o) + ': in natte lak mag geen stof komen.';
   if (g.naSchuren) return 'Na het schuren van ' + kort(g.naSchuren.o) + '. De lak heeft dan ' + duurTekst(i.rust * 60) + ' rust.';
@@ -2261,7 +2275,7 @@ function leven(id, eind, stil){
     m.f.forEach(function(p, i){ const u = foto(p); S.push({ f: u, h: '<time>' + t + '</time><h2' + pas(zonderDag(p.caption) || kortNaam(b)) + '>' + tk(zonderDag(p.caption) || kortNaam(b)) + '</h2>' + (i === m.f.length - 1 && m.s.length ? '<p>' + tk(m.s.slice(0, 3).map(function(s){ return s.text; }).join('. ')) + (m.s.length > 3 ? ' en nog ' + (m.s.length - 3) : '') + '.</p>' : '') }); });
     if (!m.f.length) { const g = MIJLPAAL_STAP.map(function(x){ return m.s.some(function(s){ return x[0].test(s.text); }) && x[1]; }).find(Boolean), noot = m.s.length === 1 && m.s[0].note; S.push({ h: '<time>' + t + '</time><h2>' + tk(g || (m.s.length === 1 ? m.s[0].text : m.s.length + ' stappen')) + '</h2>' + (m.s.length === 1 && !g ? '' : stappen) + (noot ? '<p class="noot">' + tk(noot) + '</p>' : '') }); } });
   fb.lessen.filter(function(x){ return x.build === id; }).forEach(function(x){ S.push({ h: '<time>Geleerd</time><h2>' + tk(x.zin) + '</h2>' }); });
-  const nuL = lijnenVan(b, nu()), open = alleStappen(b).filter(function(s){ return !s.checked && !nuL.some(function(l){ return l.s.id === s.id; }); }), n = S.length || 1;
+  const gR = R.rij.find(function(x){ return x.id === b.id; }), nuL = gR ? gR.lijnen : lijnenVan(b, nu()), open = alleStappen(b).filter(function(s){ return !s.checked && !nuL.some(function(l){ return l.s.id === s.id; }); }), n = S.length || 1;
   const filmH = S.map(function(m, i){ return '<article class="mo ' + (m.f ? 'foto' : 'les') + '" style="--c:color-mix(in oklab,' + k[0] + ' ' + Math.round(i / n * 100) + '%,#8a6238)">' + (m.f ? '<img loading="' + (i > n - 3 || i < 2 ? 'eager' : 'lazy') + '" src="' + m.f + '" alt="">' : '') + m.h + '</article>'; }).join('') +
     '<article class="mo lijst"><h2>' + (nuL.length ? 'Nu: ' + tk(doeKort(nuL[0].s.text)) : b.status === 'on_hold' ? 'Ligt even stil' : 'Alles is af') + '</h2>' + (nuL.length > 1 ? '<h3 style="margin-top:26px">Kan ook nu</h3><ul>' + nuL.slice(1).map(function(l){ return '<li>' + tk(hoofdl(doeKort(l.s.text))) + '</li>'; }).join('') + '</ul>' : '') + (open.length ? '<h3 style="margin-top:26px">Dan nog</h3><ul>' + open.map(function(s){ return '<li>' + tk(s.text) + '</li>'; }).join('') + '</ul>' : '') + '<button class="knop" data-a="stappen" data-d="' + id + '" style="align-self:flex-start">Alle stappen</button></article>';
   const F = $('#film'), hier = F.scrollTop; levenNu = id; if (stil && F._h === filmH) return; $('#leven').setAttribute('style', stijl(k)); F.innerHTML = F._h = filmH;
