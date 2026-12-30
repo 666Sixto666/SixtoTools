@@ -194,7 +194,7 @@ details[data-f] b{display:block}#blad p{margin-bottom:14px}
   .onder{right:auto;width:calc(var(--ov) - 28px);z-index:4}#ov .doe .stil{padding:0 4px}
   .laag{left:var(--ov);transform:translateX(100%);z-index:2}#dicht,#vdicht{left:24px}#pdicht,.dichtk{left:calc(var(--ov) + 24px)}.gkop,.gbalk{padding-left:40px;padding-right:40px}.gkop>:last-child{margin-right:auto}#blad .gkop h2{flex:none}.gs,.grij{max-width:680px}.pvknop{right:24px}
   .posts-in{max-width:820px;padding-left:40px;padding-right:40px}#ov .posts-in{padding-left:22px;padding-right:22px}.eerst>div{padding:0 40px;max-width:820px}
-  .voor{padding:30px 48px 60px;max-width:900px}.naam{left:48px}.gl:not(#ov) .wp{display:none}.meer{padding:36px 48px 80px}.meer>*{max-width:760px}.voor h1{font-size:60px}.beeld img{object-position:50% 45%}
+  .voor{padding:30px 48px 60px;max-width:900px}.naam{left:48px}.gl:not(#ov) .wp{right:48px}.meer{padding:36px 48px 80px}.meer>*{max-width:760px}.voor h1{font-size:60px}.beeld img{object-position:50% 45%}
   #meld{left:calc(var(--ov) + 24px);right:auto;width:460px;bottom:24px}
   #film{padding:0 40px}#film>*{max-width:640px}
   .fgrid{grid-template-columns:repeat(5,1fr)}.tegels{grid-template-columns:repeat(3,1fr)}.pv{padding:90px 60px 60px;max-width:900px;margin:0 auto}.pvfotos{grid-template-columns:repeat(3,1fr)}
@@ -220,27 +220,40 @@ details.fase>summary::after{content:'';flex:none;width:9px;height:9px;margin:-5p
 #ov{overflow-anchor:none}.kaartje h4+.pr{border-top:0}
 /* Afgevinkt */
 #ov .uitleg{font-size:16px;color:#d8d3cc;margin:0 0 10px}#ov h4{font-size:18px;font-weight:750;margin:18px 0 6px}
-/* onder Voor jou: de drie vormen */
-.rijtje{display:flex;gap:4px;height:92px;border-radius:14px;overflow:hidden;margin-bottom:12px}.rijtje img,.rijtje i{flex:1 1 0;min-width:0;height:100%;object-fit:cover;object-position:50% 60%;background:var(--k)}
-.deuren{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.deuren button,.kaartje{background:#37312b;border-radius:20px}.deuren button{padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-start}
-.deuren b,.kaartje.gitaren b{display:block;font-size:18px;font-weight:700;line-height:1.2}.deuren span,.kaartje.gitaren span{display:block;font-size:15px;line-height:1.3;color:#d8d3cc;margin-top:4px}
-.rond{margin-top:30px}.rond .lt li{font-size:17px;padding:10px 0}
-.kaartje{display:block;width:100%;padding:4px 16px;margin-top:10px}.kaartje.gitaren{padding:12px 16px 16px;display:block}.kaartje.gitaren .rijtje{margin:0 -4px 12px}.kaartje>.pr:first-child,.kaartje>.lt:first-child li:first-child,.kaartje h4+.lt li:first-child{border-top:0}#ov .kaartje h4{margin:14px 0 0}.kaartje .pr:first-child>button>img{width:84px;height:104px}
-.rond>.pr:last-child{border-top:0;margin-top:14px}
-/* De agenda: vier blokken */
-#ov .held>div{min-height:clamp(250px,38vh,320px)}
-.agenda>h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.agenda>h3 small{font-size:15px;font-weight:400;font-stretch:100%;color:#d8d3cc}
-.agenda>h3:first-child{margin-top:26px}
-.ag{border-top:1px solid #ffffff40;padding-bottom:4px}.ag>button{display:flex;gap:14px;width:100%;padding:12px 0;align-items:flex-start}.ag>button>div{flex:1}
-.ag b{display:block;font-size:19px;font-weight:750;line-height:1.3}.ag span{display:block;font-size:16px;line-height:1.35;color:#d8d3cc}.ag .wat{font-size:17px;color:#fff}
-.ag .nr{flex:none;width:28px;height:28px;border-radius:99px;background:var(--k);border:1px solid #ffffff80;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:700}
-.ag .pijl{font-style:normal;font-size:26px;font-weight:600;align-self:center;flex:none}
-.ag>.vink{margin-left:42px;width:calc(100% - 42px);font-size:17px}.ag>.vink .t>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* ===== HET OVERZICHT IN ÉÉN OOGOPSLAG (30/12/2026) =====
+   Vaste maten: blok 21, regel 17, tweede regel 15. De brede letter is er enkel voor de grote titel. Elke rij: één titel en één regel, de rest na een tik. */
+.agenda{display:flex;flex-direction:column}.agenda .kol{display:contents}.agenda [data-b=meer]{order:9}
+#ov .held>div{min-height:clamp(230px,33vh,290px);padding-bottom:18px}#ov .held h1{font-size:min(clamp(30px,8.7vw,38px),(min(100vw,420px) - 44px)/var(--w,1)/.76)}#ov .held p{font-size:16px;margin-top:6px}#ov .held .wan{font-size:16px;margin-bottom:4px}#ov .held .doe{margin-top:12px}#ov .held time{font-size:17px}#ov .held::after{background:linear-gradient(#000a,#0007 26%,color-mix(in srgb,var(--d) 72%,transparent) 48%,var(--d) 86%)}#ov .held .wan,#ov .held h1{text-shadow:0 1px 8px #0009}#ov .held .knop,#ov .held .stil{min-height:48px}
+.blok{margin-top:14px;padding-bottom:4px}#ov .blok>h3{margin:0;font-size:21px;font-stretch:104%;letter-spacing:-.005em}
+.blok>h3 button{display:flex;align-items:center;gap:10px;width:100%;min-height:50px}.blok>h3 b{font-weight:800}.blok>h3 small{flex:1;text-align:right;font-size:15px;font-weight:450;font-stretch:100%;letter-spacing:0;color:#bdb6ac}
+.blok>h3 button::after{content:'';flex:none;width:8px;height:8px;margin:-4px 4px 0 4px;border:solid #bdb6ac;border-width:0 2px 2px 0;transform:rotate(45deg)}.blok>h3 button[aria-expanded=true]::after{transform:rotate(-135deg);margin-top:4px}
+.blok>h3 small.let{color:#f2b84b;font-weight:650}.blok>h3 button[aria-expanded=false]{border-bottom:1px solid #ffffff26}
+.ag{position:relative}.ag,.rij,.agenda .pr,.agenda .rd.los,.agenda .kol .blok>.rd,.agenda details.fase{border-top:1px solid #ffffff26}
+.ag>button{display:flex;gap:12px;width:100%;padding:9px 0 10px;align-items:center;min-height:58px}.ag>button>div{flex:1}
+.ag b,.rd b,.agenda .pr>button{font-size:17px;font-weight:700;line-height:1.3}.ag b,.rd b{display:block}.ag span,.rd span,.agenda .pr span{display:block;font-size:15px;font-weight:400;line-height:1.35;color:#d8d3cc}.ag>button span{color:#fff}.ag>button .rust{color:#bdb6ac}.ag>button .let{color:#f2b84b;font-weight:650}
+.ag .nr{flex:none;width:26px;height:26px;border-radius:99px;background:var(--k);border:1px solid #ffffff80;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:700}
+.ag small{flex:none;width:64px;height:6px;border-radius:9px;background:#ffffff24;overflow:hidden}.ag small u{display:block;height:100%;border-radius:9px;background:color-mix(in srgb,var(--k) 62%,#fff)}
+.ag .rij{margin-left:38px}
+.rij{display:flex;align-items:flex-start}.rij>.vink{flex:none;width:44px;margin-right:-6px;min-height:56px;padding:0;border:0;align-items:center}.rij>.vink::before{width:26px;height:26px;font-size:18px}
+.rd{flex:1}.rd>summary{display:flex;gap:10px;align-items:flex-start;min-height:56px;padding:9px 0;list-style:none;text-decoration:none;font-weight:400}.rd>summary::-webkit-details-marker{display:none}.rd>summary>div{flex:1}
+.rd b,.rd span,.agenda .pr span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;overflow-wrap:anywhere}.rd b:only-child{-webkit-line-clamp:2}.rd[open]>summary b,.rd[open]>summary span{-webkit-line-clamp:none}
+.rd em{flex:none;font-style:normal;font-size:15px;line-height:1.45;color:#bdb6ac}.rd em.let{color:#f2b84b;font-weight:650}.rd p{font-size:15px;line-height:1.45;color:#d8d3cc;padding:0 0 12px;overflow-wrap:anywhere}.rd .lt li{font-size:15px;padding:7px 0;border-color:#ffffff1c}.rd .lt li b{display:inline;font-size:15px;margin-right:6px}.rij>.vink[aria-pressed=true]+.rd{opacity:.65}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.agenda .pr>button{padding:8px 0;min-height:56px}.agenda .pr i{font-size:20px;color:#bdb6ac;margin-right:4px}.agenda .pr>button img,.agenda .pr>button .leegfoto{width:44px;height:44px;border-radius:8px}
+.agenda .fase summary{min-height:50px;font-size:17px}.agenda .fase summary span{font-size:15px;color:#bdb6ac}.agenda .fase .vink{font-size:16px}.agenda .fase .vink span{font-size:15px}.agenda .fase .pr>button{font-size:16px}
+.agenda .vraagr{padding:10px 0 4px}.agenda .vraagr .t{font-size:17px}.agenda .vraagr .t span{font-size:15px}.agenda .dz{margin-top:14px;border:0;background:#2c2723;border-radius:16px;padding:12px 16px 6px}
+.agenda .feest{border-radius:16px;margin:0 0 10px}.agenda .lt li{font-size:15px}
 .vink em.kalm{background:#ffffff26;color:#fff;font-weight:600}
-.agenda .feest{border-radius:20px;margin:10px 0}.agenda .rond{margin-top:10px}
-.agenda .vink em{display:block;width:fit-content}
-.agenda>.pr span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.deuren{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}.deuren button{background:#2c2723;border-radius:14px;padding:11px 14px;min-height:64px;display:flex;flex-direction:column;justify-content:flex-start}
+.deuren b{display:block;font-size:16px;font-weight:700;line-height:1.25}.deuren span{display:block;font-size:15px;line-height:1.3;color:#bdb6ac;margin-top:2px}
+/* Laptop: op het overzicht ligt alles naast elkaar. Tik je een gitaar aan, dan schuift het overzicht naar links en staat zij ernaast. */
+@media(min-width:1000px){
+  .heel #rij{overflow-x:hidden}.heel #ov{flex-basis:100vw;z-index:1;box-shadow:none;display:grid;grid-template-columns:var(--ov) 1fr;align-items:start}
+  .heel #ov .held{position:sticky;top:0;height:100vh}.heel #ov .held img{height:62%}.heel #ov .held::after{background:linear-gradient(#0008,#0000 22%,#0000 34%,color-mix(in srgb,var(--d) 82%,transparent) 52%,var(--d) 62%)}.heel #ov .held>div{height:100%;padding-bottom:104px}.heel #ov .held h1{font-size:min(42px,(var(--ov) - 44px)/var(--w,1)/.76)}
+  .heel #ov .posts-in{max-width:1340px;width:100%;padding:14px 36px 40px;display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-items:start}.heel .agenda .kol{display:block}
+  .blok>h3 button:hover,.ag>button:hover,.rd>summary:hover,.agenda .pr>button:hover{background:#ffffff0d}
+}
+@media(min-width:1000px) and (max-width:1150px){:root{--ov:360px}.heel #ov .posts-in{padding:14px 26px 40px;gap:0 30px}}
 @media (min-width:900px){.mo.foto .lr img{height:min(74vh,640px);object-fit:contain;background:#000}}
 
 </style></head><body>
@@ -1753,14 +1766,14 @@ function terugAf(b, aan){ voorJou().lijst.filter(function(x){ return !!x.af !== 
 /* ===== DE VOLGORDE BINNEN EEN GITAAR (Tom, 30/12/2026) =====
    Eén plek voor wat vóór wat moet; blad, overzicht en levensloop lezen allemaal hieruit.
    Snaren gaan er pas op als alles gemonteerd en afgewerkt is, afstellen komt na de snaren, speeltest en eindbeeld na het afstellen. */
-const MONTAGE = /monteren|overzetten|solderen|bedraden|afschermen|kam maken|hals vastzetten|neck vastge|frets (persen|vlakken)|^kleur|lakken|polijsten|bijenwas/i;
-const SNAREN = /snaren opleggen|nieuwe snaren/i, AFSTELLEN = /^afstellen/i, NADIEN = /^(speeltest|na 1.2 weken|geluidsdemo|eindfoto)/i;
+const MONTAGE = /monteren|overzetten|solderen|bedraden|afschermen|kam maken|hals vastzetten|neck vastge|frets (persen|vlakken)|^kleur|lakken|gelakt|polijsten|bijenwas|elektronica testen/i;
+const SNAREN = /snaren opleggen|nieuwe snaren/i, AFSTELLEN = /^afstellen|intonatie|snaarhoogte/i, NADIEN = /^(speeltest|na 1.2 weken|geluidsdemo|eindfoto)/i;
 function trap(s){ const t = s.text; return NADIEN.test(t) ? 3 : AFSTELLEN.test(t) ? 2 : SNAREN.test(t) ? 1 : MONTAGE.test(t) ? 0 : null; }
-/* Zet de regels van één gitaar in een volgorde die klopt. Wat Tom opzij legde, houdt niets tegen. Een stap die wacht op werk dat nu niet kan, wacht mee. */
+/* Zet de regels van één gitaar in een volgorde die klopt. Een stap die wacht op werk dat nu niet kan, wacht mee, ook als Tom dat werk op Later zette: een slagplaat die later komt, komt nog altijd vóór de snaren (Tignum, 30/12/2026). */
 function volgorde(g){
   const L = g.lijnen;
   L.forEach(function(l){ const n = l.mal ? null : trap(l.s); l.eerst = null; if (!n) return;
-    l.eerst = L.find(function(x){ const m = x.mal ? null : trap(x.s); return m !== null && m < n && x.blok !== 'opzij'; }) || null;
+    l.eerst = L.find(function(x){ const m = x.mal ? null : trap(x.s); return m !== null && m < n; }) || null;
     l.laatst = !!l.eerst;                           // de rest van de app leest dit als 'nog niet aan de beurt'
     if (l.eerst && !l.blok && l.eerst.blok) l.blok = l.eerst.blok === 'print' ? 'print' : 'eerst'; if (l.eerst && l.blok === 'print') l.print = l.eerst.print; });
   L.sort(function(a, b){ return !!a.blok - !!b.blok || !!a.eerst - !!b.eerst || (a.eerst && b.eerst ? trap(a.s) - trap(b.s) : 0) || !!a.vroeger - !!b.vroeger || !!a.mal - !!b.mal || b.score - a.score; });
@@ -1897,8 +1910,8 @@ const alleStappen = function(b){ return b.name !== undefined ? [].concat.apply([
 /* ---------- toestand van het scherm ---------- */
 let R = null, plek = 'ov', bezig = null, klokT = null, meldF = null, meldTerug = true, meldT = null, laagOp = null, bladNu = null, vinger = false, wachtTeken = false;
 /* KEN: korte sleutels voor lange teksten in knoppen */
-const kies = {}, openF = (function(){ try { return JSON.parse(localStorage.getItem('klankbord-klap')) || {}; } catch (e) { return {}; } })(), KEN = {};   // de klappen bij de cijfers (c-…) blijven onthouden
-const klapBewaar = function(){ const o = {}; Object.keys(openF).forEach(function(k){ if (k.indexOf('c-') === 0) o[k] = openF[k]; }); try { localStorage.setItem('klankbord-klap', JSON.stringify(o)); } catch (e) {} };
+const kies = {}, openF = (function(){ try { return JSON.parse(localStorage.getItem('klankbord-klap')) || {}; } catch (e) { return {}; } })(), KEN = {};   // de klappen bij de cijfers (c-…) en de blokken van het overzicht (b-…) blijven onthouden, per toestel
+const klapBewaar = function(){ const o = {}; Object.keys(openF).forEach(function(k){ if (/^[bc]-/.test(k)) o[k] = openF[k]; }); try { localStorage.setItem('klankbord-klap', JSON.stringify(o)); } catch (e) {} };
 /* Een sleutel hangt aan de inhoud, niet aan de plaats: wat op het scherm staat, blijft kloppen als er elders iets bijkomt. */
 let kn = 0; const KENN = {}, ken = function(x){ const t = x.x ? 'v|' + (x.stap ? x.stap.id : '') + '|' + x.x.txt : x.soort === 'nv' ? 'n|' + x.id : 's|' + x.txt, k = KENN[t] || (KENN[t] = 'k' + (++kn)); KEN[k] = x; return k; };
 const knop = function(a, d, t, cls){ return '<button class="' + (cls || 'knop') + '" data-a="' + a + '"' + (d !== '' && d != null ? ' data-d="' + esc(d) + '"' : '') + '>' + t + '</button>'; };
@@ -1933,7 +1946,7 @@ function updateBewaard(){ const t = standTekst(); $$('.stand').forEach(function(
 
 /* ---------- tekenen ---------- */
 /* Op het overzicht, de gitaarbladen en Posts wordt enkel vervangen wat verandert: de foto en de rest blijven staan (geen flits, geen sprong). */
-const ruwVan = function(n){ return n.outerHTML === undefined ? n.data : n.outerHTML; }, isIn = function(n){ return n && n.className === 'posts-in'; };
+const ruwVan = function(n){ return n.outerHTML === undefined ? n.data : n.outerHTML; }, isIn = function(n){ return !!n && /^(posts-in( agenda)?|kol|blok)$/.test(n.className); };      // hierbinnen wordt regel per regel vervangen; hun eigen kenmerken veranderen nooit
 function merkRuw(x, r){ x._r = r || ruwVan(x); if (isIn(x)) [].forEach.call(x.childNodes, function(y){ merkRuw(y); }); }
 function wissel(el, bron){
   const N = [].slice.call(bron.childNodes), O = [].slice.call(el.childNodes); let na = null;
@@ -1947,7 +1960,7 @@ function wissel(el, bron){
   O.slice(a, O.length - z).forEach(function(x){ x.remove(); }); N.slice(a, N.length - z).forEach(function(x, i){ merkRuw(x, n[a + i]); el.insertBefore(x, na); });
 }
 /* Wat nu in beeld staat, met zijn plaats: verdwijnt er erboven een regel, dan blijft dit staan. Een iPhone doet dat niet vanzelf. */
-const inBeeld = function(el){ const uit = []; [].forEach.call(el.children, function(c){ (isIn(c) ? [].slice.call(c.children) : [c]).forEach(function(x){ const r = x.getBoundingClientRect(); if (r.height && r.bottom > 0 && r.top < innerHeight) uit.push([x, r.top]); }); }); return uit; };
+const inBeeld = function(el){ const uit = [], kijk = function(x){ if (/^(posts-in|kol|blok)\b/.test(x.className)) return [].forEach.call(x.children, kijk); const r = x.getBoundingClientRect(); if (r.height && r.bottom > 0 && r.top < innerHeight) uit.push([x, r.top]); }; [].forEach.call(el.children, kijk); return uit; };
 const zet = function(el, html){
   if (el._h === html) return false;
   if (el.id === 'blad') el.innerHTML = html; else { const t = document.createElement('template'); t.innerHTML = html; if (el._h == null) el.textContent = ''; const vast = el.id === 'ov' && el.scrollTop > 0 ? inBeeld(el) : []; wissel(el, t.content); const p = vast.find(function(v){ return v[0].isConnected; }); if (p) el.scrollTop += Math.round(p[0].getBoundingClientRect().top - p[1]); }
@@ -1965,7 +1978,7 @@ function render(){
     Object.keys(oud).forEach(function(k){ oud[k].remove(); });
     if (ids.indexOf(plek) < 0) plek = 'ov'; el.scrollLeft = links(plek);
   }
-  zet($('#ov'), htmlOv()); $('#ov').setAttribute('aria-label', 'Overzicht');
+  opOv = true; const hOv = htmlOv(); opOv = false; zet($('#ov'), hOv); $('#ov').setAttribute('aria-label', 'Overzicht');
   banen.forEach(function(g, i){ const a = document.getElementById('g-' + g.id), k = kleurG(g); a.setAttribute('style', stijl(k)); a.setAttribute('aria-label', naamG(g)); a.classList.toggle('bezig', !!bezig && bezig.g === g.id); zet(a, htmlBlad(g, i, banen)); });
   if (laagOp === 'posts') zet($('#plijst'), htmlPosts());
   if (laagOp === 'blad') toonBlad();
@@ -1975,15 +1988,18 @@ function render(){
 }
 const naamG = function(g){ return g.k === 'w' ? 'Werkplaats' : wieVan(g.o); };
 const kleurG = function(g){ return g.k === 'w' ? KLEUR.werkplaats : kleurVan(g.o); };
-/* De stap die het blad toont: het voorstel, of wat Tom zelf koos. */
-function hoofdVan(g){ if (g.k === 'w') return null; return g.lijnen.find(function(l){ return l.s.id === kies[g.id]; }) || g.hoofd; }
+/* De stap die het blad toont: waar Tom aan bezig is, anders wat hij op dat blad zelf koos, anders het voorstel.
+   Het overzicht toont nooit een keuze van een blad, altijd de eerste stap die moet; terug op het overzicht vervalt zo'n keuze (Tignum, 30/12/2026). */
+let opOv = false;
+function hoofdVan(g){ if (g.k === 'w') return null; const id = bezig && bezig.g === g.id ? bezig.s : opOv ? null : kies[g.id]; return id && g.lijnen.find(function(l){ return l.s.id === id; }) || g.hoofd; }
+function vergeetKeuze(){ if (plek !== 'ov' || !Object.keys(kies).length) return; Object.keys(kies).forEach(function(k){ delete kies[k]; }); render(); }
 const kortDoe = function(t){ const k = hoofdl(doeKort(t)), i = k.indexOf(':'); return i > 3 ? k.slice(0, i) : k; };
 function stapNaam(g){ if (g.k !== 'w') return kortDoe(hoofdVan(g).s.text); const x = g.taken[0], k = kaal(x.body).split(/[,;.:(]/)[0].trim(); return k.length > 5 && k.length < 60 ? hoofdl(k) : x.kop || hoofdl(x.body); }
 /* Wat van de stap nog rest, of waaruit ze bestaat. */
 function stapRest(s){ const n = nogVan(s), k = doeKort(s.text), i = k.indexOf(':'); return n ? 'Nog: ' + n.charAt(0).toLowerCase() + n.slice(1) + '. ' : i > 3 ? hoofdl(k.slice(i + 1).trim()) + '. ' : ''; }
 function redenG(g){ if (g.k === 'w') return reden(g, R); const l = hoofdVan(g); return (l.blok ? '' : stapRest(l.s)) + redenL(g, l); }
-function redenL(g, l){ return l === g.hoofd ? reden(g, R) : reden({ k: g.k, o: g.o, hoofd: l, blok: l.blok }, R); }
-function kleur(){ const g = R && R.rij.find(function(x){ return x.id === plek; }), k = g ? kleurG(g) : NEUTRAAL; document.body.style.setProperty('--k', k[0]); document.body.style.setProperty('--d', k[1]); }
+function redenL(g, l){ return l === g.hoofd ? reden(g, R) : l.eerst && !l.blok ? 'Eigenlijk eerst: ' + doeKort(l.eerst.s.text).toLowerCase() + '.' : reden({ k: g.k, o: g.o, hoofd: l, blok: l.blok, lijnen: g.lijnen }, R); }
+function kleur(){ const g = R && R.rij.find(function(x){ return x.id === plek; }), k = g ? kleurG(g) : NEUTRAAL; document.body.style.setProperty('--k', k[0]); document.body.style.setProperty('--d', k[1]); document.body.classList.toggle('heel', breed() && plek === 'ov'); }
 function beeldHtml(g){ const p = g.k === 'b' && voorFoto(g.o), u = p && foto(p); return u ? '<img src="' + u + '" alt="' + esc(naamG(g)) + '">' : ''; }
 /* ---------- afvinken: één gedrag voor alles ----------
    1. De regel blijft met haar vinkje op haar plaats zolang de melding er staat (vers). 2. Daarna staat ze bij Afgevinkt, zeven dagen lang. 3. Een tik daar zet ze terug. */
@@ -2067,7 +2083,7 @@ function meerG(g, l){
   const ook = g.lijnen.filter(function(x){ return x !== l; }), van = b ? voorJou().lijst.filter(function(x){ return nogTeZien(x) && !/afvinken\?/.test(x.body) && buildBij(x) === o; }) : [];
   return vraagBlok(g) + (w.length ? '<h3>Goed om te weten</h3>' + w.map(p_).join('') : '') +
     (film.length || beeld.length ? '<h3>Film dit mee</h3>' + film.map(vinkRegel).join('') + beeld.map(p_).join('') : '') +
-    (ook.length ? '<h3>Kan ook bij ' + esc(kort(o)) + '</h3>' + ook.map(function(x){ return '<div class="pr"><button data-a="kies" data-d="' + g.id + '|' + x.s.id + '"><div>' + tk(hoofdl(doeKort(x.s.text))) + '<span>' + tk(x.blok ? reden({ k: g.k, o: o, hoofd: x, blok: x.blok }, R) : x.vroeger ? 'Bleef open in een eerdere fase. ' + duurZin(x) : duurZin(x)) + '</span></div><i aria-hidden="true">›</i></button></div>'; }).join('') : '') +
+    (ook.length ? '<h3>Kan ook bij ' + esc(kort(o)) + '</h3>' + ook.map(function(x){ return '<div class="pr"><button data-a="kies" data-d="' + g.id + '|' + x.s.id + '"><div>' + tk(hoofdl(doeKort(x.s.text))) + '<span>' + tk(x.blok ? reden({ k: g.k, o: o, hoofd: x, blok: x.blok }, R) : x.eerst ? redenL(g, x) : x.vroeger ? 'Bleef open in een eerdere fase. ' + duurZin(x) : duurZin(x)) + '</span></div><i aria-hidden="true">›</i></button></div>'; }).join('') : '') +
     (mee.length ? '<h3>' + WERK_ZIN[l.info.werk] + '</h3>' + mee.map(function(x){ return pr('mee', x.o.id + '|' + x.s.id, hoofdl(doeKort(x.s.text)), wieVan(x.o) + '. ' + duurZin(x)); }).join('') : '') +
     (van.length ? '<h3>Nog voor jou</h3>' + van.map(vinkRegel).join('') : '') +
     (na.length ? '<h3>Daarna</h3>' + na.map(function(x){ return p_(hoofdl(doeKort(x.text))); }).join('') : '') +
@@ -2098,6 +2114,21 @@ function vinkRegel(x, echt){
   const nv = x.soort === 'nv', kop = nv ? x.kopKort : x.kop || (x.bouw ? hoofdl(x.bouw) : ''), sub = (x.duur || '').replace(/ /g, '\u00a0');
   return '<button class="vink" data-a="' + (nv ? 'nv' : 'spaan') + '" data-d="' + ken(echt) + '" aria-pressed="' + !!x.af + '"><div class="t">' + tk(kop || hoofdl(x.body)) + (kop ? '<span>' + tk(hoofdl(punt(x.body))) + (sub ? ' ' + esc(sub) + '.' : '') + '</span>' : sub ? '<span>' + esc(sub) + '</span>' : '') +
     (nv && !x.af ? '<em' + (x.kl ? '' : ' class="kalm"') + '>' + esc(/te laat/.test(x.wanneer) ? 'Mag nu' : DF_DAG.format(new Date(x.datum + 'T12:00')) + (x.kl ? ', ' + x.wanneer : '')) + '</em>' : '') + '</div></button>' + (nv && x.uitleg && !x.af ? '<details class="hoe"><summary>Hoe</summary><p class="wit">' + tk(x.uitleg) + '</p></details>' : '');
+}
+/* Een regel op het overzicht: het vakje vinkt af, een tik op de tekst toont de rest. Eén titel en één regel, zodat je alles in één oogopslag ziet (Tom, 30/12/2026). */
+function ovRij(x, echt){
+  if (typeof echt !== 'object') echt = x;
+  const tb = !x.af && terugVraag(echt); if (tb && tb.status === 'on_hold') return vinkRegel(x, echt);
+  const nv = x.soort === 'nv', k = ken(echt), kop = nv ? x.kopKort : x.kop || (x.bouw ? hoofdl(x.bouw) : ''), duur = x.duur ? hoofdl(x.duur.replace(/ /g, '\u00a0')) + '.' : '', n = nv && !x.af ? dagenTot(x.datum) : null;
+  const sub = [kop ? hoofdl(punt(x.body)) : '', duur].filter(Boolean).join(' '), dag = n === null ? '' : n < 0 ? 'mag nu' : n === 0 ? 'vandaag' : n === 1 ? 'morgen' : DF_DAG.format(new Date(x.datum + 'T12:00'));
+  return '<div class="rij"><button class="vink" data-a="' + (nv ? 'nv' : 'spaan') + '" data-d="' + k + '" aria-pressed="' + !!x.af + '"><span class="vh">' + tk((kop ? kop + '. ' : '') + hoofdl(x.body)) + '</span></button>' +
+    vouwRij('r-' + k, kop || hoofdl(x.body), sub, dag, n !== null && n < 2, nv && x.uitleg && !x.af ? '<p>' + tk(x.uitleg) + '</p>' : '') + '</div>';
+}
+function vouwRij(f, kop, sub, dag, let_, meer){ return '<details class="rd" data-f="' + esc(f) + '"' + (openF[f] ? ' open' : '') + '><summary><div><b>' + tk(kop) + '</b>' + (sub ? '<span>' + tk(sub) + '</span>' : '') + '</div>' + (dag ? '<em' + (let_ ? ' class="let"' : '') + '>' + esc(dag) + '</em>' : '') + '</summary>' + (meer || '') + '</details>'; }
+/* Een blok van het overzicht. Dicht zegt de kop genoeg; wat je openlaat of dichtklapt, blijft zo op dat toestel. */
+function blok(id, titel, stand, let_, open, h){
+  const f = 'b-' + id, o = openF[f] !== undefined ? openF[f] : open || breed();
+  return '<section class="blok" data-b="' + id + '"><h3><button data-a="klap" data-d="' + id + '" aria-expanded="' + o + '"><b>' + titel + '</b><small' + (let_ ? ' class="let"' : '') + '>' + stand + '</small></button></h3>' + (o ? h : '') + '</section>';
 }
 const strook = function(g, extra){ return '<button class="strook" style="' + stijl(kleurG(g)) + '" data-a="ga" data-d="' + g.id + '"><div><b>' + tk(stapNaam(g)) + '</b><span>' + esc(naamG(g)) + '. ' + tk(redenG(g)) + (extra || '') + '</span></div><i aria-hidden="true">›</i></button>'; };
 const vraagt = function(g){ return g.k === 'b' && vraagBlok(g) ? ' Er is ook een vraag voor jou.' : ''; };
@@ -2136,26 +2167,20 @@ function htmlOv(){
   const spaanH = d0 ? pr('vertel', '', d0.pasKlaar ? 'Spaan is klaar' : d0.nieuw ? 'Spaan antwoordde' : D.length > 1 ? 'Spaan heeft ' + D.length + ' dingen voor je' : 'Spaan zegt iets', punt(zin.slice(0, 110).replace(/\s+\S*$/, function(m){ return zin.length > 110 ? '…' : m; }))) : '';
   /* Een kaartje toont zijn eigen vraag. Geen getal, geen verwijt: enkel het eerste, de rest zie je als je tikt. */
   const kaartH = openKaarten()[0] ? pr('vertel', '', kaartTitel(openKaarten()[0]), 'Spaan vraagt je keuze.') : '';
-  const A = agendaHtml({ avond: avond, V: V, wb: wb, KL: KL, gezegd: gezegd, losK: losK, vooraf: spaanH + kaartH });
-  const P = postRijen();
-  const bekend = /^(Nu\b|Spaan wacht op Tom|Voorstel voor|Te filmen|Klanten|Content|Spaan volgt op|Deze week|Builds|Cijfers)/, spaan = regelsVan(vindDeel(delen, /^Spaan volgt op/)).map(li);
-  delen.filter(function(d){ return !bekend.test(d.titel); }).forEach(function(d){ regelsVan(d).forEach(function(r){ spaan.push(li(Object.assign({}, r, { kop: d.titel + (r.kop ? ': ' + r.kop : '') }))); }); });
-  const wk = vindDeel(delen, /^Deze week/), week = [li({ body: weekRegel() })].concat(regelsVan(wk).map(li));
-  return h + '<div class="posts-in agenda">' + (d0 && d0.nieuw ? '' : dagZinHtml()) + sindsHtml() + A + afHtml() + restHtml({ P: P, spaan: spaan, week: week, maandag: st === 'maandag' }) + '</div>';
+    const P = postRijen();
+  const bekend = /^(Nu\b|Spaan wacht op Tom|Voorstel voor|Te filmen|Klanten|Content|Spaan volgt op|Deze week|Builds|Cijfers)/, spaan = regelsVan(vindDeel(delen, /^Spaan volgt op/)).map(function(r, i){ return vouwRij('s-' + (r.kop || i), r.kop || hoofdl(r.body), r.kop ? hoofdl(punt(r.body)) : ''); });
+  delen.filter(function(d){ return !bekend.test(d.titel); }).forEach(function(d){ regelsVan(d).forEach(function(r){ spaan.push(vouwRij('s-' + d.titel + (r.kop || ''), d.titel + (r.kop ? ': ' + r.kop : ''), hoofdl(punt(r.body)))); }); });
+  const wk = regelsVan(vindDeel(delen, /^Deze week/)); spaan.push(vouwRij('s-week', 'Deze week', hoofdl(punt(weekRegel())), '', false, wk.length ? lt(wk.map(li)) : ''));
+  const vr = (spaanH ? Math.max(1, D.length) : 0) + openKaarten().length, sinds = sindsHtml(), nS = sindsLijst().length;
+  const a = agendaHtml({ avond: avond, V: V, wb: wb, KL: KL, gezegd: gezegd, losK: losK });
+  const sp = blok('spaan', 'Spaan', vr ? aantalTekst(vr, 'bericht', 'berichten') + ' voor jou' : nS ? nS + ' nieuw' : 'volgt op', !!vr, !!vr || st === 'maandag', spaanH + kaartH + sinds + spaan.join(''));
+  /* Twee kolommen op de laptop; op de gsm lopen ze gewoon door elkaar, met Meer onderaan (app.css). */
+  return h + '<div class="posts-in agenda"><div class="kol">' + (d0 && d0.nieuw ? '' : dagZinHtml()) + a.gitaren + a.werkplaats + restHtml(P) + '</div><div class="kol">' + a.admin + a.klanten + sp + '</div></div>';
 }
-/* ---------- de agenda: vier blokken, elk in de volgorde van afhandelen (Tom koos vorm A op 24/12/2026) ----------
+/* ---------- de agenda: blokken, elk in de volgorde van afhandelen (Tom koos vorm A op 24/12/2026) ----------
    Gitaren: vaste dagvolgorde uit rangschik(), want stappen hebben geen datum. Admin: op datum. Klanten: eerst wie op Tom wacht. Elk punt staat in één blok. */
 let blokVan = {};
 const LATER_NA = 21;      // dagen: verder weg zit achter Later
-const blokKop = function(t, sub){ return '<h3>' + t + (sub ? '<small>' + sub + '</small>' : '') + '</h3>'; };
-/* Wat na deze stap komt: wat bij dezelfde gitaar ook nog moet, anders de volgende stappen van haar lijst. */
-function daarnaG(g){
-  const l = g.hoofd, afst = g.lijnen.some(function(x){ return x.laatst; }), fase = l.ph && l.ph.steps.length ? l.ph.steps : g.k === 'b' ? [] : g.o.checklist, n = fase.findIndex(function(x){ return x.id === l.s.id; });
-  const w = l.mal && g.k === 'b' ? printNodigVoor(l.mal) : null, eerst = w ? alleStappen(g.o).filter(function(x){ return !x.checked && w.test(x.text); }).slice(0, 1) : [];      // na de print komt eerst het monteren ervan
-  const uit = eerst.concat(g.lijnen.filter(function(x){ return x !== l && (!x.vroeger || afst); }).map(function(x){ return x.s; })).concat(n < 0 ? [] : fase.slice(n + 1).filter(function(x){ return !x.checked; })), T = [];
-  uit.forEach(function(x){ const t = kortDoe(x.text); if (T.indexOf(t) < 0 && T.length < 2) T.push(t); });
-  return T.map(function(t, i){ return i ? t.charAt(0).toLowerCase() + t.slice(1) : t; }).join(', dan ');
-}
 function klantBij(x, KL){ const kop = x.soort === 'nv' ? x.kopKort : x.kop; return kop && KL.find(function(k){ return kop.toLowerCase().split(/[^a-zà-ÿ]+/).indexOf(k.naam.split(' ')[0].toLowerCase()) >= 0 && kopPast({ kop: kop, body: x.body }, k.naam); }); }
 function agendaHtml(a){
   const bijG = {}, bijK = {}, admin = [], werk = [], alles = []; blokVan = {};
@@ -2168,40 +2193,44 @@ function agendaHtml(a){
   stond = { eerst: alles, meer: [] };
   /* Gitaren */
   R = M; let nr = 0;
-  const onder = function(L, naam){ return (L || []).map(function(x){ const k = x.kop && naam ? hoofdl(x.kop.replace(new RegExp('^' + naam + '[\\s,:·–-]+', 'i'), '')) : x.kop; return vinkRegel(Object.assign({}, x, { kop: k }), x); }).join(''); };
+  const onder = function(L, naam){ return (L || []).map(function(x){ const k = x.kop && naam ? hoofdl(x.kop.replace(new RegExp('^' + naam + '[\\s,:·–-]+', 'i'), '')) : x.kop; return ovRij(Object.assign({}, x, { kop: k }), x); }).join(''); };
   /* 's Avonds: enkel aanduiden wat stil kan als niet alles stil kan. */
   const stilG = function(g){ return oudR.rij.some(function(x){ return x.id === g.id && !x.blok; }); }, gemengd = a.avond && G.some(stilG) && !G.every(stilG);
   const gRij = G.map(function(g){
-    const na = daarnaG(g), nu_ = gemengd && stilG(g), L = g.k === 'b' ? bijG[g.o.id] : null; if (g.k === 'b') delete bijG[g.o.id];
-    return '<div class="ag"><button data-a="ga" data-d="' + g.id + '"><i class="nr" style="' + stijl(kleurG(g)) + '">' + (++nr) + '</i><div><b>' + esc(naamG(g)) + '</b><span class="wat">' + tk(stapNaam(g)) + '</span>' +
-      (g.blok ? '<span>' + tk(redenG(g)) + '</span>' : na ? '<span>Daarna: ' + tk(na.charAt(0).toLowerCase() + na.slice(1)) + '</span>' : '') + (vraagt(g) ? '<span>Er is een vraag voor jou.</span>' : '') + (nu_ ? '<span>Kan nog stil vanavond.</span>' : '') + '</div><i class="pijl" aria-hidden="true">›</i></button>' + onder(L, g.k === 'b' ? kortNaam(g.o) : '') + '</div>';
+    const nu_ = gemengd && stilG(g), b = g.k === 'b', L = b ? bijG[g.o.id] : null, vg = b ? bouwVoortgang(g.o) : jobVoortgang(g.o); if (b) delete bijG[g.o.id];
+    return '<div class="ag" style="' + stijl(kleurG(g)) + '"><button data-a="ga" data-d="' + g.id + '"><i class="nr">' + (++nr) + '</i><div><b>' + esc(naamG(g)) + '</b><span>' + tk(stapNaam(g)) + '</span>' +
+      (g.blok ? '<span class="rust">' + tk(redenG(g)) + '</span>' : '') + (vraagt(g) ? '<span class="let">Er is een vraag voor jou.</span>' : '') + (nu_ ? '<span class="rust">Kan nog stil vanavond.</span>' : '') + '</div>' +
+      (vg.total ? '<small aria-label="' + vg.done + ' van ' + vg.total + ' stappen af"><u style="width:' + Math.round(100 * vg.done / vg.total) + '%"></u></small>' : '') + '</button>' + onder(L, b ? kortNaam(g.o) : '') + '</div>';
   }).join('');
   R = oudR;
   const rest = Object.keys(bijG).map(function(id){ return onder(bijG[id]); }).join(''), stil = state.builds.filter(function(b){ return b.status !== 'completed' && !G.some(function(g){ return g.o === b; }); }).map(kortNaam);
   const nat = oudR.nat && !G.some(function(g){ return g.o === oudR.nat.o; }) ? '<p class="uitleg">De lak van ' + esc(kort(oudR.nat.o)) + ' droogt nog tot ' + esc(totTekst(oudR.nat.tot)) + '.</p>' : '';
   /* Werkplaats */
   const te = losseMallen(), best = state.materiaal.filter(function(m){ return m && m.status === 'te_bestellen'; });
-  const wH = werk.map(function(x){ return vinkRegel(x); }).join('') + (te.length ? pr('blad', 'voorraad', 'Te printen: ' + te.length, te.slice(0, 3).map(function(m){ return m.naam; }).join(' · ') + (te.length > 3 ? ' en meer' : '')) : '') + (best.length ? pr('blad', 'voorraad', 'Te bestellen: ' + best.length, best.slice(0, 3).map(function(m){ return m.naam; }).join(' · ')) : '');
+  const wH = werk.map(function(x){ return ovRij(x); }).join('') + (te.length ? pr('blad', 'voorraad', 'Te printen: ' + te.length, te.slice(0, 3).map(function(m){ return m.naam; }).join(' · ') + (te.length > 3 ? ' en meer' : '')) : '') + (best.length ? pr('blad', 'voorraad', 'Te bestellen: ' + best.length, best.slice(0, 3).map(function(m){ return m.naam; }).join(' · ')) : '');
   /* Admin: wat geen dag heeft kan nu, daarna op datum */
   const dag = function(x){ return x.soort === 'nv' ? x.datum : ''; };
   admin.sort(function(x, y){ return dag(x).localeCompare(dag(y)); });
   const ver = function(x){ return x.soort === 'nv' && !x.kl && dagenTot(x.datum) > LATER_NA; }, aNu = admin.filter(function(x){ return !ver(x); }), aL = admin.filter(ver); aL.forEach(function(x){ blokVan[sleutelX(x)] = 'Admin, onder Later'; });
-  const aH = a.vooraf + aNu.map(function(x){ return vinkRegel(x); }).join('') + (aL.length ? '<details class="fase" data-f="meer"' + (openF.meer ? ' open' : '') + '><summary>Later<span>' + aL.length + '</span></summary>' + aL.map(function(x){ return vinkRegel(x); }).join('') + '</details>' : '');
+  const aH = aNu.map(function(x){ return ovRij(x); }).join('') + (aL.length ? '<details class="fase" data-f="meer"' + (openF.meer ? ' open' : '') + '><summary>Later<span>' + aL.length + '</span></summary>' + aL.map(function(x){ return ovRij(x); }).join('') + '</details>' : '');
   /* Klanten: wie op Tom wacht eerst */
   const K = a.KL.map(function(k, i){ const s = a.gezegd[i], t = s ? hoofdl(punt(s.body)) : k.wacht ? 'Wacht op ' + punt(k.wacht) : '', w = /^(jij wacht|wacht op)/i.test(t); return { k: k, t: t, w: w, L: bijK[k.id] || [] }; }).sort(function(x, y){ return !!(x.w && !x.L.length) - !!(y.w && !y.L.length); });
-  const kH = K.map(function(x){ return pr('klant', x.k.id, x.k.naam, x.t) + x.L.map(function(y){ return vinkRegel(y); }).join(''); }).join('') + (a.losK.length ? lt(a.losK.map(li)) : '');
+  const kH = K.map(function(x){ return pr('klant', x.k.id, x.k.naam, x.t) + x.L.map(function(y){ return ovRij(y); }).join(''); }).join('') + (a.losK.length ? lt(a.losK.map(li)) : '');
   const leeg = function(h, t){ return h || '<p class="uitleg">' + t + '</p>'; }, J = state.jobs.length;
-  return blokKop('Gitaren', a.avond ? eerstLabel() : 'volgorde van afwerken') + leeg(gRij + rest, 'Er staat geen gitaar op de bank.') + nat + pr('blad', 'gitaren', 'Alle gitaren', stil.length ? 'Even weggezet: ' + stil.join(', ') : aantalTekst(state.builds.length, 'gitaar', 'gitaren')) +
-    blokKop('Werkplaats', 'zonder gitaar') + leeg(wH, 'Niets te doen.') + blokKop('Admin', 'op datum') + leeg(aH, 'Niets te regelen.') +
-    blokKop('Klanten', 'wie op jou wacht eerst') + leeg(kH, 'Geen open klanten.') + pr('blad', 'klanten', 'Alle klanten en herstellingen', J ? aantalTekst(J, 'herstelling', 'herstellingen') : 'geen herstellingen');
+  const open_ = function(L){ return L.filter(function(x){ return !x.af; }).length; }, nW = open_(werk), nA = open_(admin), mag = admin.filter(function(x){ return !x.af && (x.soort !== 'nv' || dagenTot(x.datum) < 2); }).length, nK = K.length + a.losK.length, opJou = K.filter(function(x){ return !x.w || open_(x.L); }).length;
+  return {
+    gitaren: blok('gitaren', 'Gitaren', a.avond ? eerstLabel() : G.length ? G.length + ' op de bank' : 'geen op de bank', false, true, leeg(gRij + rest, 'Er staat geen gitaar op de bank.') + nat + pr('blad', 'gitaren', 'Alle gitaren', stil.length ? 'Even weggezet: ' + stil.join(', ') : aantalTekst(state.builds.length, 'gitaar', 'gitaren'))),
+    werkplaats: blok('werkplaats', 'Werkplaats', [nW && nW + ' te doen', te.length && te.length + ' te printen', best.length && best.length + ' te bestellen'].filter(Boolean).join(', ') || 'niets te doen', false, true, leeg(wH, 'Niets te doen.')),
+    admin: blok('admin', 'Admin', !nA ? 'niets te regelen' : mag ? mag + (mag === 1 ? ' mag nu' : ' mogen nu') + (nA > mag ? ', ' + (nA - mag) + ' gepland' : '') : nA + ' gepland', !!mag, true, leeg(aH, 'Niets te regelen.')),
+    klanten: blok('klanten', 'Klanten', !nK ? 'geen open' : opJou ? opJou + (opJou === 1 ? ' wacht op jou' : ' wachten op jou') : 'niemand wacht op jou', !!opJou, !!opJou, leeg(kH, 'Geen open klanten.') + pr('blad', 'klanten', 'Alle klanten en herstellingen', J ? aantalTekst(J, 'herstelling', 'herstellingen') : 'geen herstellingen'))
+  };
 }
 /* Onder de agenda: wat je bekijkt, niet wat je moet doen. */
-function restHtml(x){
-  const P = x.P, p = P.klaar[0], nogK = P.klaar.length - 1, kortna = [nogK > 0 ? 'Daarna nog ' + nogK + ' klaar.' : '', P.wacht.length ? P.wacht.length + (P.wacht.length === 1 ? ' wacht nog.' : ' wachten nog.') : ''].filter(Boolean).join(' ');
-  const vier = [['voorraad', 'Prints, mallen en materiaal', state.mallen.filter(function(q){ return q.stand === 'te_printen'; }).length + ' te printen, ' + state.materiaal.length + ' materiaal'], ['shop', 'Shop en cijfers', cijferKort()], ['kennis', 'Lessen en kennis', aantalTekst(fb.lessen.length, 'les', 'lessen')], ['tonen', 'Je site en Forma', 'Om te tonen']], open = openF.spaan === undefined ? x.maandag : openF.spaan;
-  return blokKop('Meer') + feestHtml() + '<div class="rond"><div class="kaartje"><h4>Posts</h4>' + (p ? pr('posts', '', korteTitel(p.title), hoofdl(p.date ? dagv(p.date) : 'zonder dag') + '. ' + kortna, postPrent(p)) : pr('posts', '', 'Alles wat klaarstaat is geplaatst', kortna)) + '</div>' +
-    '<div class="deuren">' + vier.map(function(d){ return '<button data-a="blad" data-d="' + d[0] + '"><b>' + d[1] + '</b><span>' + tk(d[2]) + '</span></button>'; }).join('') + '</div>' +
-    (x.spaan.length || x.week.length ? '<details class="fase" data-f="spaan"' + (open ? ' open' : '') + '><summary>Spaan volgt op</summary>' + (x.spaan.length ? lt(x.spaan) : '') + (x.week.length ? '<h4>Deze week</h4>' + lt(x.week) : '') + '</details>' : '') + pr('blad', 'menu', 'Instellingen', 'Standaardlijsten, back-up, sleutel') + '</div>';
+function restHtml(P){
+  const p = P.klaar[0], nogK = P.klaar.length - 1, kortna = [nogK > 0 ? 'Daarna nog ' + nogK + ' klaar.' : '', P.wacht.length ? P.wacht.length + (P.wacht.length === 1 ? ' wacht nog.' : ' wachten nog.') : ''].filter(Boolean).join(' ');
+  const vier = [['voorraad', 'Prints en materiaal', [[state.mallen.filter(function(q){ return q.stand === 'te_printen'; }).length, ' te printen'], [state.materiaal.length, ' materiaal']].filter(function(q){ return q[0]; }).map(function(q){ return q[0] + q[1]; }).join(', ') || 'Niets te printen'], ['shop', 'Shop en cijfers', cijferKort()], ['kennis', 'Lessen', aantalTekst(fb.lessen.length, 'les', 'lessen')], ['tonen', 'Je site en Forma', 'Om te tonen']];
+  return blok('meer', 'Meer', p && p.date ? 'post ' + dagv(p.date) : '', false, true, feestHtml() + (p ? pr('posts', '', korteTitel(p.title), 'Post ' + (p.date ? dagv(p.date) : 'zonder dag') + '. ' + kortna, postPrent(p)) : pr('posts', '', 'Alles wat klaarstaat is geplaatst', kortna)) +
+    '<div class="deuren">' + vier.map(function(d){ return '<button data-a="blad" data-d="' + d[0] + '"><b>' + d[1] + '</b><span>' + tk(d[2]) + '</span></button>'; }).join('') + '</div>' + afHtml() + pr('blad', 'menu', 'Instellingen', 'Standaardlijsten, back-up, sleutel'));
 }
 /* ---------- bladen ---------- */
 function cijferKort(){ const r = leesCijfers(), v = reeks(r, 'insta_volgers').pop(), k = reeks(r, 'linkklikken_30d').pop(); return v && k ? getal(v.v) + ' volgers, ' + getal(k.v) + ' klikken in 30 dagen' : 'Nog geen cijfers'; }
@@ -2319,7 +2348,7 @@ const breed = function(){ return innerWidth >= 1000; };
 function links(id){ const el = $('#rij'), i = [].findIndex.call(el.children, function(c){ return c.dataset.g === id; }); return i < 0 ? null : !breed() ? i * el.clientWidth : i < 2 ? 0 : (i - 1) * el.children[1].offsetWidth; }
 const bovenaan = function(id){ const e = document.getElementById(id === 'ov' ? 'ov' : 'g-' + id); if (e && id !== 'ov') e.scrollTop = 0; };
 /* De Werkplaats is geen gitaar: ze heeft een eigen knop en een eigen blad (Tom koos 2A op 30/12/2026). */
-function ga(id, meteen){ if (id === 'werkplaats') { if (bladNu && bladNu.f === werkboekBlad) return; if (laagOp) laag(null); return openBlad(werkboekBlad); } const x = links(id); if (x === null) return; if (breed()) { plek = id; kleur(); } $('#rij').scrollTo({ left: x, behavior: rust || meteen ? 'auto' : 'smooth' }); }
+function ga(id, meteen){ if (id === 'werkplaats') { if (bladNu && bladNu.f === werkboekBlad) return; if (laagOp) laag(null); return openBlad(werkboekBlad); } if (links(id) === null) return; if (breed()) { plek = id; kleur(); vergeetKeuze(); } const x = links(id); $('#rij').scrollTo({ left: x, behavior: rust || meteen ? 'auto' : 'smooth' }); }
 function schuifBlad(){ const v = this.querySelector('.voor'); if (!v) return; v.style.opacity = Math.max(0, 1 - this.scrollTop / 260); v.style.pointerEvents = this.scrollTop > 200 ? 'none' : ''; }
 function klok(){ const k = $('.klok'); if (k && bezig) { const m = Math.floor((nu() - bezig.t) / 60000); k.textContent = m >= 60 ? Math.floor(m / 60) + ' u ' + pad(m % 60) + ' bezig' : m + ' min bezig'; } }
 function zetBezig(x){ bezig = x; try { x ? localStorage.setItem('klankbord-bezig', JSON.stringify(x)) : localStorage.removeItem('klankbord-bezig'); } catch (e) {} $('#rij').style.overflowX = x ? 'hidden' : ''; $('.onder').style.transform = x ? 'translateY(140px)' : ''; clearInterval(klokT); if (x) { klokT = setInterval(klok, 5000); requestWake(); } else releaseWake(); }
@@ -2358,6 +2387,7 @@ function later(id){
 }
 const SCHRIJFT = { terugja: 1, klaar: 1, stap: 1, spaan: 1, nv: 1, nogniet: 1, gepost: 1, ja: 1, weeraf: 1, foto: 1, fotokies: 1, nootweg: 1, vertelweg: 1 };
 const DOE_A = {
+  klap: function(d){ const f = 'b-' + d, b = $('#ov [data-a=klap][data-d=' + d + ']'); openF[f] = b.getAttribute('aria-expanded') !== 'true'; klapBewaar(); render(); const n = $('#ov [data-a=klap][data-d=' + d + ']'); if (n) n.focus({ preventScroll: true }); },
   ga: function(d){ if (laagOp) laag(null); bovenaan(d); ga(d); }, dicht: function(){ terug(); }, posts: function(){ voorop = null; laag('posts'); render(); $('#posts').scrollTop = 0; },
   blad: function(d){ openBlad(function(){ const r = BLAD[d](); return bladHtml(r[0], r[1]); }); }, stappen: function(d){ openBlad(function(){ return stappenBlad(d); }); }, leven: function(d){ leven(d); },
   begin: begin, stop: function(){ stop(); }, klaar: klaar, later: later, noteer: function(){ if (!bezig.s) { const g = R.rij.find(function(x){ return x.id === bezig.g; }); return openGesprek((g && g.taken[0].kop || 'Werkplaats') + ': '); } openBlad(noteerBlad); bladNu.noteer = true; },
@@ -2380,11 +2410,11 @@ const DOE_A = {
   export: function(){ download('klankbord-backup-' + dagStr() + '.json', JSON.stringify(exportMetFotos())); toonToast('Back-up gemaakt.'); }
 };
 function bewaarNoot(){ const t = $('#n-tekst'), x = bezig && maakIndex().stappen[bezig.s]; if (t && x && t.value.trim() !== (x.s.note || '')) { x.s.note = t.value.trim(); raak(x.s); bewaar(false, deelVan(x)); } }
-document.addEventListener('click', function(e){ const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (SCHRIJFT[a] && !MAG) return toonToast('Alleen kijken: afvinken en versturen staan nog uit.'); if (SCHRIJFT[a] && laadBlokkade) return toonToast(standTekst()); DOE_A[a](b.dataset.d || ''); });
+document.addEventListener('click', function(e){ const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (SCHRIJFT[a] && !MAG) return toonToast('Alleen kijken: afvinken en versturen staan nog uit.'); if (SCHRIJFT[a] && laadBlokkade) return toonToast(standTekst()); if (/^(ga|begin|later)$/.test(a) && b.closest('#ov')) delete kies[b.dataset.d]; DOE_A[a](b.dataset.d || ''); });
 document.addEventListener('toggle', function(e){ const f = e.target.dataset && e.target.dataset.f; if (f) { openF[f] = e.target.open; if (f.indexOf('c-') === 0) klapBewaar(); } }, true);
 /* Terugdraaien werkt overal hetzelfde: één knop, en ze zegt dat het gebeurd is. */
 $('#meld button').onclick = function(){ const f = meldF, t = meldTerug; verbergToast(); if (!f) return; f(); if (t && !$('#meld').classList.contains('op')) toonToast('Teruggedraaid.'); };
-$('#rij').addEventListener('scroll', function(){ if (breed()) return; const w = this.clientWidth, p = this.scrollLeft / w; if (!rust) [].forEach.call(this.children, function(c, i){ const m = c.querySelector('.beeld img'); if (m) m.style.setProperty('--x', ((p - i) * 34) + '%'); }); const c = this.children[Math.round(p)]; if (c && c.dataset.g !== plek && Math.abs(p - Math.round(p)) < .5) { plek = c.dataset.g; kleur(); } }, { passive: true });
+$('#rij').addEventListener('scroll', function(){ if (breed()) return; const w = this.clientWidth, p = this.scrollLeft / w; if (!rust) [].forEach.call(this.children, function(c, i){ const m = c.querySelector('.beeld img'); if (m) m.style.setProperty('--x', ((p - i) * 34) + '%'); }); const c = this.children[Math.round(p)]; if (c && c.dataset.g !== plek && Math.abs(p - Math.round(p)) < .5) { plek = c.dataset.g; kleur(); vergeetKeuze(); } }, { passive: true });
 ['touchstart', 'touchend', 'touchcancel'].forEach(function(n){ document.addEventListener(n, function(){ vinger = n === 'touchstart'; if (!vinger && wachtTeken) { wachtTeken = false; setTimeout(render, 450); } }, { passive: true }); });
 $('#posts').addEventListener('scroll', function(){ $('#pbalk').classList.toggle('op', this.scrollTop > innerHeight * .3); }, { passive: true });
 ['#photo-input', '#photo-pick'].forEach(function(q){ $(q).onchange = async function(){ const f = [].slice.call(this.files); this.value = ''; if (ui.vervang) { const oud = ui.vervang; ui.vervang = null; if (f[0]) await vervangFoto(oud, f[0]); return; } if (ui.fotoDoel && ui.fotoDoel.gesprek) { ui.fotoDoel = null; if (f[0]) await gesprekFoto(f[0]); return; } await voegFotosToe(f); if (laagOp === 'blad') toonBlad(true); }; });
@@ -3054,13 +3084,21 @@ try { const z = JSON.parse(localStorage.getItem('klankbord-bezig')); if (z && nu
 laag(null); render(); if (plek !== 'ov') ga(plek, true);
 syncAlles();
 addEventListener('online', syncAlles); addEventListener('offline', updateBewaard);
-addEventListener('resize', function(){ laag(laagOp); ga(plek, true); });
+addEventListener('resize', function(){ laag(laagOp); kleur(); ga(plek, true); render(); });
 /* Schuift een toetsenbord over het scherm zonder dat de pagina meeschuift, dan komt de typbalk erboven te staan. */
 if (window.visualViewport) ['resize', 'scroll'].forEach(function(e){ visualViewport.addEventListener(e, function(){ const v = visualViewport, el = $('#blad'), o = el.scrollHeight - el.scrollTop - el.clientHeight < 90; el.style.setProperty('--tb', Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)) + 'px'); if (o && bladNu && bladNu.gesprek) el.scrollTop = el.scrollHeight; }); });
 document.addEventListener('focusout', function(){ setTimeout(function(){ if (bladNu && bladNu.later && !vinger) toonBlad(); }, 400); });
+/* Een app die dagen openstaat, haalt zelf de nieuwste versie op. Enkel als er niets loopt: overzicht in beeld, niets open, niets getypt, alles verstuurd (Tom zag op 30/12/2026 nog een oude volgorde). */
+const VERSIE = 'c6925ef11d';
+const magVers = function(){ return !document.hidden && !laagOp && !bezig && plek === 'ov' && !klad && !vinger && !state.rij.length && !rijBezig && !Object.values(syncMeta).some(function(m){ return m && m.vuil; }) && !Object.values(bezigMet).some(Boolean) && !$('#meld').classList.contains('op') && nu() - laatstTik > 5000; };
+async function kijkVersie(){
+  try { if (navigator.onLine === false || location.protocol === 'file:') return; const r = await fetch('sw.js?' + nu(), { cache: 'no-store' }); if (!r.ok) return; const m = /'([0-9a-f]{10})'/.exec(await r.text()); if (!m || m[1] === VERSIE || !magVers()) return;
+    const k = 'klankbord-vers', oud = (sessionStorage.getItem(k) || '').split('|'); if (oud[0] === m[1] && nu() - oud[1] < 15 * 60000) return;      // één poging per kwartier, nooit in een lus
+    sessionStorage.setItem(k, m[1] + '|' + nu()); location.reload(); } catch (e) {}
+}
 let laatsteKeer = nu();
-document.addEventListener('visibilitychange', function(){ if (document.hidden) { bezoekWeg = nu(); return; } if (bezoekWeg && nu() - bezoekWeg > 30 * 60000) bezoekNieuw(); if (bezig) requestWake(); render(); if (nu() - laatsteKeer > 20000) { laatsteKeer = nu(); syncAlles(); } });
-setInterval(function(){ if (!document.hidden) { render(); syncAlles(); } }, 4 * 60000);
+document.addEventListener('visibilitychange', function(){ if (document.hidden) { bezoekWeg = nu(); return; } if (bezoekWeg && nu() - bezoekWeg > 30 * 60000) bezoekNieuw(); if (bezig) requestWake(); render(); if (nu() - laatsteKeer > 20000) { laatsteKeer = nu(); syncAlles().then(kijkVersie); } });
+setInterval(function(){ if (!document.hidden) { render(); syncAlles().then(kijkVersie); } }, 4 * 60000);
 if ('serviceWorker' in navigator && !PC && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function(){});
 
 </script></body></html>
