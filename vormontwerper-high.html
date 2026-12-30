@@ -2856,7 +2856,7 @@ function buildPanel(){
     tG+=`<details id="techBox" data-lv="h" ${v.tech?'open':''}><summary>Alle maten <span class="qsum">technisch</span></summary>
       <section><h2>Maten</h2><div class="info" id="info"></div><p class="hint">Oranje velden kun je aanpassen: de vorm schaalt of schuift mee.</p></section>
       <section><h2>Hals &amp; snaren</h2>
-      ${num('set.strings','Aantal snaren','',1,'min="1" max="12"')}
+      ${[4,6].includes(d.set.strings)?'':num('set.strings','Aantal snaren','',1,'min="1" max="12"')}
       ${num('set.nutW','Halsbreedte bij nut')}${num('set.heelW','Halsbreedte bij laatste fret')}
       ${num('set.spNut','Snaarafstand nut (buitenste)')}${num('set.spBridge','Snaarafstand brug (buitenste)')}
       <p class="hint">Nulpunt (y = 0) is de zadellijn van de brug.</p></section>
@@ -2869,7 +2869,7 @@ function buildPanel(){
     tG+=`<details id="techBox" data-lv="h" ${v.tech?'open':''}><summary>Alle maten <span class="qsum">technisch</span></summary>
       <section><h2>Maten</h2><div class="info" id="info"></div></section>
       <section><h2>Hals bij de nut</h2>
-      ${num('set.strings','Aantal snaren','',1,'min="1" max="12" data-after="layout"')}${num('set.nutW','Halsbreedte bij nut')}${num('set.spNut','Snaarafstand nut (buitenste)')}
+      ${[4,6].includes(d.set.strings)?'':num('set.strings','Aantal snaren','',1,'min="1" max="12" data-after="layout"')}${num('set.nutW','Halsbreedte bij nut')}${num('set.spNut','Snaarafstand nut (buitenste)')}
       <p class="hint">Nulpunt (y = 0) is de nut. De kop loopt naar boven.</p></section>
       <section><h2>Maten van dit mechaniektype</h2>
       ${num('set.edge','Gat tot rand','mm',0.5,'data-after="layout" placeholder="auto"')}
