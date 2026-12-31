@@ -1516,6 +1516,7 @@ function drieweg(basis, l, r, sla){
       if (l.checked && !r.checked && !gelijk(r.note || '', B.note || '')) bron = l;
       else if (l.checked && !r.checked && state.eigenVink[l.id]) state.weerOpen[l.id] = iso(nu());   // hier afgevinkt, daar open: vragen, niet stil laten gaan
     } else bron = l;
+    if (l.checked && !r.checked && r.heropend && r.heropend > (l.gewijzigd || '')) bron = r;   // bewust weer opengezet (heropend), na alles wat dit toestel weet (31/12)
     VINK.forEach(function(k){ kies(bron, uit, k); });
     if (uit.checked) delete state.weerOpen[l.id];
   }
@@ -1584,6 +1585,7 @@ async function syncBestand(naam){
       const res = await gh(B.repo + '/contents/' + B.pad + '?ref=main'); let sha = null;
       if (res.ok) sha = (await res.json()).sha;
       else if (res.status !== 404) throw new Error(res.status === 401 ? 'sleutel ongeldig' : res.status === 403 ? 'geen toegang' : 'HTTP ' + res.status);
+      if (naam === 'builds' && m.regel !== 2) { m.sha = null; m.regel = 2; }   // 31/12: eenmalig opnieuw samenvoegen, ook op een toestel dat dit bestand al las
       if (sha && sha !== m.sha) {
         const raw = await gh(B.repo + '/git/blobs/' + sha, { raw: true }); if (!raw.ok) throw new Error('HTTP ' + raw.status);
         const d = JSON.parse(await raw.text());
@@ -3089,7 +3091,7 @@ addEventListener('resize', function(){ laag(laagOp); kleur(); ga(plek, true); re
 if (window.visualViewport) ['resize', 'scroll'].forEach(function(e){ visualViewport.addEventListener(e, function(){ const v = visualViewport, el = $('#blad'), o = el.scrollHeight - el.scrollTop - el.clientHeight < 90; el.style.setProperty('--tb', Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)) + 'px'); if (o && bladNu && bladNu.gesprek) el.scrollTop = el.scrollHeight; }); });
 document.addEventListener('focusout', function(){ setTimeout(function(){ if (bladNu && bladNu.later && !vinger) toonBlad(); }, 400); });
 /* Een app die dagen openstaat, haalt zelf de nieuwste versie op. Enkel als er niets loopt: overzicht in beeld, niets open, niets getypt, alles verstuurd (Tom zag op 30/12/2026 nog een oude volgorde). */
-const VERSIE = 'c6925ef11d';
+const VERSIE = 'da1a71c9c6';
 const magVers = function(){ return !document.hidden && !laagOp && !bezig && plek === 'ov' && !klad && !vinger && !state.rij.length && !rijBezig && !Object.values(syncMeta).some(function(m){ return m && m.vuil; }) && !Object.values(bezigMet).some(Boolean) && !$('#meld').classList.contains('op') && nu() - laatstTik > 5000; };
 async function kijkVersie(){
   try { if (navigator.onLine === false || location.protocol === 'file:') return; const r = await fetch('sw.js?' + nu(), { cache: 'no-store' }); if (!r.ok) return; const m = /'([0-9a-f]{10})'/.exec(await r.text()); if (!m || m[1] === VERSIE || !magVers()) return;
