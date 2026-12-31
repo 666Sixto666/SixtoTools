@@ -35,23 +35,6 @@
       "date": "2027-01-02"
     },
     {
-      "id": "tignum-geluid",
-      "title": "Hear the Tignum (prototype)",
-      "note": "za 2/1 · wacht op beeld: geluid en eindbeeld vóór kerst filmen",
-      "readyAt": "2026-12-07T14:31:20+00:00",
-      "videoUrl": null,
-      "igCaption": "",
-      "igCaptionLong": "",
-      "ytTitle": "",
-      "ytDescription": "",
-      "posted": {
-        "instagram": null,
-        "youtube": null
-      },
-      "info": "wacht op beeld: geluid en eindbeeld vóór kerst filmen",
-      "date": "2027-01-02"
-    },
-    {
       "id": "horreum-rood",
       "title": "Horreum: rubbing in the red",
       "note": "ma 4/1 · met de hand, met een doek",
@@ -186,6 +169,23 @@
       },
       "info": "wacht op beeld: wat eerst af is",
       "date": "2027-01-15"
+    },
+    {
+      "id": "tignum-geluid",
+      "title": "Hear the Tignum (prototype)",
+      "note": "Geen datum · wacht op beeld: 20 s spelen, na het monteren van de slagplaat",
+      "readyAt": "2026-12-07T14:31:20+00:00",
+      "videoUrl": null,
+      "igCaption": "",
+      "igCaptionLong": "",
+      "ytTitle": "",
+      "ytDescription": "",
+      "posted": {
+        "instagram": null,
+        "youtube": null
+      },
+      "info": "wacht op beeld: 20 s spelen, na het monteren van de slagplaat",
+      "date": null
     },
     {
       "id": "horreum-hals-erin",
