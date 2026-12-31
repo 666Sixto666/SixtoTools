@@ -2250,11 +2250,15 @@ const BLAD = {
 function pas(t){ return ' style="--w:' + Math.max.apply(null, String(t).split(/[\s-]+/).map(function(x){ return x.length; })) + '"'; }
 const bladHtml = function(t, h){ return '<button class="dichtk" data-a="dicht">Terug</button><div class="posts-in"><h2>' + esc(t) + '</h2>' + h + '</div>'; };
 /* Bladen stapelen: Terug gaat naar het vorige blad, en van daar naar de bank. */
-let stapel = [];
-function openBlad(f){ if (laagOp === 'blad' && bladNu) { bladNu.y = $('#blad').scrollTop; stapel.push(bladNu); } else if (laagOp) stapel.push({ laag: laagOp }); openBladVervang(f); }
+let stapel = [], vanOverzicht = false;
+/* Een tik op het overzicht of de knoppenbalk begint een nieuwe weg: Terug gaat dan naar de bank, niet naar wat toevallig nog openstond (breed scherm). */
+function verseWeg(){ if (vanOverzicht && laagOp) { stapel = []; bladNu = null; laagOp = null; } }
+/* Van een blad naar de levensloop of de posts: onthoud het blad, zodat Terug er weer uitkomt. */
+function naarLaag(n){ verseWeg(); if (laagOp === 'blad' && bladNu) { bladNu.y = $('#blad').scrollTop; stapel.push(bladNu); } laag(n); }
+function openBlad(f){ verseWeg(); if (laagOp === 'blad' && bladNu) { bladNu.y = $('#blad').scrollTop; stapel.push(bladNu); } else if (laagOp) stapel.push({ laag: laagOp }); openBladVervang(f); }
 const naBlad = function(){ $('#blad').classList.toggle('ges', !!bladNu.gesprek); $('#blad').classList.toggle('boek', bladNu.f === werkboekBlad); if (bladNu.gesprek) gesprekOpen(); };
 function openBladVervang(f){ bladNu = { f: f }; if (f === gesprekBlad) { bladNu.gesprek = true; bladNu.vers = {}; } const el = $('#blad'); el._h = null; zet(el, f()); el.scrollTop = 0; laag('blad'); naBlad(); updateBewaard(); }
-function terug(){ if (document.activeElement) document.activeElement.blur(); const v = laagOp === 'blad' && stapel.pop(); if (!v) { laag(null); return render(); } if (v.laag) { bladNu = null; laag(v.laag); } else { bladNu = v; const el = $('#blad'); el._h = null; zet(el, v.f()); el.scrollTop = v.y || 0; naBlad(); } render(); }
+function terug(){ if (document.activeElement) document.activeElement.blur(); const v = laagOp && stapel.pop(); if (!v) { laag(null); return render(); } if (v.laag) { bladNu = null; laag(v.laag); } else { bladNu = v; const el = $('#blad'); el._h = null; zet(el, v.f()); el.scrollTop = v.y || 0; laag('blad'); naBlad(); } render(); }
 /* Terwijl Tom typt of iets invulde, blijft het blad staan; wat hij al schreef gaat nooit weg door een verversing. */
 const getypt = function(e){ return e.id && e.id !== 'v-tekst' && (e.type === 'checkbox' ? e.checked !== e.defaultChecked : e.tagName === 'SELECT' ? [].some.call(e.options, function(o){ return o.selected !== o.defaultSelected; }) && e.selectedIndex > 0 : e.value !== e.defaultValue); };
 function toonBlad(nuMeteen){
@@ -2341,7 +2345,7 @@ function leven(id, eind, stil){
     '<article class="mo lijst"><h2>' + (nuL.length ? 'Nu: ' + tk(kortDoe(nuL[0].s.text)) : b.status === 'on_hold' ? 'Ligt even stil' : 'Alles is af') + '</h2><button class="knop" data-a="stappen" data-d="' + id + '">Alle stappen</button>' + (weg ? '<button class="knop" data-a="fotosb" data-d="' + id + '">Alle foto’s</button>' : '') + '</article>';
   const F = $('#film'), hier = F.scrollTop; levenNu = id; if (stil && F._h === filmH) return; $('#leven').setAttribute('style', stijl(k)); F.innerHTML = F._h = filmH;
   if (stil) { F.scrollTop = hier; return; }
-  laag('leven'); F.scrollTop = 0; requestAnimationFrame(function(){ F.scrollTop = eind ? F.scrollHeight : 0; });
+  naarLaag('leven'); F.scrollTop = 0; requestAnimationFrame(function(){ F.scrollTop = eind ? F.scrollHeight : 0; });
 }
 /* ---------- bewegen ---------- */
 function laag(n){ laagOp = n; ['leven', 'posts', 'blad'].forEach(function(x){ const el = document.getElementById(x); el.classList.toggle('op', x === n); el.inert = x !== n; }); if (breed()) { $('#rij').inert = $('.onder').inert = false; $$('.gl').forEach(function(a){ a.inert = !!n && a.id !== 'ov'; }); } else { $$('.gl').forEach(function(a){ a.inert = false; }); $('#rij').inert = $('.onder').inert = !!n; } if (!n) { bladNu = null; stapel = []; } }
@@ -2390,7 +2394,7 @@ function later(id){
 const SCHRIJFT = { terugja: 1, klaar: 1, stap: 1, spaan: 1, nv: 1, nogniet: 1, gepost: 1, ja: 1, weeraf: 1, foto: 1, fotokies: 1, nootweg: 1, vertelweg: 1 };
 const DOE_A = {
   klap: function(d){ const f = 'b-' + d, b = $('#ov [data-a=klap][data-d=' + d + ']'); openF[f] = b.getAttribute('aria-expanded') !== 'true'; klapBewaar(); render(); const n = $('#ov [data-a=klap][data-d=' + d + ']'); if (n) n.focus({ preventScroll: true }); },
-  ga: function(d){ if (laagOp) laag(null); bovenaan(d); ga(d); }, dicht: function(){ terug(); }, posts: function(){ voorop = null; laag('posts'); render(); $('#posts').scrollTop = 0; },
+  ga: function(d){ if (laagOp) laag(null); bovenaan(d); ga(d); }, dicht: function(){ terug(); }, posts: function(){ voorop = null; naarLaag('posts'); render(); $('#posts').scrollTop = 0; },
   blad: function(d){ openBlad(function(){ const r = BLAD[d](); return bladHtml(r[0], r[1]); }); }, stappen: function(d){ openBlad(function(){ return stappenBlad(d); }); }, leven: function(d){ leven(d); },
   begin: begin, stop: function(){ stop(); }, klaar: klaar, later: later, noteer: function(){ if (!bezig.s) { const g = R.rij.find(function(x){ return x.id === bezig.g; }); return openGesprek((g && g.taken[0].kop || 'Werkplaats') + ': '); } openBlad(noteerBlad); bladNu.noteer = true; },
   nootweg: function(d){ const x = maakIndex().stappen[d]; if (!x) return; x.s.note = $('#n-tekst').value.trim(); raak(x.s); bewaar(false, deelVan(x)); $('#n-tekst').defaultValue = x.s.note; terug(); toonToast('Notitie bewaard.'); },
@@ -2402,7 +2406,7 @@ const DOE_A = {
   ja: function(d){ const v = KEN[d]; if (v.stap && !v.stap.checked) tik(v.stap.id); zetInRij({ s: 'done', id: v.x.txt, aan: true }); toonToast(kaal(v.stap.text) + ': afgevinkt.', { sub: waarStap(maakIndex().stappen[v.stap.id], true), f: function(){ stapTerug(); zetInRij({ s: 'done', id: v.x.txt, aan: false }); } }); },
   terugja: function(d){ const x = KEN[d], b = terugVraag(x); if (!b || b.status !== 'on_hold') return; DOE_A.stilleg(b.id); },
   nogniet: function(d){ const x = KEN[d]; zetInRij({ s: 'done', id: x.txt, aan: true, antwoord: 'nog niet' }); toonToast(terugVraag(x) ? 'Goed. Spaan vraagt het later nog eens.' : 'Goed, de stap blijft open.', { f: function(){ zetInRij({ s: 'done', id: x.txt, aan: false }); } }); },
-  postaf: function(d){ voorop = d; laag('posts'); render(); $('#posts').scrollTop = 0; },
+  postaf: function(d){ voorop = d; naarLaag('posts'); render(); $('#posts').scrollTop = 0; },
   weeraf: function(d){ const x = maakIndex().stappen[d]; if (x && !x.s.checked) tik(d); }, weeropen: function(d){ delete state.weerOpen[d]; delete state.eigenVink[d]; bewaar(true); render(); }, klopt: function(d){ const oud = state.instellingen.later[d]; delete state.instellingen.later[d]; laterMee([d]); render(); toonToast('Goed, ze blijft staan.', { f: function(){ state.instellingen.later[d] = oud; laterMee([d]); render(); } }); },
   post: function(d){ voorop = d; render(); $('#posts').scrollTop = 0; },
   gepost: function(d){ const p = d.split('|'), q = postMetId(p[0]), toen = q && q.posted && q.posted[p[1]], was = !!toen; voorop = p[0]; zetInRij({ s: 'post', id: p[0], k: p[1], aan: !was }); const nog = postMetId(p[0]), ander = p[1] === 'instagram' ? 'YouTube' : 'Instagram'; toonToast(was ? 'Staat weer open.' : 'Genoteerd.', { sub: was ? '' : nog && isAf(nog) ? 'Staat bij Geplaatst, en bij Afgevinkt.' : 'Nog ' + ander + ', dan gaat ze naar Geplaatst.', f: function(){ zetInRij(Object.assign({ s: 'post', id: p[0], k: p[1], aan: was }, was ? { at: toen } : {})); } }); },
@@ -2412,7 +2416,7 @@ const DOE_A = {
   export: function(){ download('klankbord-backup-' + dagStr() + '.json', JSON.stringify(exportMetFotos())); toonToast('Back-up gemaakt.'); }
 };
 function bewaarNoot(){ const t = $('#n-tekst'), x = bezig && maakIndex().stappen[bezig.s]; if (t && x && t.value.trim() !== (x.s.note || '')) { x.s.note = t.value.trim(); raak(x.s); bewaar(false, deelVan(x)); } }
-document.addEventListener('click', function(e){ const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (SCHRIJFT[a] && !MAG) return toonToast('Alleen kijken: afvinken en versturen staan nog uit.'); if (SCHRIJFT[a] && laadBlokkade) return toonToast(standTekst()); if (/^(ga|begin|later)$/.test(a) && b.closest('#ov')) delete kies[b.dataset.d]; DOE_A[a](b.dataset.d || ''); });
+document.addEventListener('click', function(e){ const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (SCHRIJFT[a] && !MAG) return toonToast('Alleen kijken: afvinken en versturen staan nog uit.'); if (SCHRIJFT[a] && laadBlokkade) return toonToast(standTekst()); if (/^(ga|begin|later)$/.test(a) && b.closest('#ov')) delete kies[b.dataset.d]; vanOverzicht = !!b.closest('#ov, .onder'); try { DOE_A[a](b.dataset.d || ''); } finally { vanOverzicht = false; } });
 document.addEventListener('toggle', function(e){ const f = e.target.dataset && e.target.dataset.f; if (f) { openF[f] = e.target.open; if (f.indexOf('c-') === 0) klapBewaar(); } }, true);
 /* Terugdraaien werkt overal hetzelfde: één knop, en ze zegt dat het gebeurd is. */
 $('#meld button').onclick = function(){ const f = meldF, t = meldTerug; verbergToast(); if (!f) return; f(); if (t && !$('#meld').classList.contains('op')) toonToast('Teruggedraaid.'); };
@@ -3091,7 +3095,7 @@ addEventListener('resize', function(){ laag(laagOp); kleur(); ga(plek, true); re
 if (window.visualViewport) ['resize', 'scroll'].forEach(function(e){ visualViewport.addEventListener(e, function(){ const v = visualViewport, el = $('#blad'), o = el.scrollHeight - el.scrollTop - el.clientHeight < 90; el.style.setProperty('--tb', Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)) + 'px'); if (o && bladNu && bladNu.gesprek) el.scrollTop = el.scrollHeight; }); });
 document.addEventListener('focusout', function(){ setTimeout(function(){ if (bladNu && bladNu.later && !vinger) toonBlad(); }, 400); });
 /* Een app die dagen openstaat, haalt zelf de nieuwste versie op. Enkel als er niets loopt: overzicht in beeld, niets open, niets getypt, alles verstuurd (Tom zag op 30/12/2026 nog een oude volgorde). */
-const VERSIE = '41bde67794';
+const VERSIE = 'f81ba4fef7';
 const magVers = function(){ return !document.hidden && !laagOp && !bezig && plek === 'ov' && !klad && !vinger && !state.rij.length && !rijBezig && !Object.values(syncMeta).some(function(m){ return m && m.vuil; }) && !Object.values(bezigMet).some(Boolean) && !$('#meld').classList.contains('op') && nu() - laatstTik > 5000; };
 async function kijkVersie(){
   try { if (navigator.onLine === false || location.protocol === 'file:') return; const r = await fetch('sw.js?' + nu(), { cache: 'no-store' }); if (!r.ok) return; const m = /'([0-9a-f]{10})'/.exec(await r.text()); if (!m || m[1] === VERSIE || !magVers()) return;
