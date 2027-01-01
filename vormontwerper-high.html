@@ -718,7 +718,7 @@ Object.assign(T_EN,{'Onderbout':'Bottom','Bovenbout':'Top','Lijn: strak ↔ rond
  'Kop':'Head','lichter':'lighter','klassiek':'the classic','zwaarder':'heavier','zoals de meeste elektrische':'like most electrics','nodig voor klankgaten':'needed for sound holes',
  'Dikker is meer hout en gewicht, zoals een Les Paul. Dunner is lichter en ligt dichter tegen je lijf, zoals een SG.':'Thicker means more wood and weight, like a Les Paul. Thinner is lighter and sits closer to your body, like an SG.',
  'Klankgaten vragen een deels holle body: kies die bij Vorm.':'Sound holes need a partly hollow body: choose it under Shape.',
- 'Kleur, hout en hardware kies je in 🎨 Bekijk en deel.':'Colour, wood and hardware: tap 🎨 View & share.',
+ 'Kleur, hout en hardware kies je bij Bekijk je gitaar.':'Colour, wood and hardware: tap See your guitar.',
  'Wat gebeurt er dan?':'What happens next?',
  'Tom bekijkt je ontwerp en neemt persoonlijk contact op. Samen bespreken jullie vorm, hout, hals en klank. De prijs hangt af van het ontwerp en volgt na dat gesprek. Versturen verplicht je tot niets.':'Tom looks at your design and gets in touch personally. Together you go over shape, wood, neck and sound. The price depends on the design and follows after that talk. Sending commits you to nothing.'});
 // 21/11 (review P2): kleur- en bouwnamen die een klant begrijpt
@@ -740,7 +740,7 @@ Object.assign(T_EN,{'Beuk (beech)':'Beech','Mix (stukken die samenwerken)':'Mix 
  'Stukken met een verleden die samenwerken, stevig en eigen.':'Pieces with a past that work together, sturdy and unique.','Eén plank opengevouwen als een boek: de nerf gespiegeld.':'One plank opened like a book: the grain mirrored.','Uit een brede, zeldzame plank. Een bijzondere keuze; samen zoeken we het hout.':'From a wide, rare plank. A special choice; we will find the wood together.'});
 Object.assign(T_NL,{'Met kamers (chambered)':'Met kamers (chambered)'});
 Object.assign(T_EN,{'Halfhol: alle klankgaten. Met kamers: één klein klankgat. Massief: geen.':'Semi-hollow: all sound holes. Chambered: one small sound hole. Solid: none.'});
-Object.assign(T_EN,{'Pickupring':'Pickup ring','Geen ring (oren zichtbaar)':'No ring (mounting ears visible)','Ring halspickup':'Neck pickup ring','Ring middenpickup':'Middle pickup ring','Ring brugpickup':'Bridge pickup ring','Zoals alle':'Same as all'});
+Object.assign(T_EN,{'Alles openen':'Open all','Alles sluiten':'Close all','Pickupring':'Pickup ring','Geen ring (oren zichtbaar)':'No ring (mounting ears visible)','Ring halspickup':'Neck pickup ring','Ring middenpickup':'Middle pickup ring','Ring brugpickup':'Bridge pickup ring','Zoals alle':'Same as all'});
 Object.assign(T_EN,{'Met kamers: één klein klankgat, de top blijft verder dicht.':'Chambered: one small sound hole, the rest of the top stays closed.','Klankgaten vragen een halfholle body: kies die bij Vorm.':'Sound holes need a semi-hollow body: choose it under Shape.'});
 Object.assign(T_EN,{'Met kamers':'Chambered','Verborgen kamers onder een dichte top: rand 30 mm, middenblok 110 mm':'Hidden chambers under a closed top: 30 mm rim, 110 mm centre block','Kamers (body-omtrek met de kamers)':'Chambers (body outline with the chambers)'});
 Object.assign(T_EN,{'Verborgen kamers onder een dichte top: lichter':'Hidden chambers under a closed top: lighter','🔒 Bewerk een kopie':'🔒 Edit a copy','Met kamers (chambered)':'Chambered','lichter, de top blijft dicht':'lighter, the top stays closed','Met kamers: de top blijft dicht, de klankgaten zijn weg.':'Chambered: the top stays closed, the sound holes are gone.','Klankgaten vragen een deels holle body: kies die bij Vorm.':'Sound holes need a semi-hollow body: choose it under Shape.'});
@@ -2793,7 +2793,7 @@ function buildPanel(){
   if(!(LIGHT&&!isBody)) vG+=`<section class="handsec"><h2>${LIGHT?'Jouw instrument':'Instrument'}</h2><div class="togs">${tg('inst',[['g','Gitaar'],['b','Bas']])}${tg('hand',[['r','Rechtshandig'],['l','Linkshandig']])}</div>${isBody&&!d.ref?`<button type="button" class="swrow${bassSized(d)?' on':''}" data-act="bassSize" title="Optioneel: de body wordt groter en schuift naar de beste balans (ook bij een gitaar, om mee te experimenteren)"><span><b>${isBass(d)?'Grotere body (basmaat)':'Grotere body'}</b><small>${bassSized(d)?'Aan: tik om terug te gaan naar de vorige maat':isBass(d)?'Groter en in balans voor een lange basmensuur':'8 % groter, zoals een bas, en beter in balans'}</small></span><i></i></button>`:''}</section>`;
   vG+=`<section><h2>Omtrek</h2>
     <div class="feel">${(isBody?[['lo','Onderbout'],['wa','Taille'],['up','Bovenbout'],['w','Breedte'],['l','Lengte']]:[['mi','Midden'],['to','Top'],['w','Breedte'],['l','Lengte']]).map(([k,n])=>`<div class="fr"><button data-act="feel" data-k="${k}-" aria-label="${n} kleiner">−</button><span>${n}</span><button data-act="feel" data-k="${k}+" aria-label="${n} groter">+</button></div>`).join('')}</div>
-    <div class="row"><label>Lijn: strak ↔ rond</label><input type="range" min="0.3" max="1.6" step="0.05" data-bind="tension" style="width:130px"></div>
+    <div class="row"><label for="tensionR">Lijn: strak ↔ rond</label><input id="tensionR" type="range" min="0.3" max="1.6" step="0.05" data-bind="tension" style="width:130px"></div>
     <div class="row"><label>Slepen: punt ↔ klei</label><input type="range" min="0" max="120" step="5" data-bind="view.soft" style="width:130px"></div>
     ${chk('sym','Symmetrisch')}
     <div class="btns"><button data-act="fair" title="Haalt bultjes en deukjes uit de lijn">Gladstrijken</button></div>
@@ -2813,7 +2813,7 @@ function buildPanel(){
     if(LIGHT) hG+=`<section><h2>Mensuur en frets</h2>${scaleLightHTML(d)}</section>`;
     hG+=`<section><h2>Kop</h2>
       <div class="row"><label>Kop</label><select id="headSel" data-bind="set.head" style="max-width:210px"><option value="">Laatst geopende kop</option>${lib.designs.filter(x=>x.type==='headstock'&&(!x.ref||headFits(x,d))).sort((a,b)=>(!!a.ref)-(!!b.ref)).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div>
-      <div class="btns"><button data-act="editHead">Bewerk deze kop</button>${LIGHT?'':'<button data-act="render">🎨 Render</button>'}</div>${LIGHT?'<p class="hint">Kleur, hout en hardware kies je in 🎨 Bekijk en deel.</p>':''}</section>`;
+      <div class="btns"><button data-act="editHead">Bewerk deze kop</button>${LIGHT?'':'<button data-act="render">🎨 Render</button>'}</div>${LIGHT?'<p class="hint">Kleur, hout en hardware kies je bij Bekijk je gitaar.</p>':''}</section>`;
   } else {
     hG+=`<section><h2>Mechanieken</h2>
       ${sel_('set.layout','Patroon',{split:'Verdeeld (3 + 3)',mm:'4 + 2 (Music Man)',inline:'Op één rij (bas-kant)',rev:'Op één rij, omgekeerd (diskant-kant)',...(d.set.pat&&d.set.pat.length===d.set.strings?{custom:'Zoals het origineel'}:{})},'data-after="layout"')}
@@ -4260,7 +4260,7 @@ function shapeDents(poly,L){ L=L||40; const st=3, P=resampleClosed(poly,st), n=P
   return segs.filter(s=>s.sg<0&&s.len*st<L&&s.turn>0.08).length; };
 const DENT_MAX=3;
 // 21/11: met kamers één klein klankgat; diskant tenzij daar pickguard of knoppen in de weg zitten, dan de baskant
-function chamberHole(d){ const sh=d.set.sh; if(!sh||!sh.type||sh.type==='none') return; sh.size=Math.round(SH_TYPES[sh.type].L*0.6); const hit=()=>bodyChecks(d).some(t=>/klankgat|gat \(|f-gat|s-gat|kamer/i.test(t));
+function chamberHole(d){ const sh=d.set.sh; if(!sh||!sh.type||sh.type==='none') return; sh.size=Math.round(SH_TYPES[sh.type].L*0.6); const hit=()=>holeChecks(d).length>0;   /* 1/1/2027: het woordfilter herkende enkel f- en s-gat; andere vormen bleven aan de verkeerde kant */
   for(const side of ['treble','bass']){ sh.side=side; refreshAuto(d); if(!hit()) return; } sh.side='treble'; refreshAuto(d); }
 function smoothProposal(p,src){ if(p&&p._dl!=null){ var dl=p._dl+1; delete p._dl; } if(!p||p.type!=='body') return p; const lim=Math.min(dl||99,Math.max(DENT_MAX,src&&insp.mode==='vary'?shapeDents(geom(src).poly):0));   /* 22/11: _dl = deukjes van de (rustigste) bron: het voorstel wordt nooit bobbeliger dan zijn bron */
   if(shapeDents(geom(p).poly)<lim) return p; try{ fairObj(p,1,false); refreshAuto(p); }catch(e){ return null; } return shapeDents(geom(p).poly)<lim&&proposalOK(p)?p:null; }
